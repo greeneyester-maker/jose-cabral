@@ -4,7 +4,7 @@ Site pessoal de **José Cabral** (inteligência comercial e BI): perfil executiv
 áreas de atuação, KPIs, contato e um portfólio analítico com cinco cases executivos
 demonstrativos (dados simulados, SQL/M auditáveis).
 
-Publicado em **GitHub Pages**: https://greeneyester-maker.github.io/jose-cabral/
+Publicado em **GitHub Pages**: https://greeneyester-maker.github.io/
 
 ## Stack
 
@@ -58,13 +58,19 @@ scripts/copy-404.mjs        # copia index.html → 404.html para deep links no P
 
 ## Publicar no GitHub Pages
 
-1. Crie o repositório `greeneyester-maker/jose-cabral` (o nome define o `base` em `vite.config.ts`).
-2. `git init`, commit e `git push` para a branch `main`.
-3. No repositório: **Settings → Pages → Source: GitHub Actions**.
-4. O workflow `deploy.yml` instala, testa, compila e publica sozinho a cada push.
+O site é publicado no repositório de página de usuário **`greeneyester-maker/greeneyester-maker`**
+(serve na raiz do domínio: https://greeneyester-maker.github.io/).
 
-O `base` é `/jose-cabral/` (página de projeto). Para publicar em `https://<usuario>.github.io/`
-(página de usuário), altere `base` em `vite.config.ts` para `"/"` e o basename passa a ser vazio.
+1. O repositório já existe com um README inicial; envie o código com:
+   ```bash
+   git remote add origin https://github.com/greeneyester-maker/greeneyester-maker.git
+   git push -u origin main --force   # --force substitui o README inicial do repo
+   ```
+2. No repositório: **Settings → Pages → Source: GitHub Actions**.
+3. O workflow `deploy.yml` instala, testa, compila e publica sozinho a cada push na `main`.
+
+O `base` é `/` (página de usuário). Para publicar como página de projeto
+(`https://<usuário>.github.io/<repo>/`), altere `base` em `vite.config.ts` para o nome do repo.
 
 ## Casos e auditoria
 
