@@ -52,7 +52,7 @@ src/
   test/                     # testes (regras, cálculos, auditoria SQL/M, renderização)
 public/                     # favicon, robots.txt, sitemap.xml, media/
 exemplos/                   # CSV + SQL + M de cada case (espelhados pelo teste de sincronia)
-scripts/copy-404.mjs        # copia index.html → 404.html para deep links no Pages
+scripts/preparar-paginas.mjs # 404.html + analises/index.html para deep links no Pages
 .github/workflows/deploy.yml # build + deploy no GitHub Pages
 ```
 

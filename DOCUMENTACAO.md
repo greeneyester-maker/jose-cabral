@@ -86,11 +86,17 @@ Livro e LinkedIn abrem em nova guia com `target="_blank"` e `rel="noopener noref
 utiliza `mailto:`. Nenhuma mídia depende de CDN externo: os caminhos usam `import.meta.env.BASE_URL`,
 que acompanha o `base` do Vite.
 
-### 2.4 Página 404
+### 2.4 Rotas diretas e página 404
 
-`src/pages/not-found.tsx`, em português, ligada às duas rotas principais. O build copia
-`index.html` para `404.html`, então acessos diretos a caminhos inexistentes no GitHub Pages
-carregam o SPA e exibem essa página com status HTTP 404.
+O build materializa as rotas do SPA em arquivos reais (`scripts/preparar-paginas.mjs`):
+
+- `dist/analises/index.html` — o acesso direto a `/jose-cabral/analises` resolve como arquivo
+  (o Pages redireiona para `/analises/`), e o SPA renderiza a página dos cases.
+- `dist/404.html` — cópia do `index.html` para caminhos desconhecidos.
+- `src/pages/not-found.tsx`, em português, ligada às duas rotas principais.
+
+Sem esses arquivos, o GitHub Pages devolveria 404 vazio nos acessos diretos — o site só
+funcionaria entrando pela home.
 
 ## 3. Arquitetura
 
@@ -106,7 +112,7 @@ src/lib/power-query-examples.ts # snippets M demonstrativos
 src/components/             # componentes de conteúdo + controles UI utilizados
 public/                     # favicon, robots.txt, sitemap.xml, media/
 exemplos/                   # CSV + SQL + M de cada case
-scripts/copy-404.mjs        # index.html → 404.html no build
+scripts/preparar-paginas.mjs # 404.html + analises/index.html no build
 .github/workflows/deploy.yml # build + deploy no GitHub Pages
 ```
 
@@ -230,7 +236,8 @@ Não é necessário nenhum script de preparação de mídia: foto e áudio já s
 3. **Settings → Pages → Build and deployment → Source: GitHub Actions** (obrigatório: o modo
    "Deploy from a branch" serviria a raiz do repositório, não o build do Vite).
 4. O workflow `.github/workflows/deploy.yml` executa `npm ci`, `npm test`, `npm run build` e
-   publica `dist/` a cada push na `main`.
+   publica `dist/` a cada push na `main`. O build inclui `preparar-paginas.mjs`, que materializa
+   `404.html` e `analises/index.html` para os acessos diretos.
 
 O `base` `/jose-cabral/` está em `vite.config.ts` e casa com o nome do repositório. Se o repo
 for renomeado (ou virar a página de usuário `greeneyester-maker`), o `base` deve ser ajustado no
@@ -337,7 +344,7 @@ jose-cabral/
   tsconfig.json
   vite.config.ts
   vitest.config.ts
-  scripts/copy-404.mjs
+  scripts/preparar-paginas.mjs
   exemplos/{comercial,pricing,servico,categoria,digital}/{consulta.sql,power-query.m,LEIA-ME.md,*.csv}
   public/{favicon.ico,robots.txt,sitemap.xml,media/{jose-cabral.webp,perfil-jose-cabral.m4a}}
   src/
