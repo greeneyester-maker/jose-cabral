@@ -3,7 +3,7 @@
 **Perfil executivo, portfólio analítico e kit de código-fonte**
 **Versão documental:** dezembro de 2026.
 **Idioma principal:** português do Brasil.
-**Site publicado:** https://greeneyester-maker.github.io/
+**Site publicado:** https://greeneyester-maker.github.io/jose-cabral/
 
 > Este documento descreve o código atual. O projeto é uma **SPA estática** gerada com Vite e
 > publicada no GitHub Pages. Não há servidor, banco de dados, SSR nem vínculo com plataforma
@@ -143,7 +143,7 @@ react-day-picker, zod e os mais de 40 componentes `ui/` sem uso. O módulo legad
 
 ### Configurações principais
 
-- `vite.config.ts`: `base: "/"` (página de usuário), plugins React + Tailwind, `resolve.tsconfigPaths`.
+- `vite.config.ts`: `base: "/jose-cabral/"` (página de projeto), plugins React + Tailwind, `resolve.tsconfigPaths`.
 - `tsconfig.json`: modo estrito (inclui `noUncheckedIndexedAccess` e `exactOptionalPropertyTypes`), alias `@/*`.
 - `src/styles.css`: Tailwind v4, fontes semânticas, cores, temas e estilos responsivos.
 - `eslint.config.js`: análise estática sem plugin de formatação (Prettier fica em script separado).
@@ -223,16 +223,18 @@ Não é necessário nenhum script de preparação de mídia: foto e áudio já s
 
 ## 8. Publicação no GitHub Pages
 
-1. O repositório de página de usuário é `greeneyester-maker/greeneyester-maker` (publica na raiz).
-2. `git remote add origin https://github.com/greeneyester-maker/greeneyester-maker.git` e
-   `git push -u origin main --force` (o `--force` substitui o README inicial do repositório).
-3. **Settings → Pages → Source: GitHub Actions**.
+1. O repositório é `greeneyester-maker/jose-cabral` (página de projeto;
+   `https://greeneyester-maker.github.io/jose-cabral/`).
+2. `git remote set-url origin https://github.com/greeneyester-maker/jose-cabral.git` e
+   `git push -u origin main`.
+3. **Settings → Pages → Build and deployment → Source: GitHub Actions** (obrigatório: o modo
+   "Deploy from a branch" serviria a raiz do repositório, não o build do Vite).
 4. O workflow `.github/workflows/deploy.yml` executa `npm ci`, `npm test`, `npm run build` e
-   publica `dist/` a cada push na `main`. O site fica em https://greeneyester-maker.github.io/.
+   publica `dist/` a cada push na `main`.
 
-O `base` `/` (página de usuário) está em `vite.config.ts`. Para publicar como página de projeto
-(`https://<usuário>.github.io/<repo>/`), altere `base` para o nome do repositório; o basename do
-router e os caminhos de mídia se ajustam automaticamente.
+O `base` `/jose-cabral/` está em `vite.config.ts` e casa com o nome do repositório. Se o repo
+for renomeado (ou virar a página de usuário `greeneyester-maker`), o `base` deve ser ajustado no
+mesmo commit do push — sem isso os assets passam a apontar para o caminho errado.
 
 Checklist após publicar: abrir `/` e `/analises/` (inclusive por acesso direto), testar menus,
 abas, glossário e sliders, confirmar downloads CSV, áudio, fotografia, livro, LinkedIn e e-mail,

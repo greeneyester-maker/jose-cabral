@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://greeneyester-maker.github.io/sitemap.xml
+Sitemap: https://greeneyester-maker.github.io/jose-cabral/sitemap.xml

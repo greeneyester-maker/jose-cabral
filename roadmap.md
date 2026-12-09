@@ -34,5 +34,5 @@
 - [x] Corrigir SQL e M dos cinco cases e conferir os resultados contra os CSVs disponíveis
       (validação automatizada: SQL executado no sql.js e M validado pelo parser — ver AUDITORIA-CASES.md).
 - [x] Substituir números cravados nos textos dos cases por cálculo derivado das linhas-fonte.
-- [ ] Publicar o repositório `greeneyester-maker/greeneyester-maker` (página de usuário) e ativar o Pages (ação do usuário).
+- [x] Publicar em `greeneyester-maker/jose-cabral` (página de projeto) com Pages via GitHub Actions e `base` `/jose-cabral/`.
 - [ ] Verificar o site publicado: `/`, `/analises/`, áudio, foto, livro, LinkedIn,CSV e links.

@@ -4,7 +4,7 @@ Site pessoal de **José Cabral** (inteligência comercial e BI): perfil executiv
 áreas de atuação, KPIs, contato e um portfólio analítico com cinco cases executivos
 demonstrativos (dados simulados, SQL/M auditáveis).
 
-Publicado em **GitHub Pages**: https://greeneyester-maker.github.io/
+Publicado em **GitHub Pages**: https://greeneyester-maker.github.io/jose-cabral/
 
 ## Stack
 
@@ -58,19 +58,17 @@ scripts/copy-404.mjs        # copia index.html → 404.html para deep links no P
 
 ## Publicar no GitHub Pages
 
-O site é publicado no repositório de página de usuário **`greeneyester-maker/greeneyester-maker`**
-(serve na raiz do domínio: https://greeneyester-maker.github.io/).
+O site é publicado como página de projeto no repositório **`greeneyester-maker/jose-cabral`**:
+https://greeneyester-maker.github.io/jose-cabral/
 
-1. O repositório já existe com um README inicial; envie o código com:
-   ```bash
-   git remote add origin https://github.com/greeneyester-maker/greeneyester-maker.git
-   git push -u origin main --force   # --force substitui o README inicial do repo
-   ```
-2. No repositório: **Settings → Pages → Source: GitHub Actions**.
-3. O workflow `deploy.yml` instala, testa, compila e publica sozinho a cada push na `main`.
+1. O workflow `.github/workflows/deploy.yml` instala, testa, compila e publica `dist/` a cada
+   push na branch `main`.
+2. Requisito no repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**
+   (não "Deploy from a branch" — esse modo serviria a raiz do repositório, não o build).
 
-O `base` é `/` (página de usuário). Para publicar como página de projeto
-(`https://<usuário>.github.io/<repo>/`), altere `base` em `vite.config.ts` para o nome do repo.
+O `base` é `/jose-cabral/` (página de projeto) — define todos os caminhos de assets e do router.
+Para publicar em `https://<usuário>.github.io/` (página de usuário, URL raiz), o repositório
+precisaria se chamar `greeneyester-maker` e o `base` voltaria a ser `"/"`.
 
 ## Casos e auditoria
 
