@@ -1,0 +1,347 @@
+# Documentação completa — Site de José Cabral
+
+**Perfil executivo, portfólio analítico e kit de código-fonte**
+**Versão documental:** dezembro de 2026.
+**Idioma principal:** português do Brasil.
+**Site publicado:** https://greeneyester-maker.github.io/jose-cabral/
+
+> Este documento descreve o código atual. O projeto é uma **SPA estática** gerada com Vite e
+> publicada no GitHub Pages. Não há servidor, banco de dados, SSR nem vínculo com plataforma
+> de desenvolvimento (o vínculo anterior com o Lovable foi removido por completo).
+
+## Sumário
+
+1. Objetivo e posicionamento
+2. Páginas, conteúdo e navegação
+3. Arquitetura
+4. Tecnologias e dependências
+5. Casos, fórmulas e auditoria
+6. SQL, linguagem M e CSV
+7. Instalação e execução
+8. Publicação no GitHub Pages
+9. Atualização de conteúdo
+10. Testes
+11. Design e acessibilidade
+12. Segurança
+13. Problemas frequentes
+14. Inventário de arquivos
+
+## 1. Objetivo e posicionamento
+
+Site pessoal de **José Cabral**, destinado a recrutadores e lideranças interessados em Business
+Intelligence, Analytics, Inteligência Comercial e Operações de Vendas. Apresenta experiência,
+realizações informadas, trajetória, ferramentas, formação, livro, áudio e contatos.
+
+O posicionamento é de **mais de 10 anos em BI e Analytics**, iniciados na Newell Brands. Os
+períodos anteriores integram a trajetória corporativa em operações comerciais; não devem ser
+descritos como 19 anos de experiência em BI.
+
+Os resultados profissionais da página inicial são informações do perfil. Os cinco cases em
+`/analises` são **demonstrações sintéticas**, não dados confidenciais nem resultados realizados
+em antigos empregadores.
+
+## 2. Páginas, conteúdo e navegação
+
+### 2.1 Página principal `/`
+
+Arquivo: `src/pages/home.tsx` (conteúdo em `src/lib/profile.ts`).
+
+| Área | Identificador | Conteúdo |
+| --- | --- | --- |
+| Início | `#inicio` | Nome, posicionamento, imagem conceitual, botões de perfil, cases e livro; áudio com controles nativos |
+| Impacto em números | Sem âncora própria | Tempo em BI, economia de horas, recuperação de clientes e escala de operação |
+| Perfil executivo | `#perfil` | Apresentação, fotografia e contexto profissional |
+| Trajetória corporativa | `#trajetoria` | Portugal, Stanley Black & Decker, Newell Brands, Kimberly-Clark e Bristol-Myers Squibb |
+| Áreas de atuação | `#atuacao` | Abas de BI, Data Analytics, Inteligência Comercial e Inteligência de Vendas |
+| Resultados na prática | `#resultados` | Três relatos profissionais com situação, objetivo, ações e resultado |
+| Ferramentas e métodos | `#expertise` | Integração, visualização, automação e IA aplicada |
+| Indicadores de desempenho | `#kpis` | Cinco grupos de indicadores explicados |
+| Formação e conhecimento | `#formacao` | Cursos, treinamentos e livro disponível para leitura |
+| Entre em contato | `#contato` | E-mail e LinkedIn |
+
+O cabeçalho possui navegação horizontal em telas a partir do breakpoint `xl` e menu recolhível
+nas menores. O link **Livro** também está nesse menu.
+
+A formação e parte da biografia permanecem com textos diretamente em `home.tsx`; não é correto
+afirmar que todo o conteúdo do site está integralmente separado do JSX.
+
+### 2.2 Página de análises `/analises`
+
+Arquivo: `src/pages/analises.tsx`. Interface principal: `src/components/analysis-portfolio.tsx`.
+
+Apresenta cinco abas: Comercial, Pricing, Serviço, Trade e cesta, Aquisição digital. Cada case
+contém pergunta executiva, conexão com o perfil, KPIs, métricas, diagnóstico, comparação
+gráfica, evidências, simulação, plano de ação, fórmulas, bases, SQL, M e limitações.
+
+### 2.3 Destinos externos e mídia
+
+- **Livro:** https://greeneyester-maker.github.io/desvendando-analise-de-dados/
+- **Título exibido:** Desvendando o Mundo da Análise de Dados.
+- **E-mail:** jose.a.cabral@hotmail.com
+- **LinkedIn:** https://www.linkedin.com/in/jos%C3%A9-cabral-81721a8a
+- **Áudio:** `public/media/perfil-jose-cabral.m4a` (arquivo local, ~17 MB, reprodução nativa).
+- **Fotografia:** `public/media/jose-cabral.webp` (arquivo local).
+
+Livro e LinkedIn abrem em nova guia com `target="_blank"` e `rel="noopener noreferrer"`. E-mail
+utiliza `mailto:`. Nenhuma mídia depende de CDN externo: os caminhos usam `import.meta.env.BASE_URL`,
+que acompanha o `base` do Vite.
+
+### 2.4 Página 404
+
+`src/pages/not-found.tsx`, em português, ligada às duas rotas principais. O build copia
+`index.html` para `404.html`, então acessos diretos a caminhos inexistentes no GitHub Pages
+carregam o SPA e exibem essa página com status HTTP 404.
+
+## 3. Arquitetura
+
+```text
+index.html                  # documento base (meta, OG, fonte, favicon, #root)
+src/main.tsx                # entrada: BrowserRouter com basename do base do Vite
+src/App.tsx                 # rotas: /, /analises, * (404)
+src/pages/home.tsx          # página de perfil
+src/pages/analises.tsx      # página dos cases
+src/lib/profile.ts          # conteúdo do perfil (browser-safe, sem banco nem credenciais)
+src/lib/executive-analysis.ts # dados, métricas e cenários dos cinco cases
+src/lib/power-query-examples.ts # snippets M demonstrativos
+src/components/             # componentes de conteúdo + controles UI utilizados
+public/                     # favicon, robots.txt, sitemap.xml, media/
+exemplos/                   # CSV + SQL + M de cada case
+scripts/copy-404.mjs        # index.html → 404.html no build
+.github/workflows/deploy.yml # build + deploy no GitHub Pages
+```
+
+- **Roteamento:** React Router 7 (`BrowserRouter`), com `basename` derivado de `import.meta.env.BASE_URL`.
+- **Metadados por rota:** hook `usePageMeta` atualiza título, description e OG no cliente.
+- **Conteúdo:** módulos browser-safe; as páginas não buscam dados em banco ou API.
+- **Cálculos:** definidos em TypeScript, derivados dos dados sintéticos exportáveis.
+- **Interações:** estado React local para menu, relatos expandidos e parâmetros dos cenários.
+- **CSV:** produzido no navegador com `Blob`, URL temporária e revogação posterior.
+- **Sem servidor:** não há SSR, middleware, server functions, Supabase ou nitro.
+
+## 4. Tecnologias e dependências
+
+| Tecnologia | Versão | Papel |
+| --- | --- | --- |
+| React / React DOM | ^19.2.0 | Interface |
+| Vite | ^8.1.5 | Desenvolvimento e compilação |
+| React Router | ^7.1.0 | Rotas do SPA |
+| Tailwind CSS | ^4.2.1 | Estilos e tokens (`@tailwindcss/vite`) |
+| TypeScript | ^5.8.3 | Tipagem estrita |
+| Radix UI (tabs, slider, popover, slot) | — | Controles acessíveis |
+| Lucide React | ^0.575.0 | Ícones |
+| class-variance-authority / clsx / tailwind-merge | — | Variantes e composição de classes |
+| tw-animate-css | ^1.3.4 | Animações utilitárias dos popovers |
+| Vitest + Testing Library | — | Testes |
+| sql.js | ^1.15.2 | Execução do SQL dos cases nos testes |
+| @microsoft/powerquery-parser | ^5.0.0 | Validação de sintaxe M nos testes |
+
+Dependências e componentes **removidos** na recriação (não utilizados): TanStack Start/Router/Query,
+nitro, `@lovable.dev/vite-tanstack-config`, `@supabase/supabase-js`, recharts, react-hook-form,
+react-resizable-panels, sonner, vaul, cmdk, date-fns, embla-carousel, input-otp,
+react-day-picker, zod e os mais de 40 componentes `ui/` sem uso. O módulo legado
+`analysis-examples.ts` (quatro demonstrações antigas) e os assets sem uso também foram removidos.
+
+### Configurações principais
+
+- `vite.config.ts`: `base: "/jose-cabral/"`, plugins React + Tailwind, `resolve.tsconfigPaths`.
+- `tsconfig.json`: modo estrito (inclui `noUncheckedIndexedAccess` e `exactOptionalPropertyTypes`), alias `@/*`.
+- `src/styles.css`: Tailwind v4, fontes semânticas, cores, temas e estilos responsivos.
+- `eslint.config.js`: análise estática sem plugin de formatação (Prettier fica em script separado).
+
+## 5. Casos, fórmulas e auditoria
+
+Tipo `ExecutiveCase`: identificação, domínio, pergunta, conexão com o perfil, KPIs, veredito,
+métricas, gráfico, achados, evidências, ações, fontes, método, fórmulas, qualidade, limitações,
+SQL e cenário. Tipo `SourceTable`: `name`, `columns`, `rows`, `grain`. Cada fonte descreve a
+unidade de observação e é exportada com os mesmos numeradores e denominadores usados nos cálculos.
+
+Formatadores: `brl` em reais, `number` em pt-BR, `percentage` transforma frações em porcentagens.
+O helper `ratio` retorna zero quando seu denominador é zero; esse comportamento não é idêntico
+aos exemplos SQL/M, que podem retornar `NULL`/`null`.
+
+**Todos os números exibidos são derivados das linhas-fonte.** A auditoria (relatório completo em
+`AUDITORIA-CASES.md`) eliminou valores "cravados" em textos: os achados, vereditos e cenários
+calculam a partir das mesmas linhas exportadas nos CSVs, então texto e dado não divergem.
+
+Resumo das fórmulas por case (detalhes em `exemplos/<id>/LEIA-ME.md`):
+
+- **Comercial:** estoque final = abertura + sell-in − sell-out; dias de estoque = final ÷ sell-out × 30;
+  positivação = ativos ÷ carteira; sell-through = sell-out ÷ (abertura + entradas); atingimento = receita ÷ meta.
+- **Pricing:** ponte aditiva volume → mix → preço, com resíduo de conciliação zero;
+  cenário com elasticidade assumida de −1,5.
+- **Serviço:** taxas por estrato, pesos por ciclo iguais nos dois grupos (padronização);
+  OTIF, SLA e lead time; cenário de recuperação com custo de protocolo.
+- **Trade e cesta:** diferença das diferenças em unidades e margem; ROI incremental após verba
+  deduzida uma única vez; suporte, confiança e lift da cesta (base independente).
+- **Digital:** ROAS, CAC completo, resultado após aquisição, LTV hipotético (2,5 pedidos por cliente)
+  e conversões do funil pelo denominador da etapa anterior.
+
+## 6. SQL, linguagem M e CSV
+
+### CSV
+
+Os downloads são UTF-8 com BOM, delimitados por **ponto e vírgula**, linhas CRLF, campos entre
+aspas e aspas internas escapadas. Os arquivos em `exemplos/<id>/` são **idênticos** aos CSVs
+gerados no site (verificado por teste automatizado). O formato visual pt-BR da tabela não deve
+ser confundido com o valor bruto exportado.
+
+### SQL
+
+Cada `exemplos/<id>/consulta.sql` é idêntico ao SQL exibido no case e é **executado automaticamente**
+nos testes: o arquivo CSV do próprio case é carregado no sql.js e os resultados comparados com as
+medidas TypeScript (tolerância de 6 casas decimais). Convenções mantidas: `WITH` como etapas
+temporárias, `1.0 *` e `30.0 *` contra divisão inteira, `NULLIF` contra divisão por zero, taxas
+em frações (0,45 = 45%).
+
+### M / Power Query
+
+Cada `exemplos/<id>/power-query.m` é idêntico ao snippet exibido e é **validado pelo parser
+oficial** (`@microsoft/powerquery-parser`) nos testes. Os snippets embutem as linhas via `#table`,
+derivadas das mesmas fontes do case, e não exigem consulta externa renomeada. M prepara dados na
+atualização; DAX calcula medidas no contexto do relatório — os snippets M não são executados pelo
+site.
+
+**Estado de validação:** SQL executado e conferido contra os CSVs; M validado por parser;
+sincronia código ↔ arquivos garantida por teste. A execução completa dentro do Power BI Desktop
+continua sendo procedimento externo opcional.
+
+## 7. Instalação e execução
+
+Requisitos: Node.js 22+ (recomendado LTS) e npm.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # suíte completa (inclui auditoria SQL/M)
+npm run lint
+npm run build      # typecheck + build + 404.html → dist/
+npm run preview
+```
+
+Não é necessário nenhum script de preparação de mídia: foto e áudio já são arquivos locais em
+`public/media/`.
+
+## 8. Publicação no GitHub Pages
+
+1. Crie o repositório `greeneyester-maker/jose-cabral`.
+2. `git init`, commit e `git push` na branch `main`.
+3. **Settings → Pages → Source: GitHub Actions**.
+4. O workflow `.github/workflows/deploy.yml` executa `npm ci`, `npm test`, `npm run build` e
+   publica `dist/` a cada push. O site fica em https://greeneyester-maker.github.io/jose-cabral/.
+
+O `base` `/jose-cabral/` (página de projeto) está em `vite.config.ts`. Para publicar em
+`https://<usuário>.github.io/` (página de usuário), altere `base` para `"/"`; o basename do
+router e os caminhos de mídia se ajustam automaticamente.
+
+Checklist após publicar: abrir `/` e `/analises/` (inclusive por acesso direto), testar menus,
+abas, glossário e sliders, confirmar downloads CSV, áudio, fotografia, livro, LinkedIn e e-mail,
+inspecionar computador e celular sem cortes, conferir títulos e descrições.
+
+## 9. Atualização de conteúdo
+
+| Alteração desejada | Onde atualizar |
+| --- | --- |
+| E-mail e LinkedIn | `contact` em `src/lib/profile.ts` |
+| Endereço, título e descrição do livro | `profileBook` em `src/lib/profile.ts` |
+| Destino, título e origem do áudio | `profileAudio` em `src/lib/profile.ts` |
+| Caminhos de mídia | `profilePhoto`/`profileAudio` e `public/media/` |
+| Números de impacto | `impact` em `src/lib/profile.ts` |
+| Empresas, cargos, períodos e badges | `careerTimeline` em `src/lib/profile.ts` |
+| Definições de siglas | `glossary` em `src/lib/profile.ts` |
+| Explicação das disciplinas | `disciplines` e `analyticalPositioning` |
+| Relatos profissionais | `cases` em `src/lib/profile.ts` |
+| Ferramentas e KPIs | `technologies` e `kpiGroups` |
+| Formação, frases iniciais e parte da biografia | `src/pages/home.tsx` |
+| Cinco cases atuais | `src/lib/executive-analysis.ts` |
+| Exemplos em M | `src/lib/power-query-examples.ts` |
+| Cores, estilos, espaçamentos e temas | `src/styles.css` |
+| Título e descrição das páginas | `usePageMeta` em cada página |
+
+Ao atualizar um valor ou regra, atualize também seu teste. **Textos devem usar valores derivados
+das linhas-fonte**, nunca números literais: os testes de auditoria comparam SQL, M e CSV com o
+código, e qualquer valor "cravado" pode divergir silenciosamente dos dados.
+
+Os arquivos em `exemplos/` só precisam de edição manual se você mudar o SQL/M **fora** do código;
+o teste de sincronia falha se código e arquivos divergirem.
+
+## 10. Testes
+
+| Arquivo | Cobertura |
+| --- | --- |
+| `src/test/executive-analysis.test.ts` | Estoque, custos de cenários, ponte preço/mix/volume, padronização de serviço, ROI/cesta, CAC/ROAS e CSVs |
+| `src/test/formula-audit.test.ts` | Sincronia `exemplos/` ↔ código; SQL de cada case executado no sql.js contra os CSVs; M validado pelo parser do Power Query |
+| `src/test/career.test.ts` | Períodos e fatos selecionados da trajetória |
+| `src/test/profile-contact.test.ts` | Destinos oficiais de contato, livro e mídia local |
+| `src/test/app.test.tsx` | Renderização das rotas `/`, `/analises` e 404 |
+
+## 11. Design e acessibilidade
+
+- Direção visual limpa, inspirada na Apple, com Manrope, espaço em branco e acento esmeralda.
+- Cores e papéis semânticos centralizados em `src/styles.css` (modo claro e escuro definidos;
+  não há alternador de tema acionável).
+- Controles usam os componentes compartilhados (`Button`, `Tabs`, `Slider`, `Popover`).
+- Explicações de siglas com popovers acessíveis por clique e teclado.
+- Tabs para disciplinas e cases; slider rotulado e anúncios de resultados por `aria-live`.
+- Gráficos SVG com descrição acessível; tabelas com cabeçalhos e `caption`.
+- Imagens com texto alternativo; áudio com controles nativos e `preload="none"`.
+- Rolagem suave e animações reduzidas quando `prefers-reduced-motion` está ativo.
+- Layout responsivo sem pressupor que o visitante use mouse.
+
+Não declarar certificação WCAG: não foi realizada auditoria formal de acessibilidade.
+
+### Metadados
+
+`index.html` define idioma pt-BR, autor, viewport, fonte, favicon, OG e Twitter card.
+`usePageMeta` atualiza título, descrição e OG por rota no cliente. A `og:image` aponta para a
+fotografia publicada; substitua por uma imagem de compartilhamento dedicada (1200×630) se desejar.
+
+## 12. Segurança
+
+- Não há backend, banco, chaves ou variáveis de ambiente: nada de credencial a proteger.
+- Nenhuma dependência de telemetria ou CDN de plataforma.
+- O contato apenas abre aplicativos/destinos; não há armazenamento de mensagens.
+- Todo arquivo em `public/` é público por natureza (mídia incluída).
+- `npm audit` pode ser executado a qualquer momento; o build é reproduzível pelo `package-lock.json`.
+
+## 13. Problemas frequentes
+
+| Sintoma | Conferência recomendada |
+| --- | --- |
+| Página em branco no GitHub Pages | Conferir `base` em `vite.config.ts` (deve ser `/jose-cabral/`) |
+| `/analises` direto dá 404 | Esperado: o `404.html` carrega o SPA e a página correta é exibida |
+| Áudio ou foto não carregam | Confirmar arquivos em `public/media/` e o `base` do build |
+| Teste de sincronia falha | `exemplos/` divergiu do código: regere os arquivos ou ajuste o código |
+| Teste de SQL/M falha | Fórmula alterada sem atualizar dados, SQL, M ou textos |
+| Links do menu não rolarem | Âncoras `#id` existem em `home.tsx`; `scroll-padding-top` em `styles.css` |
+
+## 14. Inventário de arquivos
+
+```text
+jose-cabral/
+  .github/workflows/deploy.yml
+  .gitignore
+  .prettierignore
+  .prettierrc
+  eslint.config.js
+  index.html
+  package.json
+  package-lock.json
+  README.md
+  LEIA-ME-PRIMEIRO.md
+  DOCUMENTACAO.md
+  roadmap.md
+  AUDITORIA-CASES.md
+  tsconfig.json
+  vite.config.ts
+  vitest.config.ts
+  scripts/copy-404.mjs
+  exemplos/{comercial,pricing,servico,categoria,digital}/{consulta.sql,power-query.m,LEIA-ME.md,*.csv}
+  public/{favicon.ico,robots.txt,sitemap.xml,media/{jose-cabral.webp,perfil-jose-cabral.m4a}}
+  src/
+    App.tsx, main.tsx, styles.css
+    lib/{profile.ts,executive-analysis.ts,power-query-examples.ts,utils.ts,use-page-meta.ts}
+    components/{term-note.tsx,career-timeline.tsx,discipline-overview.tsx,analysis-portfolio.tsx}
+    components/ui/{button.tsx,badge.tsx,tabs.tsx,slider.tsx,popover.tsx}
+    pages/{home.tsx,analises.tsx,not-found.tsx}
+    test/{setup.ts,app.test.tsx,career.test.ts,executive-analysis.test.ts,formula-audit.test.ts,profile-contact.test.ts}
+```

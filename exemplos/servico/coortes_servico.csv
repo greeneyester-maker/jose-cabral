@@ -1,0 +1,5 @@
+﻿"ciclo";"entrega";"clientes";"inativos_90d";"otif";"soma_dias_entrega";"chamados";"chamados_sla"
+"Frequente";"No prazo";"600";"60";"570";"2400";"90";"81"
+"Frequente";"Com atraso";"200";"60";"0";"2000";"120";"60"
+"Sazonal";"No prazo";"200";"80";"180";"1000";"40";"36"
+"Sazonal";"Com atraso";"100";"50";"0";"1200";"70";"28"

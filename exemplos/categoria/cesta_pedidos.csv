@@ -1,0 +1,5 @@
+﻿"combinacao";"pedidos";"tem_a";"tem_b"
+"A e B";"180";"1";"1"
+"Somente A";"220";"1";"0"
+"Somente B";"120";"0";"1"
+"Sem A ou B";"480";"0";"0"

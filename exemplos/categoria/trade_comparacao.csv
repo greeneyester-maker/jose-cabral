@@ -1,0 +1,5 @@
+﻿"grupo";"periodo";"unidades";"receita";"custo_produtos";"verba"
+"Ação";"Antes";"1000";"100000";"60000";"0"
+"Ação";"Depois";"1400";"126000";"84000";"5000"
+"Controle";"Antes";"900";"90000";"54000";"0"
+"Controle";"Depois";"1080";"108000";"64800";"0"
