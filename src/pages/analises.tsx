@@ -8,7 +8,7 @@ const title = "Cases Executivos de Dados & KPIs — José Cabral";
 const description = "Cinco cases aprofundados de inteligência comercial, pricing, serviço, trade e aquisição digital, com diagnósticos executivos, simulações e fontes auditáveis de José Cabral.";
 
 export default function Analyses() {
-  usePageMeta(title, description);
+  usePageMeta(title, description, "/analises");
   return <main>
     <header className="site-header"><div className="page-width h-16 flex items-center justify-between gap-3"><Link to="/" className="text-lg font-semibold">José Cabral<span className="text-primary">.</span></Link><Button variant="ghost" size="sm" asChild><Link to="/"><ArrowLeft />Voltar ao perfil</Link></Button></div></header>
     <section className="page-width pt-12 md:pt-20 pb-16 md:pb-24">

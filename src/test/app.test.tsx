@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { AppRoutes } from "@/App";
 import { executiveCases } from "@/lib/executive-analysis";
 import { profileBooks } from "@/lib/profile";
+import { SITE_URL } from "@/lib/use-page-meta";
 
 function renderAt(path: string) {
   return render(
@@ -15,6 +16,18 @@ function renderAt(path: string) {
 }
 
 describe("App routing", () => {
+  it("updates the canonical link per route", () => {
+    for (const [path, canonical] of [
+      ["/", `${SITE_URL}/`],
+      ["/analises", `${SITE_URL}/analises`],
+      ["/livros", `${SITE_URL}/livros`],
+    ] as const) {
+      renderAt(path);
+      const link = document.querySelector('link[rel="canonical"]');
+      expect(link?.getAttribute("href")).toBe(canonical);
+    }
+  });
+
   it("renders the profile home page at /", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { level: 1, name: /José Cabral/ })).toBeInTheDocument();

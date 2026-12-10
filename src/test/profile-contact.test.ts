@@ -36,8 +36,8 @@ describe("Profile books", () => {
     }
   });
   it("uses local cover images and a CTA per book", () => {
-    expect(profileBooks[0]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-01.jpg`);
-    expect(profileBooks[1]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-02.jpg`);
+    expect(profileBooks[0]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-01-600.jpg`);
+    expect(profileBooks[1]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-02-600.jpg`);
     for (const book of profileBooks) {
       expect(book.cta.length).toBeGreaterThan(3);
       expect(book.cover).not.toMatch(/https?:\/\//);
@@ -48,7 +48,7 @@ describe("Profile books", () => {
 describe("Profile media destinations", () => {
   it("serves audio and portrait from local media, without external CDN", () => {
     expect(profileAudio.url).toBe(`${import.meta.env.BASE_URL}media/perfil-jose-cabral.m4a`);
-    expect(profilePhoto.url).toBe(`${import.meta.env.BASE_URL}media/jose-cabral.webp`);
+    expect(profilePhoto.url).toBe(`${import.meta.env.BASE_URL}media/jose-cabral-640.webp`);
     expect(profileAudio.url).not.toMatch(/__l5e|lovable|https?:\/\//);
     expect(profilePhoto.url).not.toMatch(/__l5e|lovable|https?:\/\//);
   });

@@ -162,6 +162,11 @@ react-day-picker, zod e os mais de 40 componentes `ui/` sem uso. O módulo legad
 - `tsconfig.json`: modo estrito (inclui `noUncheckedIndexedAccess` e `exactOptionalPropertyTypes`), alias `@/*`.
 - `src/styles.css`: Tailwind v4, fontes semânticas, cores, temas e estilos responsivos.
 - `eslint.config.js`: análise estática sem plugin de formatação (Prettier fica em script separado).
+- `scripts/otimizar-imagens.mjs`: redimensiona `public/media/` para 2x o tamanho real de exibição,
+  preservando a qualidade (gera `jose-cabral-640.webp`, `livro-01-600.jpg`, `livro-02-600.jpg`).
+  Rode antes de publicar ao trocar imagens.
+- `scripts/preparar-paginas.mjs`: materializa `404.html` (com `noindex`), `analises/index.html` e
+  `livros/index.html` com o canonical de cada rota.
 
 ## 5. Casos, fórmulas e auditoria
 
@@ -312,9 +317,13 @@ Não declarar certificação WCAG: não foi realizada auditoria formal de acessi
 
 ### Metadados
 
-`index.html` define idioma pt-BR, autor, viewport, fonte, favicon, OG e Twitter card.
-`usePageMeta` atualiza título, descrição e OG por rota no cliente. A `og:image` aponta para a
-fotografia publicada; substitua por uma imagem de compartilhamento dedicada (1200×630) se desejar.
+`index.html` define idioma pt-BR, autor, viewport, fonte, favicon, OG, Twitter card, **link
+canonical**, **dados estruturados (JSON-LD: Person, ProfilePage e os dois livros)** e o beacon do
+Cloudflare Web Analytics. `usePageMeta` atualiza título, descrição, OG e **canonical** por rota no
+cliente; o build ainda grava o canonical correto no HTML estático de cada rota
+(`scripts/preparar-paginas.mjs`), e a página 404 sai com `noindex`. A `og:image` usa a fotografia
+otimizada; as capas dos livros podem substituí-la em `/livros` quando o compartilhamento social for
+prioridade.
 
 ## 12. Segurança
 

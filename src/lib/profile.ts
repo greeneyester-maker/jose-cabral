@@ -81,7 +81,7 @@ export const contact = {
 };
 
 export const profilePhoto = {
-  url: media("media/jose-cabral.webp"),
+  url: media("media/jose-cabral-640.webp"),
   alt: "Retrato de José Cabral",
 };
 
@@ -98,14 +98,14 @@ export const profileBooks: ProfileBook[] = [
     title: "Desvendando o Mundo da Análise de Dados",
     url: "https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/",
     description: "Uma leitura que traduz a complexidade da análise de dados em inteligência prática de negócio para tomadores de decisão.",
-    cover: media("media/livro-01.jpg"),
+    cover: media("media/livro-01-600.jpg"),
     cta: "Ler o livro",
   },
   {
     title: "A Revolução dos Dados na Era da IA",
     url: "https://greeneyester-maker.github.io/revolucao-dos-dados/#/",
     description: "O que a máquina absorve, o que sobra para você e como se tornar o profissional que ninguém substitui. A análise de dados não acaba quando a máquina analisa: ela muda de dono.",
-    cover: media("media/livro-02.jpg"),
+    cover: media("media/livro-02-600.jpg"),
     cta: "Ler o livro",
   },
 ];

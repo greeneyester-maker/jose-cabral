@@ -8,7 +8,7 @@ const title = "Livros — José Cabral";
 const description = "Dois livros de José Cabral para tornar a análise de dados acessível a quem decide: Desvendando o Mundo da Análise de Dados e A Revolução dos Dados na Era da IA.";
 
 export default function Livros() {
-  usePageMeta(title, description);
+  usePageMeta(title, description, "/livros");
   return (
     <main>
       <header className="site-header">
