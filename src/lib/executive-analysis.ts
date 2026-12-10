@@ -44,6 +44,42 @@ export const commercialMeasures = {
   previousCoverage: sum(previous, r => r.active) / sum(previous, r => r.accounts),
   stockDays: closingStock / sum(current, r => r.sellOut) * 30,
 };
+// Medidas de um único mês para um subconjunto de regiões (usado pelos filtros do dashboard).
+export function commercialMonthMeasures(rows: typeof commercialRows, month: 'M1' | 'M2') {
+  const monthRows = rows.filter(r => r.month === month);
+  const monthRevenue = sum(monthRows, r => r.revenue);
+  const monthSellOut = sum(monthRows, r => r.sellOut);
+  const monthSellIn = sum(monthRows, r => r.sellIn);
+  const monthOpening = sum(monthRows, r => r.opening);
+  const monthClosing = sum(monthRows, r => r.opening + r.sellIn - r.sellOut);
+  const monthAccounts = sum(monthRows, r => r.accounts);
+  const monthOrders = sum(monthRows, r => r.orders);
+  return {
+    attainment: monthRevenue / sum(monthRows, r => r.target),
+    sellIn: monthSellIn,
+    sellOut: monthSellOut,
+    coverage: sum(monthRows, r => r.active) / monthAccounts,
+    stockDays: monthClosing / monthSellOut * 30,
+    closingStock: monthClosing,
+    openingStock: monthOpening,
+    sellThrough: monthSellOut / (monthOpening + monthSellIn),
+    avgOrder: monthRevenue / monthOrders,
+    inactive: monthAccounts - sum(monthRows, r => r.active),
+  };
+}
+// Crescimentos entre M1 e M2 para o subconjunto informado (sempre comparando os dois meses).
+export function commercialGrowth(rows: typeof commercialRows) {
+  const month1 = commercialMonthMeasures(rows, 'M1');
+  const month2 = commercialMonthMeasures(rows, 'M2');
+  return {
+    sellInGrowth: month2.sellIn / month1.sellIn - 1,
+    sellOutGrowth: month2.sellOut / month1.sellOut - 1,
+    coverageFrom: month1.coverage,
+    coverageTo: month2.coverage,
+    stockDaysFrom: month1.stockDays,
+    stockDaysTo: month2.stockDays,
+  };
+}
 // Referências do Nordeste em M2, derivadas das próprias linhas (sem valores cravados).
 const nordeste = current.find(row => row.region === 'Nordeste');
 const nordesteClosing = nordeste ? nordeste.opening + nordeste.sellIn - nordeste.sellOut : 0;

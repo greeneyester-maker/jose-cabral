@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { commercialRows, commercialMeasures, commercialScenario, pricingBridge, pricingScenario, serviceMeasures, serviceRows, serviceScenario, categoryMeasures, categoryScenario, digitalMeasures, digitalScenario, digitalRows, sourceCsv, executiveCases } from '@/lib/executive-analysis';
+import { commercialRows, commercialMeasures, commercialMonthMeasures, commercialGrowth, commercialScenario, pricingBridge, pricingScenario, serviceMeasures, serviceRows, serviceScenario, categoryMeasures, categoryScenario, digitalMeasures, digitalScenario, digitalRows, sourceCsv, executiveCases } from '@/lib/executive-analysis';
 
 describe('Executive case calculations', () => {
   it('reconciles regional inventory from M1 to M2', () => {
@@ -15,6 +15,24 @@ describe('Executive case calculations', () => {
   it('includes contact costs even when no accounts reactivate', () => {
     expect(commercialScenario(0).contribution).toBe(-15900);
     expect(commercialScenario(20).expectedAccounts).toBe(106);
+  });
+  it('recomputes month measures for filtered regions', () => {
+    const all = commercialMonthMeasures(commercialRows, 'M2');
+    expect(all.attainment).toBeCloseTo(commercialMeasures.attainment, 9);
+    expect(all.coverage).toBeCloseTo(commercialMeasures.coverage, 9);
+    expect(all.stockDays).toBeCloseTo(commercialMeasures.stockDays, 9);
+    expect(all.avgOrder).toBeCloseTo(2200000 / 1120, 6);
+    expect(all.sellThrough).toBeCloseTo(7900 / 18800, 6);
+
+    const sudeste = commercialMonthMeasures(commercialRows.filter(r => r.region === 'Sudeste'), 'M2');
+    expect(sudeste.attainment).toBeCloseTo(1000000 / 950000, 9);
+    expect(sudeste.stockDays).toBeCloseTo(4500 / 3700 * 30, 9);
+    expect(sudeste.inactive).toBe(120);
+
+    const nordeste = commercialGrowth(commercialRows.filter(r => r.region === 'Nordeste'));
+    expect(nordeste.sellInGrowth).toBeCloseTo(2600 / 2000 - 1, 9);
+    expect(nordeste.sellOutGrowth).toBeCloseTo(1700 / 1800 - 1, 9);
+    expect(nordeste.coverageTo).toBeCloseTo(200 / 400, 9);
   });
   it('closes the exact volume mix price bridge', () => {
     expect(pricingBridge.price).toBe(-50000);

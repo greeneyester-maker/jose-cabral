@@ -73,6 +73,13 @@ Apresenta cinco abas: Comercial, Pricing, Serviço, Trade e cesta, Aquisição d
 contém pergunta executiva, conexão com o perfil, KPIs, métricas, diagnóstico, comparação
 gráfica, evidências, simulação, plano de ação, fórmulas, bases, SQL, M e limitações.
 
+**Mini-dashboards:** os gráficos são do kit próprio em `src/components/charts/` — barras
+agrupadas com eixo, gridlines e tooltip no hover, mais a alternância "ver como tabela"
+(`ChartFrame`) e a ponte de efeitos divergente (`EffectBridge`) no case de pricing. O **Case 01
+( Saúde comercial)** tem **filtros de região e mês**: cartões de KPI e gráficos são recalculados
+ao vivo a partir das linhas brutas (`commercialMonthMeasures`/`commercialGrowth`), e uma nota
+indica quando o diagnóstico escrito refere-se ao consolidado.
+
 ### 2.3 Página de livros `/livros`
 
 Arquivo: `src/pages/livros.tsx`. Apresenta os dois livros de `profileBooks`, cada um com **capa**,
@@ -119,6 +126,7 @@ src/lib/profile.ts          # conteúdo do perfil (browser-safe, sem banco nem c
 src/lib/executive-analysis.ts # dados, métricas e cenários dos cinco cases
 src/lib/power-query-examples.ts # snippets M demonstrativos
 src/components/             # componentes de conteúdo + controles UI utilizados
+    charts/                 # kit de gráficos SVG dos cases (barras, ponte, tooltip, tabela)
 public/                     # favicon, robots.txt, sitemap.xml, media/
 exemplos/                   # CSV + SQL + M de cada case
 scripts/preparar-paginas.mjs # 404.html + analises/index.html no build
@@ -371,6 +379,7 @@ jose-cabral/
     App.tsx, main.tsx, styles.css
     lib/{profile.ts,executive-analysis.ts,power-query-examples.ts,utils.ts,use-page-meta.ts}
     components/{term-note.tsx,career-timeline.tsx,discipline-overview.tsx,analysis-portfolio.tsx}
+    components/charts/{index.ts,chart-utils.ts,chart-frame.tsx,bar-grouped.tsx,effect-bridge.tsx}
     components/ui/{button.tsx,badge.tsx,tabs.tsx,slider.tsx,popover.tsx}
     pages/{home.tsx,analises.tsx,livros.tsx,not-found.tsx}
     test/{setup.ts,app.test.tsx,career.test.ts,executive-analysis.test.ts,formula-audit.test.ts,profile-contact.test.ts}
