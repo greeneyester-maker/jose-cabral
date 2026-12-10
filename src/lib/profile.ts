@@ -97,7 +97,7 @@ export const profileBooks: ProfileBook[] = [
   {
     title: "Desvendando o Mundo da Análise de Dados",
     url: "https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/",
-    description: "Uma leitura que traduz a complexidade da análise de dados em inteligência prática de negócio para tomadores de decisão. Profundidade nos dados. Clareza para decidir.",
+    description: "Uma leitura que traduz a complexidade da análise de dados em inteligência prática de negócio para tomadores de decisão.",
     cover: media("media/livro-01.jpg"),
     cta: "Ler o livro",
   },
