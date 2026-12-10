@@ -91,16 +91,22 @@ export const profileAudio = {
   source: "Gerado com IA · Google NotebookLM",
 };
 
-export const profileBooks: { title: string; url: string; description: string }[] = [
+export type ProfileBook = { title: string; url: string; description: string; cover: string; cta: string };
+
+export const profileBooks: ProfileBook[] = [
   {
     title: "Desvendando o Mundo da Análise de Dados",
     url: "https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/",
-    description: "Uma leitura que traduz a complexidade da análise de dados em inteligência prática de negócio para tomadores de decisão.",
+    description: "Uma leitura que traduz a complexidade da análise de dados em inteligência prática de negócio para tomadores de decisão. Profundidade nos dados. Clareza para decidir.",
+    cover: media("media/livro-01.jpg"),
+    cta: "Ler o livro",
   },
   {
     title: "A Revolução dos Dados na Era da IA",
     url: "https://greeneyester-maker.github.io/revolucao-dos-dados/#/",
-    description: "A análise de dados não acaba quando a máquina analisa. Ela muda de dono — e o profissional de BI muda de lugar.",
+    description: "O que a máquina absorve, o que sobra para você e como se tornar o profissional que ninguém substitui. A análise de dados não acaba quando a máquina analisa: ela muda de dono.",
+    cover: media("media/livro-02.jpg"),
+    cta: "Ler o livro",
   },
 ];
 

@@ -60,7 +60,7 @@ Arquivo: `src/pages/home.tsx` (conteúdo em `src/lib/profile.ts`).
 | Entre em contato | `#contato` | E-mail e LinkedIn |
 
 O cabeçalho possui navegação horizontal em telas a partir do breakpoint `xl` e menu recolhível
-nas menores. O link **Livro** também está nesse menu.
+nas menores. As abas **Análises** e **Livros** (rotas internas) também estão nos dois menus.
 
 A formação e parte da biografia permanecem com textos diretamente em `home.tsx`; não é correto
 afirmar que todo o conteúdo do site está integralmente separado do JSX.
@@ -73,7 +73,14 @@ Apresenta cinco abas: Comercial, Pricing, Serviço, Trade e cesta, Aquisição d
 contém pergunta executiva, conexão com o perfil, KPIs, métricas, diagnóstico, comparação
 gráfica, evidências, simulação, plano de ação, fórmulas, bases, SQL, M e limitações.
 
-### 2.3 Destinos externos e mídia
+### 2.3 Página de livros `/livros`
+
+Arquivo: `src/pages/livros.tsx`. Apresenta os dois livros de `profileBooks`, cada um com **capa**,
+título, descrição, selo "Leitura digital" e um **CTA próprio** ("Ler o livro", com nome acessível
+`Ler o livro: <título>`) que abre o livro em nova guia. É o destino do botão **"Ler meus livros"**
+do topo e da aba **Livros** do cabeçalho.
+
+### 2.4 Destinos externos e mídia
 
 - **Livro 01 —** *Desvendando o Mundo da Análise de Dados:* https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/
 - **Livro 02 —** *A Revolução dos Dados na Era da IA:* https://greeneyester-maker.github.io/revolucao-dos-dados/#/
@@ -87,12 +94,13 @@ utiliza `mailto:`. Nenhuma mídia depende de CDN externo: os caminhos usam `impo
 que acompanha o `base` do Vite. Os dois livros estão em `profileBooks` (`src/lib/profile.ts`) e
 aparecem no botão do cabeçalho, nos botões do topo e na seção de formação.
 
-### 2.4 Rotas diretas e página 404
+### 2.5 Rotas diretas e página 404
 
 O build materializa as rotas do SPA em arquivos reais (`scripts/preparar-paginas.mjs`):
 
 - `dist/analises/index.html` — o acesso direto a `/jose-cabral/analises` resolve como arquivo
   (o Pages redireiona para `/analises/`), e o SPA renderiza a página dos cases.
+- `dist/livros/index.html` — mesmo mecanismo para `/jose-cabral/livros`.
 - `dist/404.html` — cópia do `index.html` para caminhos desconhecidos.
 - `src/pages/not-found.tsx`, em português, ligada às duas rotas principais.
 
@@ -263,6 +271,8 @@ inspecionar computador e celular sem cortes, conferir títulos e descrições.
 | Relatos profissionais | `cases` em `src/lib/profile.ts` |
 | Ferramentas e KPIs | `technologies` e `kpiGroups` |
 | Formação, frases iniciais e parte da biografia | `src/pages/home.tsx` |
+| Livros (títulos, links, capas, CTAs) | `profileBooks` em `src/lib/profile.ts` |
+| Capas dos livros | `public/media/livro-01.jpg` e `public/media/livro-02.jpg` |
 | Cinco cases atuais | `src/lib/executive-analysis.ts` |
 | Exemplos em M | `src/lib/power-query-examples.ts` |
 | Cores, estilos, espaçamentos e temas | `src/styles.css` |
@@ -347,12 +357,12 @@ jose-cabral/
   vitest.config.ts
   scripts/preparar-paginas.mjs
   exemplos/{comercial,pricing,servico,categoria,digital}/{consulta.sql,power-query.m,LEIA-ME.md,*.csv}
-  public/{favicon.ico,robots.txt,sitemap.xml,media/{jose-cabral.webp,perfil-jose-cabral.m4a}}
+  public/{favicon.ico,robots.txt,sitemap.xml,media/{jose-cabral.webp,perfil-jose-cabral.m4a,livro-01.jpg,livro-02.jpg}}
   src/
     App.tsx, main.tsx, styles.css
     lib/{profile.ts,executive-analysis.ts,power-query-examples.ts,utils.ts,use-page-meta.ts}
     components/{term-note.tsx,career-timeline.tsx,discipline-overview.tsx,analysis-portfolio.tsx}
     components/ui/{button.tsx,badge.tsx,tabs.tsx,slider.tsx,popover.tsx}
-    pages/{home.tsx,analises.tsx,not-found.tsx}
+    pages/{home.tsx,analises.tsx,livros.tsx,not-found.tsx}
     test/{setup.ts,app.test.tsx,career.test.ts,executive-analysis.test.ts,formula-audit.test.ts,profile-contact.test.ts}
 ```

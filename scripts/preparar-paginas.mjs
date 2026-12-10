@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
 const index = resolve(dist, "index.html");
-const routes = ["analises"];
+const routes = ["analises", "livros"];
 
 copyFileSync(index, resolve(dist, "404.html"));
 for (const route of routes) {

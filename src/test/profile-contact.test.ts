@@ -35,6 +35,14 @@ describe("Profile books", () => {
       expect(url.protocol).toBe("https:");
     }
   });
+  it("uses local cover images and a CTA per book", () => {
+    expect(profileBooks[0]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-01.jpg`);
+    expect(profileBooks[1]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-02.jpg`);
+    for (const book of profileBooks) {
+      expect(book.cta.length).toBeGreaterThan(3);
+      expect(book.cover).not.toMatch(/https?:\/\//);
+    }
+  });
 });
 
 describe("Profile media destinations", () => {

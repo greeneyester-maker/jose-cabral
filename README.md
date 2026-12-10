@@ -40,7 +40,7 @@ npm run format      # formata com Prettier (opcional)
 index.html                  # documento base, meta tags PT-BR, OG, fonte, favicon
 src/
   main.tsx                  # entrada do SPA (BrowserRouter com basename do base do Vite)
-  App.tsx                   # rotas
+  App.tsx                   # rotas: / (perfil), /analises (cases), /livros (livros)
   pages/home.tsx            # página de perfil (ex-rota "/")
   pages/analises.tsx        # página dos cases (ex-rota "/analises")
   pages/not-found.tsx       # 404 em português

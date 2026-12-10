@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { AppRoutes } from "@/App";
 import { executiveCases } from "@/lib/executive-analysis";
+import { profileBooks } from "@/lib/profile";
 
 function renderAt(path: string) {
   return render(
@@ -25,6 +26,16 @@ describe("App routing", () => {
     expect(screen.getByRole("heading", { level: 1, name: /Cases de inteligência comercial/ })).toBeInTheDocument();
     for (const example of executiveCases) {
       expect(screen.getByRole("tab", { name: new RegExp(example.name) })).toBeInTheDocument();
+    }
+  });
+
+  it("renders the livros page at /livros with a CTA per book", () => {
+    renderAt("/livros");
+    expect(screen.getByRole("heading", { level: 1, name: /Meus livros/ })).toBeInTheDocument();
+    for (const book of profileBooks) {
+      expect(screen.getByRole("heading", { level: 2, name: book.title })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: `${book.cta}: ${book.title}` })).toHaveAttribute("href", book.url);
+      expect(screen.getByAltText(`Capa do livro ${book.title}`)).toBeInTheDocument();
     }
   });
 

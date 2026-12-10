@@ -35,4 +35,5 @@
       (validação automatizada: SQL executado no sql.js e M validado pelo parser — ver AUDITORIA-CASES.md).
 - [x] Substituir números cravados nos textos dos cases por cálculo derivado das linhas-fonte.
 - [x] Publicar em `greeneyester-maker/jose-cabral` (página de projeto) com Pages via GitHub Actions e `base` `/jose-cabral/`.
+- [x] Incluir os dois livros: página `/livros` com capas e CTA por livro; hero com "Ler meus livros" e aba Livros no cabeçalho.
 - [ ] Verificar o site publicado: `/`, `/analises/`, áudio, foto, livro, LinkedIn,CSV e links.

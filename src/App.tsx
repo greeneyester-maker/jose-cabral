@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import Home from "./pages/home";
 import Analyses from "./pages/analises";
+import Livros from "./pages/livros";
 import NotFound from "./pages/not-found";
 
 export function AppRoutes() {
@@ -8,6 +9,7 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/analises" element={<Analyses />} />
+      <Route path="/livros" element={<Livros />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
