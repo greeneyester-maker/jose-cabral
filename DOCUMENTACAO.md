@@ -75,16 +75,17 @@ gráfica, evidências, simulação, plano de ação, fórmulas, bases, SQL, M e 
 
 ### 2.3 Destinos externos e mídia
 
-- **Livro:** https://greeneyester-maker.github.io/desvendando-analise-de-dados/
-- **Título exibido:** Desvendando o Mundo da Análise de Dados.
+- **Livro 01 —** *Desvendando o Mundo da Análise de Dados:* https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/
+- **Livro 02 —** *A Revolução dos Dados na Era da IA:* https://greeneyester-maker.github.io/revolucao-dos-dados/#/
 - **E-mail:** jose.a.cabral@hotmail.com
 - **LinkedIn:** https://www.linkedin.com/in/jos%C3%A9-cabral-81721a8a
 - **Áudio:** `public/media/perfil-jose-cabral.m4a` (arquivo local, ~17 MB, reprodução nativa).
 - **Fotografia:** `public/media/jose-cabral.webp` (arquivo local).
 
-Livro e LinkedIn abrem em nova guia com `target="_blank"` e `rel="noopener noreferrer"`. E-mail
+Livros e LinkedIn abrem em nova guia com `target="_blank"` e `rel="noopener noreferrer"`. E-mail
 utiliza `mailto:`. Nenhuma mídia depende de CDN externo: os caminhos usam `import.meta.env.BASE_URL`,
-que acompanha o `base` do Vite.
+que acompanha o `base` do Vite. Os dois livros estão em `profileBooks` (`src/lib/profile.ts`) e
+aparecem no botão do cabeçalho, nos botões do topo e na seção de formação.
 
 ### 2.4 Rotas diretas e página 404
 

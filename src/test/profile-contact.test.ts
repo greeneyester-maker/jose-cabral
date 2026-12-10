@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contact, profileBook, profileAudio, profilePhoto } from "@/lib/profile";
+import { contact, profileBooks, profileAudio, profilePhoto } from "@/lib/profile";
 
 describe("Official contact destinations", () => {
   it("uses José's supplied email address", () => {
@@ -13,10 +13,31 @@ describe("Official contact destinations", () => {
   });
 });
 
-describe("Profile media destinations", () => {
-  it("uses José's supplied book address", () => {
-    expect(profileBook.url).toBe("https://greeneyester-maker.github.io/desvendando-analise-de-dados/");
+describe("Profile books", () => {
+  it("lists both published books in order", () => {
+    expect(profileBooks).toHaveLength(2);
+    expect(profileBooks.map(book => book.url)).toEqual([
+      "https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/",
+      "https://greeneyester-maker.github.io/revolucao-dos-dados/#/",
+    ]);
   });
+  it("keeps book titles and descriptions", () => {
+    for (const book of profileBooks) {
+      expect(book.title.length).toBeGreaterThan(5);
+      expect(book.description.length).toBeGreaterThan(20);
+    }
+    expect(profileBooks[1]?.title).toBe("A Revolução dos Dados na Era da IA");
+  });
+  it("serves every book from the user's GitHub Pages domain over HTTPS", () => {
+    for (const book of profileBooks) {
+      const url = new URL(book.url);
+      expect(url.hostname).toBe("greeneyester-maker.github.io");
+      expect(url.protocol).toBe("https:");
+    }
+  });
+});
+
+describe("Profile media destinations", () => {
   it("serves audio and portrait from local media, without external CDN", () => {
     expect(profileAudio.url).toBe(`${import.meta.env.BASE_URL}media/perfil-jose-cabral.m4a`);
     expect(profilePhoto.url).toBe(`${import.meta.env.BASE_URL}media/jose-cabral.webp`);
