@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, LayoutDashboard, BookOpenCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnalysisPortfolio } from "@/components/analysis-portfolio";
 import { usePageMeta } from "@/lib/use-page-meta";
+
+const casesUrl = (path: string) => `${import.meta.env.BASE_URL}casos/${path}`;
 
 const title = "Cases Executivos de Dados & KPIs — José Cabral";
 const description = "Cinco cases aprofundados de inteligência comercial, pricing, serviço, trade e aquisição digital, com diagnósticos executivos, simulações e fontes auditáveis de José Cabral.";
@@ -15,7 +17,89 @@ export default function Analyses() {
       <p className="eyebrow text-primary">Portfólio analítico · José Cabral</p>
       <h1 className="section-title mt-5 max-w-3xl">Cases de inteligência comercial.<br /><span className="text-muted-foreground">Além do indicador.</span></h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Metas batidas com demanda em queda. Crescimento que destrói margem. Receita de mídia sem retorno econômico. Cinco decisões em que o número isolado não conta toda a história.</p>
-      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Demonstrações com dados simulados</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os números, produtos e cenários são fictícios. Não são dados de antigos empregadores nem resultados realizados. Os exemplos demonstram métodos ligados à minha experiência, sem expor informações confidenciais.</p></div>
+      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Demonstrações com dados simulados</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os números, produtos e cenários são fictícios. Os painéis de Ipiranga e Nestlé foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados. Os exemplos demonstram métodos ligados à minha experiência, sem expor informações confidenciais.</p></div>
+
+      <section className="mt-12">
+        <p className="eyebrow text-primary">Case completo · painel executivo</p>
+        <h2 className="mt-5 text-2xl md:text-3xl font-semibold leading-tight max-w-3xl">
+          Além dos indicadores: uma torre de controle inteira, pronta para rodar.
+        </h2>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          Case demonstrativo construído para processo seletivo — dados sintéticos, sem nenhuma informação
+          confidencial. O painel cobre o ciclo completo de planejamento integrado: síntese executiva,
+          mercado e demanda, restrições de supply, execução diária e governança.
+        </p>
+        <div className="mt-7 grid md:grid-cols-2 gap-5">
+          {/* Case 2 — Torre de Controle DSP (Nestlé / Valenza) */}
+          <a
+            href={casesUrl("nestle-brasil/")}
+            className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:col-span-2"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Painel executivo · case para processo seletivo</p>
+                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle DSP — Nestlé Brasil</h3>
+              </div>
+              <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+              Case completo de S&OP para uma grande indústria de alimentos: evolução da demanda
+              (faturado vs. estatístico vs. consensuado), matriz de exceção por bias e cobertura,
+              radar de exceções prioritárias, Pareto de clientes e leitura de produtos — com dados
+              hipotéticos.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                Abrir o painel <ArrowUpRight className="size-4" aria-hidden="true" />
+              </p>
+              <a
+                href={casesUrl("valenza-alimentos/")}
+                className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                Ver a versão anonimizada (Valenza Alimentos)
+              </a>
+            </div>
+          </a>
+          <a
+            href={casesUrl("ipiranga-torre/")}
+            className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Painel interativo</p>
+                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle IBP</h3>
+              </div>
+              <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Seis telas executivas: decisões do ciclo, consenso de demanda, trade-off de capacidade,
+              torre de exceções, scorecard PDCAL e storytelling.
+            </p>
+            <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              Abrir o painel <ArrowUpRight className="size-4" aria-hidden="true" />
+            </p>
+          </a>
+          <a
+            href={casesUrl("ipiranga-guia/")}
+            className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Guia de leitura</p>
+                <h3 className="mt-2 text-xl font-semibold leading-tight">Como conduzir a leitura</h3>
+              </div>
+              <BookOpenCheck className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              O painel explicado em menos de cinco minutos: o que cada indicador significa, como funcionam
+              os alertas de governança e um checklist para comitê.
+            </p>
+            <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              Abrir o guia <ArrowUpRight className="size-4" aria-hidden="true" />
+            </p>
+          </a>
+        </div>
+      </section>
       <AnalysisPortfolio />
     </section>
     <footer className="border-t border-border"><div className="page-width py-7 flex flex-wrap justify-between gap-4 text-xs text-muted-foreground"><span>José Cabral · Inteligência Comercial & BI</span><Button variant="link" size="sm" className="p-0 h-auto" asChild><Link to="/">Conhecer minha trajetória <ArrowLeft /></Link></Button></div></footer>
