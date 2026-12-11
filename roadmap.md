@@ -37,6 +37,7 @@
 - [x] Publicar em `greeneyester-maker/jose-cabral` (página de projeto) com Pages via GitHub Actions e `base` `/jose-cabral/`.
 - [x] Incluir os dois livros: página `/livros` com capas e CTA por livro; hero com "Ler meus livros" e aba Livros no cabeçalho.
 - [x] Polir os cases: kit de gráficos SVG próprio (barras com eixo/gridlines/tooltip, ponte de efeitos, toggle tabela) e filtros de região/mês no Case 01.
+- [x] Aplicar a pele Apple (skill apple-dashboard) nos 4 painéis de cases via `scripts/aplicar-apple-skin.mjs` (idempotente); links dos painéis abrem em nova aba.
 - [ ] Cases novos: diagnóstico de queda de vendas e market share/distribuição.
 - [ ] Seção "Como eu encaro um teste prático" (5 passos) na página de análises.
 - [ ] Verificar o site publicado: `/`, `/analises/`, áudio, foto, livro, LinkedIn,CSV e links.
