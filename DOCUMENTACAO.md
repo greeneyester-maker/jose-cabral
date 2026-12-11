@@ -74,11 +74,23 @@ contém pergunta executiva, conexão com o perfil, KPIs, métricas, diagnóstico
 gráfica, evidências, simulação, plano de ação, fórmulas, bases, SQL, M e limitações.
 
 **Mini-dashboards:** os gráficos são do kit próprio em `src/components/charts/` — barras
-agrupadas com eixo, gridlines e tooltip no hover, mais a alternância "ver como tabela"
-(`ChartFrame`) e a ponte de efeitos divergente (`EffectBridge`) no case de pricing. O **Case 01
-( Saúde comercial)** tem **filtros de região e mês**: cartões de KPI e gráficos são recalculados
-ao vivo a partir das linhas brutas (`commercialMonthMeasures`/`commercialGrowth`), e uma nota
-indica quando o diagnóstico escrito refere-se ao consolidado.
+horizontais agrupadas (uma faixa própria por categoria, valor impresso em cada barra, gridlines
+e tooltip no hover), mais a alternância "ver como tabela" (`ChartFrame`) e a ponte de efeitos
+(`EffectBridge`) no case de pricing, com âncoras partindo do zero e zero na base quando não há
+valores negativos. Todos os SVG são desenhados na largura real do container (`use-measure.ts`),
+para os rótulos não encolherem com o `viewBox`, e cada gráfico vive em uma superfície de card
+(`ChartFrame` renderiza `figure.widget`). O **Case 01 ( Saúde comercial)** tem **filtros de
+região e mês**: cartões de KPI e gráficos são recalculados ao vivo a partir das linhas brutas
+(`commercialMonthMeasures`/`commercialGrowth`), e uma nota indica quando o diagnóstico escrito
+refere-se ao consolidado.
+
+**Shell dos dashboards (estilo Apple):** as peças reutilizáveis ficam em
+`src/components/dashboard/` — `segmented.tsx` (controle de abas que preserva `role="tab"` e a
+navegação por teclado, compondo os primitivos Radix), `widget-card.tsx` (superfície `Widget`,
+`DashboardToolbar`), `kpi-card.tsx` (`KpiCard`/`KpiDelta`/`KpiGrid`, com números `tabular-nums`
+e variação indicada por seta e sinal, nunca só por cor) e `filter-bar.tsx` (chips com
+`aria-pressed` e ação de restaurar). Os utilitários visuais `.widget` e `.dashboard-toolbar`
+estão em `src/styles.css`, reaproveitando os tokens existentes.
 
 ### 2.3 Página de livros `/livros`
 

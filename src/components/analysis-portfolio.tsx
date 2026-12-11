@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { ArrowUpRight, Download, FlaskConical, Info, ShieldCheck, RotateCcw, Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent, SegmentedList, SegmentedTrigger } from '@/components/dashboard/segmented';
+import { DashboardToolbar, Widget } from '@/components/dashboard/widget-card';
+import { KpiCard, KpiDelta, KpiGrid } from '@/components/dashboard/kpi-card';
+import { FilterChip, FilterGroup, FilterLabel, FilterReset } from '@/components/dashboard/filter-bar';
 import { Slider } from '@/components/ui/slider';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
@@ -71,32 +74,33 @@ function CommercialFilters({
   setRegions,
   month,
   setMonth,
+  filtered,
 }: {
   regions: string[];
   setRegions: (regions: string[]) => void;
   month: 'M1' | 'M2';
   setMonth: (month: 'M1' | 'M2') => void;
+  /** true quando a seleção difere do padrão (todas as regiões, M2). */
+  filtered: boolean;
 }) {
   const toggleRegion = (region: string) =>
     setRegions(regions.includes(region) ? regions.filter(r => r !== region) : [...regions, region]);
-  const chip = (active: boolean) =>
-    `rounded-full border px-3 py-1 text-xs font-medium cursor-pointer transition-colors ${active ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:border-primary/50'}`;
+  const restore = () => { setRegions(allRegions); setMonth('M2'); };
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-border py-4">
-      <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><Filter className="size-3.5" />Filtros</span>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-muted-foreground">Região:</span>
+    <DashboardToolbar>
+      <FilterLabel><Filter className="size-3.5" aria-hidden="true" />Filtros</FilterLabel>
+      <FilterGroup label="Região:">
         {allRegions.map(region => (
-          <button key={region} type="button" className={chip(regions.includes(region))} aria-pressed={regions.includes(region)} onClick={() => toggleRegion(region)}>{region}</button>
+          <FilterChip key={region} active={regions.includes(region)} onClick={() => toggleRegion(region)}>{region}</FilterChip>
         ))}
-      </div>
-      <div className="flex items-center gap-2">
-        <span className="text-xs text-muted-foreground">Mês:</span>
+      </FilterGroup>
+      <FilterGroup label="Mês:">
         {(['M1', 'M2'] as const).map(option => (
-          <button key={option} type="button" className={chip(month === option)} aria-pressed={month === option} onClick={() => setMonth(option)}>{option}</button>
+          <FilterChip key={option} active={month === option} onClick={() => setMonth(option)}>{option}</FilterChip>
         ))}
-      </div>
-    </div>
+      </FilterGroup>
+      {filtered && <FilterReset onClick={restore} />}
+    </DashboardToolbar>
   );
 }
 
@@ -131,7 +135,7 @@ function CommercialVisuals({ regions, month }: { regions: string[]; month: 'M1' 
       return { label: region, values: { baseline: row?.sellIn ?? 0, current: row?.sellOut ?? 0 } };
     });
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <BarGrouped title="Carteira que comprou no mês (positivação)" unit="percent" series={positiveSeries} rows={coverageRows} />
       <BarGrouped title={`Venda ao canal vs. venda ao consumidor em ${month}`} unit="number" series={flowSeries} rows={flowRows} />
     </div>
@@ -147,7 +151,7 @@ function CaseVisuals({ example }: { example: ExecutiveCase }) {
     ];
     const rows: BarRow[] = example.chart.rows.map(row => ({ label: row.label, values: { baseline: row.baseline, current: row.current } }));
     return (
-      <div className="space-y-10">
+      <div className="space-y-6">
         <BarGrouped title={example.chart.title} unit={example.chart.unit} series={series} rows={rows} />
         <EffectBridge
           title="Ponte de receita: volume → mix → preço (resíduo zero)"
@@ -179,8 +183,14 @@ function CaseStudy({ example, index }: { example: ExecutiveCase; index: number }
   const filtered = isCommercial && (regions.length !== allRegions.length || month !== 'M2');
   const scoped = commercialRows.filter(row => regions.includes(row.region));
   const monthMeasures = commercialMonthMeasures(scoped, month);
+  const otherMonthMeasures = commercialMonthMeasures(scoped, month === 'M2' ? 'M1' : 'M2');
   const growth = commercialGrowth(scoped);
   const otherMonth = month === 'M2' ? 'M1' : 'M2';
+  // Variações sempre do mês selecionado contra o outro, com sinal explícito.
+  const sellInChange = month === 'M2' ? growth.sellInGrowth : -growth.sellInGrowth;
+  const sellOutChange = month === 'M2' ? growth.sellOutGrowth : -growth.sellOutGrowth;
+  const attainmentDelta = (monthMeasures.attainment - otherMonthMeasures.attainment) * 100;
+  const stockDaysDelta = monthMeasures.stockDays - otherMonthMeasures.stockDays;
   return <article>
     <div className="flex flex-wrap items-center gap-3 text-xs"><span className="text-primary font-semibold">CASE 0{index + 1}</span><span className="text-muted-foreground">{example.domain}</span><span className="border border-border rounded px-2 py-1">{example.study ? 'Estudo da especialização · Simulado' : 'Dados simulados'}</span></div>
     <h2 className="mt-5 text-3xl sm:text-4xl font-semibold leading-tight max-w-3xl">{example.title}</h2>
@@ -188,18 +198,50 @@ function CaseStudy({ example, index }: { example: ExecutiveCase; index: number }
     <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground"><strong className="text-foreground">Conexão com meu perfil: </strong>{example.connection}</p>
     <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">{example.kpis.map(kpi => <Kpi key={kpi} name={kpi} />)}</div>
 
-    {isCommercial && <CommercialFilters regions={regions} setRegions={setRegions} month={month} setMonth={setMonth} />}
+    {isCommercial && <CommercialFilters regions={regions} setRegions={setRegions} month={month} setMonth={setMonth} filtered={filtered} />}
 
-    {isCommercial ? (
-      <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7 mt-8 border-y border-border py-8" aria-live="polite">
-        <div className="min-w-0"><dt className="text-xs text-muted-foreground leading-relaxed">Atingimento em {month}</dt><dd className="text-2xl sm:text-3xl font-semibold mt-3 tabular-nums break-words">{percentage(monthMeasures.attainment)}</dd><p className="mt-3 text-xs text-muted-foreground leading-relaxed">{brl(sumOf(scoped, month, 'revenue'))} em receita líquida B2B</p></div>
-        <div className="min-w-0"><dt className="text-xs text-muted-foreground leading-relaxed">Venda ao canal</dt><dd className="text-2xl sm:text-3xl font-semibold mt-3 tabular-nums break-words">{`${month === 'M2' ? '+' : ''}${percentage(month === 'M2' ? growth.sellInGrowth : -growth.sellInGrowth)}`}</dd><p className="mt-3 text-xs text-muted-foreground leading-relaxed">{number(monthMeasures.sellIn, 0)} unidades · {month} contra {otherMonth}</p></div>
-        <div className="min-w-0"><dt className="text-xs text-muted-foreground leading-relaxed">Venda ao consumidor</dt><dd className="text-2xl sm:text-3xl font-semibold mt-3 tabular-nums break-words">{percentage(month === 'M2' ? growth.sellOutGrowth : -growth.sellOutGrowth)}</dd><p className="mt-3 text-xs text-muted-foreground leading-relaxed">{number(monthMeasures.sellOut, 0)} unidades · {month} contra {otherMonth}</p></div>
-        <div className="min-w-0"><dt className="text-xs text-muted-foreground leading-relaxed">Estoque no canal</dt><dd className="text-2xl sm:text-3xl font-semibold mt-3 tabular-nums break-words">{`${number(monthMeasures.stockDays)} dias`}</dd><p className="mt-3 text-xs text-muted-foreground leading-relaxed">Cobertura ao ritmo de sell-out de {month}</p></div>
-      </dl>
-    ) : (
-      <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7 mt-8 border-y border-border py-8">{example.metrics.map(metric => <div key={metric.label} className="min-w-0"><dt className="text-xs text-muted-foreground leading-relaxed">{metric.label}</dt><dd className="text-2xl sm:text-3xl font-semibold mt-3 tabular-nums break-words">{metric.value}</dd><p className="mt-3 text-xs text-muted-foreground leading-relaxed">{metric.context}</p></div>)}</dl>
-    )}
+    <Widget className="mt-6" aria-live="polite">
+      {isCommercial && regions.length === 0 ? (
+        <Widget className="mt-6">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Nenhuma região selecionada. Escolha ao menos uma região nos filtros acima para ver os
+            indicadores — ou use <strong className="text-foreground">Restaurar</strong> para voltar
+            ao consolidado das quatro regiões.
+          </p>
+        </Widget>
+      ) : isCommercial ? (
+        <KpiGrid>
+          <KpiCard
+            label={`Atingimento em ${month}`}
+            value={percentage(monthMeasures.attainment)}
+            delta={<KpiDelta direction={directionOf(attainmentDelta)} tone={toneOf(attainmentDelta)} value={signedPoints(attainmentDelta)} />}
+            hint={`${brl(sumOf(scoped, month, 'revenue'))} em receita líquida B2B · vs. ${otherMonth}`}
+          />
+          <KpiCard
+            label="Venda ao canal"
+            value={signed(sellInChange)}
+            delta={<KpiDelta direction={directionOf(sellInChange)} tone={toneOf(sellInChange)} value={`vs. ${otherMonth}`} />}
+            context={`${number(monthMeasures.sellIn, 0)} unidades · ${month} contra ${otherMonth}`}
+          />
+          <KpiCard
+            label="Venda ao consumidor"
+            value={signed(sellOutChange)}
+            delta={<KpiDelta direction={directionOf(sellOutChange)} tone={toneOf(sellOutChange)} value={`vs. ${otherMonth}`} />}
+            context={`${number(monthMeasures.sellOut, 0)} unidades · ${month} contra ${otherMonth}`}
+          />
+          <KpiCard
+            label="Estoque no canal"
+            value={`${number(monthMeasures.stockDays)} dias`}
+            delta={<KpiDelta direction={directionOf(stockDaysDelta)} tone={toneOf(stockDaysDelta)} value={signedDays(stockDaysDelta)} />}
+            hint={`Cobertura ao ritmo de sell-out de ${month}`}
+          />
+        </KpiGrid>
+      ) : (
+        <KpiGrid>
+          {example.metrics.map(metric => <KpiCard key={metric.label} label={metric.label} value={metric.value} hint={metric.context} />)}
+        </KpiGrid>
+      )}
+    </Widget>
 
     {filtered && <p className="mt-4 text-xs text-muted-foreground leading-relaxed">Cartões e gráficos recalculados para a seleção ({regions.length} de {allRegions.length} regiões, mês {month}). O diagnóstico escrito abaixo refere-se ao consolidado das quatro regiões.</p>}
 
@@ -232,6 +274,36 @@ function sumOf(rows: typeof commercialRows, month: 'M1' | 'M2', field: 'revenue'
   return rows.filter(row => row.month === month).reduce((total, row) => total + row[field], 0);
 }
 
+// Sinal explícito (a skill proíbe delta só positivo sem sinal) e direção/tom do delta.
+const signed = (value: number) => `${value > 0 ? '+' : ''}${percentage(value)}`;
+const signedPoints = (value: number) => `${value > 0 ? '+' : ''}${number(value)} p.p.`;
+const signedDays = (value: number) => `${value > 0 ? '+' : ''}${number(value)} dias`;
+const directionOf = (value: number) => (value > 0 ? 'up' : value < 0 ? 'down' : 'flat') as 'up' | 'down' | 'flat';
+const toneOf = (value: number) => (value > 0 ? 'positive' : value < 0 ? 'negative' : 'neutral') as 'positive' | 'negative' | 'neutral';
+
 export function AnalysisPortfolio() {
-  return <Tabs defaultValue="comercial" className="mt-10"><TabsList aria-label="Cases executivos" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 w-full h-auto gap-1 p-1.5">{executiveCases.map((example, i) => <TabsTrigger key={example.id} value={example.id} className="min-h-12 whitespace-normal text-xs gap-2"><span className="opacity-60">0{i + 1}</span>{example.name}</TabsTrigger>)}</TabsList>{executiveCases.map((example, i) => <TabsContent key={example.id} value={example.id} className="mt-10"><CaseStudy example={example} index={i} /></TabsContent>)}</Tabs>;
+  return (
+    <Tabs defaultValue="comercial" className="mt-10">
+      <SegmentedList
+        aria-label="Cases executivos"
+        className="flex w-full flex-wrap gap-1 lg:flex-nowrap lg:overflow-x-auto"
+      >
+        {executiveCases.map((example, i) => (
+          <SegmentedTrigger
+            key={example.id}
+            value={example.id}
+            className="min-h-9 flex-1 justify-start text-xs sm:flex-none sm:justify-center sm:whitespace-nowrap lg:flex-1"
+          >
+            <span className="opacity-60">0{i + 1}</span>
+            {example.name}
+          </SegmentedTrigger>
+        ))}
+      </SegmentedList>
+      {executiveCases.map((example, i) => (
+        <TabsContent key={example.id} value={example.id}>
+          <CaseStudy example={example} index={i} />
+        </TabsContent>
+      ))}
+    </Tabs>
+  );
 }

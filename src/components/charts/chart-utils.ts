@@ -5,6 +5,21 @@ export type ChartUnit = "money" | "percent" | "number";
 export const formatValue = (value: number, unit: ChartUnit) =>
   unit === "money" ? brl(value) : `${number(value)}${unit === "percent" ? "%" : ""}`;
 
+// Versão curta para rótulos dentro do gráfico: "R$ 2,2 mi", "80%", "11.000".
+export const compactValue = (value: number, unit: ChartUnit) => {
+  if (unit === "money") {
+    const abs = Math.abs(value);
+    if (abs >= 1e6) return `R$ ${number(value / 1e6)} mi`;
+    if (abs >= 1e3) return `R$ ${number(value / 1e3, 0)} mil`;
+    return brl(value);
+  }
+  return formatValue(value, unit);
+};
+
+// Largura aproximada (px) de um texto, para reservar espaço no layout do SVG.
+// Valores calibrados para Manrope: ~7,4 px por caractere a 13px e ~6,9 a 12px.
+export const textWidth = (text: string, perChar = 7.4) => text.length * perChar;
+
 export const formatPercent = (value: number) => percentage(value);
 
 // Ticks "bonitos" (1/2/5 × 10^n) cobrindo [0, max], para eixo e gridlines.

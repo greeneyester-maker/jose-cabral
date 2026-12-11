@@ -125,18 +125,26 @@
 .section-title { font-size: 44px; font-weight: 600; line-height: 1.15; }
 .stat-item { padding-inline: 24px; border-left: 1px solid var(--border); }
 .stat-item:first-child { border-left: none; padding-left: 0; }
+
+/* Dashboard estilo Apple: superfícies de widget, sombra difusa em camadas. */
+.widget { border: 1px solid var(--border); border-radius: 18px; background: var(--card); padding: 20px 24px; box-shadow: 0 1px 2px oklch(0 0 0 / .04), 0 8px 24px -12px oklch(0 0 0 / .12); }
+.dashboard-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); padding: 16px 24px; box-shadow: 0 1px 2px oklch(0 0 0 / .04); }
+.widget-note { margin-top: 16px; font-size: 12px; line-height: 1.75; color: var(--muted-foreground); }
 .case-label { color: var(--ink-accent); font-size: 11px; font-weight: 600; text-transform: uppercase; }
 .case-text { margin-top: 12px; font-size: 14px; line-height: 1.75; color: var(--ink-muted); }
 .analysis-chart .chart-label { fill: var(--foreground); font: 15px var(--font-sans); }
 .analysis-chart .chart-value { fill: var(--primary); font: 15px var(--font-sans); font-weight: 600; }
 .analysis-chart .chart-track { fill: var(--muted); }
 .analysis-chart .chart-bar { fill: var(--primary); }
-.executive-chart .chart-label { fill: var(--foreground); font: 16px var(--font-sans); font-weight: 600; }
-.executive-chart .chart-value { fill: var(--muted-foreground); font: 15px var(--font-sans); }
+/* Gráficos em escala 1:1: os tamanhos abaixo são pixels reais. */
+.executive-chart .chart-label { fill: var(--foreground); font: 13px/1.2 var(--font-sans); }
+.executive-chart .chart-value { fill: var(--muted-foreground); font: 12px/1.2 var(--font-sans); font-variant-numeric: tabular-nums; }
+.executive-chart .chart-bar-value { fill: var(--muted-foreground); font: 12px/1.2 var(--font-sans); font-variant-numeric: tabular-nums; }
+.executive-chart .chart-bar-value-inverse { fill: oklch(1 0 0); }
 .executive-chart .chart-baseline { fill: var(--chart-2); }
 .executive-chart .chart-current { fill: var(--primary); }
 .executive-chart .chart-grid { stroke: var(--border); stroke-width: 1; }
-.executive-chart .chart-axis { stroke: var(--muted-foreground); stroke-width: 1; }
+.executive-chart .chart-axis { stroke: var(--border); stroke-width: 1; }
 .executive-chart .chart-connector { stroke: var(--muted-foreground); stroke-width: 1; stroke-dasharray: 3 3; }
 .executive-chart .chart-bar { transition: opacity .15s ease; cursor: default; }
 .executive-chart .chart-bar:hover { opacity: .82; }
@@ -155,6 +163,8 @@
   .section-title { font-size: 32px; }
   .stat-item { padding-inline: 15px; }
   .stat-item:nth-child(odd) { border-left: none; padding-left: 0; }
+  .widget { padding: 16px; }
+  .dashboard-toolbar { padding: 14px 16px; }
 }
 @media (max-width: 360px) { .hero h1 { font-size: 36px; } .section-title { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
