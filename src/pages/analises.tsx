@@ -33,6 +33,8 @@ export default function Analyses() {
           {/* Case 2 — Torre de Controle DSP (Nestlé / Valenza) */}
           <a
             href={casesUrl("nestle-brasil/")}
+            target="_blank"
+            rel="noopener noreferrer"
             className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:col-span-2"
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -54,6 +56,8 @@ export default function Analyses() {
               </p>
               <a
                 href={casesUrl("valenza-alimentos/")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
               >
                 Ver a versão anonimizada (Valenza Alimentos)
@@ -62,6 +66,8 @@ export default function Analyses() {
           </a>
           <a
             href={casesUrl("ipiranga-torre/")}
+            target="_blank"
+            rel="noopener noreferrer"
             className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-start justify-between gap-4">
@@ -81,6 +87,8 @@ export default function Analyses() {
           </a>
           <a
             href={casesUrl("ipiranga-guia/")}
+            target="_blank"
+            rel="noopener noreferrer"
             className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-start justify-between gap-4">

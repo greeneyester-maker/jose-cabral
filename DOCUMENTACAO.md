@@ -187,6 +187,10 @@ react-day-picker, zod e os mais de 40 componentes `ui/` sem uso. O módulo legad
   Rode antes de publicar ao trocar imagens.
 - `scripts/preparar-paginas.mjs`: materializa `404.html` (com `noindex`), `analises/index.html` e
   `livros/index.html` com o canonical de cada rota.
+- `scripts/aplicar-apple-skin.mjs`: aplica a pele Apple (skill apple-dashboard) nos quatro painéis de
+  `public/casos/` (`ipiranga-torre`, `ipiranga-guia`, `nestle-brasil`, `valenza-alimentos`), via
+  `public/casos/apple-skin.css`. Idempotente: rodar de novo não altera nada. Cores de status
+  (sucesso/atenção/erro) são preservadas; só a pele de marca troca.
 
 ## 5. Casos, fórmulas e auditoria
 

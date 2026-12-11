@@ -16,10 +16,10 @@
       --ipiranga-yellow-hover: #E6BC00;
       --bg-page: #F4F7FA;
       --bg-card: #FFFFFF;
-      --text-main: #0F172A;
-      --text-secondary: #334155;
+      --text-main: var(--apple-text-primary);
+      --text-secondary: var(--apple-text-secondary);
       --text-muted: #64748B;
-      --border-light: #E2E8F0;
+      --border-light: var(--apple-hairline);
       --success-bg: #ECFDF5;
       --success-text: #065F46;
       --success-border: #A7F3D0;
@@ -103,7 +103,7 @@
 
     .brand-title p {
       font-size: 0.78rem;
-      color: #CBD5E1;
+      color: var(--apple-hairline);
     }
 
     nav {
@@ -113,7 +113,7 @@
     }
 
     nav a {
-      color: #E2E8F0;
+      color: var(--apple-hairline);
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 600;
@@ -141,9 +141,9 @@
 
     .hero-tag {
       display: inline-block;
-      background: #EFF6FF;
+      background: var(--apple-accent-soft);
       color: var(--ipiranga-blue);
-      border: 1px solid #BFDBFE;
+      border: 1px solid rgba(15, 118, 110, .25);
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -188,7 +188,7 @@
     }
 
     .profile-btn {
-      border: 1.5px solid #CBD5E1;
+      border: 1.5px solid var(--apple-hairline);
       background: #FFFFFF;
       color: var(--text-secondary);
       font-family: inherit;
@@ -213,7 +213,7 @@
       border-radius: var(--radius-md);
       background: #FFFBEB;
       border-left: 4px solid var(--ipiranga-yellow);
-      color: #1E293B;
+      color: var(--apple-text-primary);
       font-size: 0.92rem;
     }
 
@@ -383,13 +383,13 @@
     }
 
     .view-simple {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
+      background: var(--apple-canvas);
+      border: 1px solid var(--apple-hairline);
     }
 
     .view-exec {
-      background: #EFF6FF;
-      border: 1px solid #DBEAFE;
+      background: var(--apple-accent-soft);
+      border: 1px solid var(--apple-accent-soft);
     }
 
     .view-box strong {
@@ -400,7 +400,7 @@
       margin-bottom: 4px;
     }
 
-    .view-simple strong { color: #475569; }
+    .view-simple strong { color: var(--apple-text-secondary); }
     .view-exec strong { color: var(--ipiranga-blue); }
 
     /* Dicionário Interativo de Indicadores */
@@ -413,7 +413,7 @@
 
     .filter-pill {
       background: #FFFFFF;
-      border: 1px solid #CBD5E1;
+      border: 1px solid var(--apple-hairline);
       color: var(--text-secondary);
       font-family: inherit;
       font-size: 0.82rem;
@@ -464,8 +464,8 @@
     .kpi-cat {
       font-size: 0.72rem;
       font-weight: 700;
-      background: #F1F5F9;
-      color: #475569;
+      background: var(--apple-canvas);
+      color: var(--apple-text-secondary);
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
@@ -477,8 +477,8 @@
     }
 
     .kpi-formula {
-      background: #F8FAFC;
-      border: 1px dashed #CBD5E1;
+      background: var(--apple-canvas);
+      border: 1px dashed var(--apple-hairline);
       padding: 8px 12px;
       border-radius: 8px;
       font-size: 0.82rem;
@@ -550,7 +550,7 @@
       align-items: flex-start;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid #F1F5F9;
+      border-bottom: 1px solid var(--apple-canvas);
       cursor: pointer;
     }
 
@@ -579,13 +579,31 @@
 
     footer {
       background: var(--ipiranga-blue-dark);
-      color: #CBD5E1;
+      color: var(--apple-hairline);
       text-align: center;
       padding: 24px;
       font-size: 0.82rem;
       border-top: 3px solid var(--ipiranga-yellow);
     }
   </style>
+  <link rel="stylesheet" href="../apple-skin.css" />
+  <style>
+/* Skin Apple (gerado por scripts/aplicar-apple-skin.mjs) */
+:root {
+  --ipiranga-blue: var(--apple-accent-deep);
+  --ipiranga-blue-dark: var(--apple-accent-deep);
+  --ipiranga-blue-light: var(--apple-accent);
+  --ipiranga-yellow: var(--apple-amber);
+  --ipiranga-yellow-hover: var(--apple-amber);
+  --bg-page: var(--apple-canvas);
+  --bg-card: var(--apple-surface);
+  --text-main: var(--apple-text-primary);
+  --text-secondary: #6e6e73;
+  --text-muted: #8e8e93;
+  --border-light: var(--apple-hairline);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .12);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .12);
+}</style>
 </head>
 <body>
 

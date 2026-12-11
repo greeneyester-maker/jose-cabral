@@ -53,6 +53,7 @@ src/
 public/                     # favicon, robots.txt, sitemap.xml, media/
 exemplos/                   # CSV + SQL + M de cada case (espelhados pelo teste de sincronia)
 scripts/preparar-paginas.mjs # 404.html + analises/index.html para deep links no Pages
+scripts/aplicar-apple-skin.mjs # pele Apple nos painéis de public/casos/ (idempotente)
 .github/workflows/deploy.yml # build + deploy no GitHub Pages
 ```
 

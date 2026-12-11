@@ -6,7 +6,7 @@
   <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
   <title>Torre de Controle DSP | Nestlé Brasil — Executive BI Portal</title>
 
-  <!-- Tipografia corporativa: Plus Jakarta Sans & Inter como fallback geométrico/humanista fiel para 'Nestlé Text' -->
+  <!-- Tipografia corporativa: Plus Jakarta Sans & Inter como fallback geométrico/humanista fiel para -apple-system -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,18 +18,18 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ["'Nestlé Text'", "'Plus Jakarta Sans'", "'Inter'", "system-ui", "sans-serif"],
+            sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Segoe UI", "sans-serif"],
           },
           colors: {
             nestle: {
-              navy: "#003366",
-              deep: "#1B365D",
-              blue: "#0072CE",
-              lightBlue: "#EBF5FF",
-              brown: "#63513D",
+              navy: "var(--apple-accent-deep)",
+              deep: "var(--apple-accent-deep)",
+              blue: "var(--apple-accent)",
+              lightBlue: "var(--apple-accent-soft)",
+              brown: "#8e8e93",
               gray: "#6C757D",
-              bg: "#F8F9FA",
-              border: "#E2E8F0",
+              bg: "var(--apple-canvas)",
+              border: "var(--apple-hairline)",
               green: "#198754",
               amber: "#D97706",
               red: "#DC3545",
@@ -45,14 +45,14 @@
        IDENTIDADE VISUAL CORPORATIVA NESTLÉ / SWISS DESIGN
        ============================================================================ */
     :root {
-      --nestle-navy: #003366;
-      --nestle-deep: #1B365D;
-      --nestle-blue: #0072CE;
-      --nestle-brown: #63513D;
+      --nestle-navy: var(--apple-accent-deep);
+      --nestle-deep: var(--apple-accent-deep);
+      --nestle-blue: var(--apple-accent);
+      --nestle-brown: #8e8e93;
       --nestle-gray: #6C757D;
-      --nestle-bg: #F8F9FA;
+      --nestle-bg: var(--apple-canvas);
       --nestle-card: #FFFFFF;
-      --nestle-border: #E2E8F0;
+      --nestle-border: var(--apple-hairline);
       --status-green: #198754;
       --status-amber: #D97706;
       --status-red: #DC3545;
@@ -63,7 +63,7 @@
     }
 
     body {
-      font-family: 'Nestlé Text', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, -apple-system, -apple-system, -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--nestle-bg);
       color: #1E293B;
       -webkit-font-smoothing: antialiased;
@@ -80,12 +80,12 @@
     .swiss-card {
       background: var(--nestle-card);
       border: 1px solid var(--nestle-border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      border-radius: 18px;
+      box-shadow: var(--apple-shadow);
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .swiss-card:hover {
-      box-shadow: 0 4px 12px rgba(0, 51, 102, 0.06);
+      box-shadow: var(--apple-shadow);
     }
 
     /* Botão discreto de informação (i) */
@@ -97,7 +97,7 @@
       height: 19px;
       border-radius: 9999px;
       background-color: #EFF6FF;
-      color: #0072CE;
+      color: var(--apple-accent);
       border: 1px solid #BFDBFE;
       font-size: 11px;
       font-weight: 700;
@@ -108,9 +108,9 @@
       line-height: 1;
     }
     .info-btn:hover, .info-btn:focus {
-      background-color: #003366;
+      background-color: var(--apple-accent-deep);
       color: #FFFFFF;
-      border-color: #003366;
+      border-color: var(--apple-accent-deep);
       transform: scale(1.08);
       outline: none;
     }
@@ -121,19 +121,19 @@
       padding: 0.75rem 1rem;
       font-size: 0.85rem;
       font-weight: 600;
-      color: #64748B;
+      color: var(--apple-text-secondary);
       border-bottom: 2.5px solid transparent;
       transition: all 0.15s ease;
       white-space: nowrap;
       cursor: pointer;
     }
     .tab-btn:hover {
-      color: #003366;
+      color: var(--apple-accent-deep);
       background-color: rgba(0, 114, 206, 0.04);
     }
     .tab-btn.active {
-      color: #003366;
-      border-bottom-color: #0072CE;
+      color: var(--apple-accent-deep);
+      border-bottom-color: var(--apple-accent);
       background-color: rgba(0, 114, 206, 0.06);
     }
 
@@ -170,6 +170,7 @@
       background: #94A3B8;
     }
   </style>
+  <link rel="stylesheet" href="../apple-skin.css" />
 </head>
 
 <body class="min-h-screen flex flex-col">
@@ -185,7 +186,7 @@
       <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Identidade Institucional Nestlé Brasil -->
         <div class="flex items-start sm:items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-[#003366] flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">
+          <div class="w-11 h-11 rounded-xl bg-[var(--apple-accent-deep)] flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">
             <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M4 18C6.5 21.5 10.5 23 14 23C17.5 23 21.5 21.5 24 18" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M7 15.5C9 17.8 11.5 18.8 14 18.8C16.5 18.8 19 17.8 21 15.5" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
@@ -197,7 +198,7 @@
 
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#0072CE]">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[var(--apple-accent)]">
                 NESTLÉ BRASIL • SUPPLY CHAIN
               </span>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#198754] border border-emerald-200">
@@ -207,7 +208,7 @@
             </div>
 
             <div class="flex items-center gap-2 mt-1">
-              <h1 class="text-lg sm:text-xl font-extrabold text-[#003366] tracking-tight leading-snug">
+              <h1 class="text-lg sm:text-xl font-extrabold text-[var(--apple-accent-deep)] tracking-tight leading-snug">
                 Torre de Controle DSP — Executive BI Portal
               </h1>
               <button type="button" class="info-btn" data-glossary="DSP" title="O que é DSP?">i</button>
@@ -219,7 +220,7 @@
         <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2">
           <!-- 1. Botão Principal de Exportação -->
           <button id="btnOpenExportModal" type="button"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#003366] hover:bg-[#1B365D] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--apple-accent-deep)] hover:bg-[var(--apple-accent-deep)] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4 text-[#60A5FA] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
             </svg>
@@ -228,9 +229,9 @@
 
           <!-- 2. Botão Destacado para Expandir / Recolher os Filtros Globais -->
           <button id="btnToggleFilters" type="button" aria-expanded="false" aria-controls="filter-panel"
-            class="inline-flex items-center justify-between sm:justify-center gap-2.5 px-4 py-2.5 rounded-xl border-2 border-[#0072CE]/30 bg-[#EBF5FF]/80 hover:bg-[#EBF5FF] hover:border-[#0072CE] text-[#003366] text-xs sm:text-sm font-bold transition cursor-pointer">
+            class="inline-flex items-center justify-between sm:justify-center gap-2.5 px-4 py-2.5 rounded-xl border-2 border-[var(--apple-accent)]/30 bg-[var(--apple-accent-soft)]/80 hover:bg-[var(--apple-accent-soft)] hover:border-[var(--apple-accent)] text-[var(--apple-accent-deep)] text-xs sm:text-sm font-bold transition cursor-pointer">
             <span class="inline-flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0072CE] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[var(--apple-accent)] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
               </svg>
               <span id="toggleFilterText">Mostrar Filtros Globais</span>
@@ -238,15 +239,15 @@
 
             <span class="inline-flex items-center gap-1.5">
               <span id="activeFilterBadge"
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-[#003366] border border-[#0072CE]/30 shadow-2xs">
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-[var(--apple-accent-deep)] border border-[var(--apple-accent)]/30 shadow-2xs">
                 Todos os dados
               </span>
               <!-- Seta para baixo (quando recolhido) -->
-              <svg id="chevronDownIcon" class="w-4 h-4 text-[#0072CE] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <svg id="chevronDownIcon" class="w-4 h-4 text-[var(--apple-accent)] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
               </svg>
               <!-- Seta para cima (quando expandido) -->
-              <svg id="chevronUpIcon" class="w-4 h-4 text-[#0072CE] flex-shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <svg id="chevronUpIcon" class="w-4 h-4 text-[var(--apple-accent)] flex-shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
               </svg>
             </span>
@@ -258,14 +259,14 @@
       <div id="filter-panel" class="hidden pb-3 pt-2.5 border-t border-slate-100 filter-panel-animate">
         <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 sm:p-3.5">
           <div class="flex items-center justify-between mb-2.5">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#003366]">
-              <svg class="w-3.5 h-3.5 text-[#0072CE]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--apple-accent-deep)]">
+              <svg class="w-3.5 h-3.5 text-[var(--apple-accent)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
               </svg>
               FILTROS GLOBAIS:
             </span>
             <button id="btnResetFilters" type="button"
-              class="text-xs font-bold text-[#0072CE] hover:text-[#003366] hover:underline cursor-pointer">
+              class="text-xs font-bold text-[var(--apple-accent)] hover:text-[var(--apple-accent-deep)] hover:underline cursor-pointer">
               Limpar Filtros
             </button>
           </div>
@@ -274,7 +275,7 @@
             <!-- Filtro 1: Categoria -->
             <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-2xs">
               <label for="filterCategoria" class="text-xs font-medium text-slate-500 whitespace-nowrap">Categoria:</label>
-              <select id="filterCategoria" class="text-xs font-bold text-[#003366] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
+              <select id="filterCategoria" class="text-xs font-bold text-[var(--apple-accent-deep)] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
                 <option value="ALL">Todas as Categorias (4)</option>
                 <option value="Cafés">Cafés (Nescafé)</option>
                 <option value="Chocolates">Chocolates (KitKat / Prestígio)</option>
@@ -286,7 +287,7 @@
             <!-- Filtro 2: Região / CD -->
             <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-2xs">
               <label for="filterRegiao" class="text-xs font-medium text-slate-500 whitespace-nowrap">Região / CD:</label>
-              <select id="filterRegiao" class="text-xs font-bold text-[#003366] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
+              <select id="filterRegiao" class="text-xs font-bold text-[var(--apple-accent-deep)] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
                 <option value="ALL">Brasil Completo (3 CDs / 3 Plantas)</option>
                 <option value="Sudeste">Sudeste (CD Cajamar-SP)</option>
                 <option value="Nordeste">Nordeste (CD Jaboatão-PE)</option>
@@ -297,7 +298,7 @@
             <!-- Filtro 3: Horizonte Histórico -->
             <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-2xs">
               <label for="filterPeriodo" class="text-xs font-medium text-slate-500 whitespace-nowrap">Horizonte Histórico:</label>
-              <select id="filterPeriodo" class="text-xs font-bold text-[#003366] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
+              <select id="filterPeriodo" class="text-xs font-bold text-[var(--apple-accent-deep)] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
                 <option value="6M">6 Meses (Mai/26 – Out/26)</option>
                 <option value="3M">Último Trimestre (Ago/26 – Out/26)</option>
                 <option value="1M">Mês Fechamento (Out/26)</option>
@@ -310,9 +311,9 @@
       <!-- Linha de Status de Reconciliação -->
       <div class="py-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <div id="filterStatusBadge" class="tabular-nums">
-          Analisando <strong class="text-[#003366]">8 SKUs</strong> • <strong class="text-[#003366]">144</strong> registros históricos de demanda
+          Analisando <strong class="text-[var(--apple-accent-deep)]">8 SKUs</strong> • <strong class="text-[var(--apple-accent-deep)]">144</strong> registros históricos de demanda
         </div>
-        <div class="hidden sm:flex items-center gap-2 text-[11px] font-semibold text-[#63513D]">
+        <div class="hidden sm:flex items-center gap-2 text-[11px] font-semibold text-[#8e8e93]">
           <span>Ritos Executivos:</span>
           <span class="inline-flex items-center gap-1">WOR <button type="button" class="info-btn" data-glossary="WOR">i</button></span>
           <span>•</span>
@@ -360,10 +361,10 @@
     <section id="tab1" class="tab-panel space-y-6">
       <!-- Banner de Contexto Executivo (O que responde / O que previne) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="swiss-card p-4 border-l-4 border-l-[#0072CE] bg-gradient-to-r from-blue-50/40 to-white">
+        <div class="swiss-card p-4 border-l-4 border-l-[var(--apple-accent)] bg-gradient-to-r from-blue-50/40 to-white">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#003366] flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-[#0072CE] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--apple-accent-deep)] flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[var(--apple-accent)] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
               O que este painel responde (Ritos WOR &amp; MOR)
@@ -371,14 +372,14 @@
             <button type="button" class="info-btn" data-glossary="SOP">i</button>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            O plano comercial consensuado está aderente à demanda real e à capacidade fabril? Onde existem desvios críticos de estoque (<strong class="text-[#003366]">ruptura iminente</strong> ou <strong class="text-[#003366]">excesso com risco de vencimento</strong>) nas próximas 4 semanas que exigem decisão executiva imediata?
+            O plano comercial consensuado está aderente à demanda real e à capacidade fabril? Onde existem desvios críticos de estoque (<strong class="text-[var(--apple-accent-deep)]">ruptura iminente</strong> ou <strong class="text-[var(--apple-accent-deep)]">excesso com risco de vencimento</strong>) nas próximas 4 semanas que exigem decisão executiva imediata?
           </p>
         </div>
 
-        <div class="swiss-card p-4 border-l-4 border-l-[#63513D] bg-gradient-to-r from-amber-50/30 to-white">
+        <div class="swiss-card p-4 border-l-4 border-l-[#8e8e93] bg-gradient-to-r from-amber-50/30 to-white">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#63513D] flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-[#63513D] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#8e8e93] flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#8e8e93] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
               </svg>
               O que este painel previne
@@ -398,7 +399,7 @@
       <div class="swiss-card p-5">
         <div class="flex items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-base font-bold text-[#003366]">Business Insights &amp; Key Alerts</h2>
+            <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Business Insights &amp; Key Alerts</h2>
             <p class="text-xs text-slate-500 mt-0.5">Mensagens geradas por JavaScript a partir dos filtros selecionados — nenhuma frase é fixa</p>
           </div>
           <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 whitespace-nowrap">Dinâmico</span>
@@ -412,15 +413,15 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-[#003366]">Evolução Demanda: Faturado (Sell-In) vs. Estatístico vs. Consensuado</h2>
+                <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Evolução Demanda: Faturado (Sell-In) vs. Estatístico vs. Consensuado</h2>
                 <button type="button" class="info-btn" data-glossary="WMAPE">i</button>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">6 meses históricos (Mai–Out/26) + fechamento projetado Nov/26 (soma S1–S4) em unidades</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#003366]"></span> Faturado (Sell-In)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[var(--apple-accent-deep)]"></span> Faturado (Sell-In)</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-[#6C757D]"></span> Estatístico</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#0072CE]"></span> Consensuado</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[var(--apple-accent)]"></span> Consensuado</span>
             </div>
           </div>
           <div id="chartEvolutionContainer" class="relative w-full h-[310px] select-none"></div>
@@ -430,7 +431,7 @@
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-[#003366]">Matriz de Exceção S&amp;OP (Bias % × Cobertura DOS)</h2>
+                <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Matriz de Exceção S&amp;OP (Bias % × Cobertura DOS)</h2>
                 <button type="button" class="info-btn" data-glossary="DOS">i</button>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">Posição atual (Out/26) dos SKUs por desvio de previsão e dias de estoque</p>
@@ -446,12 +447,12 @@
         <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-base font-bold text-[#003366]">Radar Executivo de Exceções Prioritárias — Pauta WOR / MOR</h3>
+              <h3 class="text-base font-bold text-[var(--apple-accent-deep)]">Radar Executivo de Exceções Prioritárias — Pauta WOR / MOR</h3>
               <button type="button" class="info-btn" data-glossary="BIAS">i</button>
             </div>
             <p class="text-xs text-slate-500">Cenários críticos detectados automaticamente a partir do cruzamento Demanda × Estoque × Capacidade</p>
           </div>
-          <span class="text-xs font-semibold text-[#0072CE] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 self-start sm:self-auto">
+          <span class="text-xs font-semibold text-[var(--apple-accent)] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 self-start sm:self-auto">
             4 Alertas Estruturais Monitorados
           </span>
         </div>
@@ -481,7 +482,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="swiss-card p-5 lg:col-span-7">
-          <h2 class="text-base font-bold text-[#003366]">Quem gera a demanda? Canais e Contas-Chave</h2>
+          <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Quem gera a demanda? Canais e Contas-Chave</h2>
           <p id="cdiCmpLabel" class="text-xs text-slate-500 mt-0.5 mb-3"></p>
           <div id="cdiChannelBars" class="space-y-2.5 mb-4"></div>
           <div class="overflow-x-auto">
@@ -503,7 +504,7 @@
 
         <div class="swiss-card p-5 lg:col-span-5">
           <div class="flex items-center gap-2">
-            <h2 class="text-base font-bold text-[#003366]">Pareto Top Clientes</h2>
+            <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Pareto Top Clientes</h2>
             <button type="button" class="info-btn" data-glossary="PARETO">i</button>
           </div>
           <p class="text-xs text-slate-500 mt-0.5 mb-2">O crescimento está concentrado em poucas contas?</p>
@@ -514,7 +515,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="swiss-card p-5 lg:col-span-6">
-          <h2 class="text-base font-bold text-[#003366]">Produtos: crescimento ou perda de volume e receita</h2>
+          <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Produtos: crescimento ou perda de volume e receita</h2>
           <p id="cdiProdLabel" class="text-xs text-slate-500 mt-0.5 mb-3"></p>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -531,11 +532,11 @@
         </div>
 
         <div class="swiss-card p-5 lg:col-span-6">
-          <h2 class="text-base font-bold text-[#003366]">Tendência estrutural vs. evento promocional</h2>
+          <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Tendência estrutural vs. evento promocional</h2>
           <p class="text-xs text-slate-500 mt-0.5 mb-2">Índice 100 = primeiro mês da janela. Baseline = volume faturado − volume promocional</p>
           <div class="flex items-center gap-3 text-xs font-medium mb-1">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#003366]"></span> Baseline (estrutural)</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-[#0072CE]"></span> Total faturado</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[var(--apple-accent-deep)]"></span> Baseline (estrutural)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-[var(--apple-accent)]"></span> Total faturado</span>
           </div>
           <div id="chartStructContainer" class="w-full h-[190px]"></div>
           <div id="seasonStrip" class="grid grid-cols-6 gap-1.5 mt-2"></div>
@@ -550,7 +551,7 @@
     <section id="tab2" class="tab-panel hidden space-y-6">
       <div class="swiss-card p-5">
         <div class="flex items-center gap-2">
-          <h2 class="text-base font-bold text-[#003366]">Do sinal comercial ao forecast: 5 conceitos que não se misturam</h2>
+          <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Do sinal comercial ao forecast: 5 conceitos que não se misturam</h2>
           <button type="button" class="info-btn" data-glossary="IRRESTRITA">i</button>
         </div>
         <p class="text-xs text-slate-500 mt-0.5 mb-3">Pedidos Recebidos → Volume Faturado (Sell-In) → Volume Expedido → Consumo na Ponta (Sell-Out) → Demanda Irrestrita. Valores do recorte dos filtros globais.</p>
@@ -566,7 +567,7 @@
           <div class="flex items-start justify-between gap-2 mb-4">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-[#003366]">Forecast Value Added (FVA) por SKU</h2>
+                <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Forecast Value Added (FVA) por SKU</h2>
                 <button type="button" class="info-btn" data-glossary="FVA">i</button>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">Compara o erro WMAPE do modelo estatístico vs. plano consensuado comercial (FVA positivo = ganho de precisão)</p>
@@ -592,7 +593,7 @@
         <div class="swiss-card p-5 lg:col-span-5 flex flex-col justify-between space-y-5">
           <div>
             <div class="flex items-center gap-2 mb-1">
-              <h2 class="text-base font-bold text-[#003366]">Forecast Bias (%) por Categoria</h2>
+              <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Forecast Bias (%) por Categoria</h2>
               <button type="button" class="info-btn" data-glossary="BIAS">i</button>
             </div>
             <p class="text-xs text-slate-500 mb-3">Valores positivos (+) indicam superestimativa; negativos (-) indicam subestimativa</p>
@@ -600,7 +601,7 @@
           </div>
 
           <div class="pt-4 border-t border-slate-100">
-            <h3 class="text-sm font-bold text-[#003366] mb-1">Forecast Bias (%) por Canal Comercial</h3>
+            <h3 class="text-sm font-bold text-[var(--apple-accent-deep)] mb-1">Forecast Bias (%) por Canal Comercial</h3>
             <p class="text-xs text-slate-500 mb-3">Identificação de viés de input por frente de vendas</p>
             <div id="biasByChannelContainer" class="space-y-3"></div>
           </div>
@@ -611,12 +612,12 @@
         <div class="swiss-card p-5 lg:col-span-6">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
             <div>
-              <h2 class="text-base font-bold text-[#003366]">Decomposição de Demanda: Baseline vs. Promo Lift</h2>
+              <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Decomposição de Demanda: Baseline vs. Promo Lift</h2>
               <p class="text-xs text-slate-500 mt-0.5">Volume regular orgânico vs. incremento promocional (destaque pico Out/26 em Cafés)</p>
             </div>
             <div class="flex items-center gap-3 text-xs font-medium">
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#003366]"></span> Baseline</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#0072CE]"></span> Promo Lift</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[var(--apple-accent-deep)]"></span> Baseline</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[var(--apple-accent)]"></span> Promo Lift</span>
             </div>
           </div>
           <div id="chartPromoLiftContainer" class="w-full h-[270px]"></div>
@@ -626,7 +627,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-[#003366]">Matriz de Segmentação ABC-XYZ</h2>
+                <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Matriz de Segmentação ABC-XYZ</h2>
                 <button type="button" class="info-btn" data-glossary="ABCXYZ">i</button>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">Importância financeira (ABC) × Volatilidade de demanda (XYZ) para política de estoque</p>
@@ -648,7 +649,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-[#003366]">Ocupação de Capacidade Instalada por Planta (%)</h2>
+                <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Ocupação de Capacidade Instalada por Planta (%)</h2>
                 <button type="button" class="info-btn" data-glossary="CAPACIDADE">i</button>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">Limite crítico de gargalo operacional definido em 95,0% da capacidade nominal</p>
@@ -662,7 +663,7 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-[#003366]">Aderência ao Plano Mestre de Produção (MPS %)</h2>
+                <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Aderência ao Plano Mestre de Produção (MPS %)</h2>
                 <button type="button" class="info-btn" data-glossary="MPS">i</button>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">Volume efetivamente produzido vs. programa congelado MPS (Meta corporativa: ≥ 95,0%)</p>
@@ -676,7 +677,7 @@
         <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-base font-bold text-[#003366]">Monitor de Risco de Vencimento &amp; Shelf-Life (Política FEFO)</h3>
+              <h3 class="text-base font-bold text-[var(--apple-accent-deep)]">Monitor de Risco de Vencimento &amp; Shelf-Life (Política FEFO)</h3>
               <button type="button" class="info-btn" data-glossary="FEFO">i</button>
             </div>
             <p class="text-xs text-slate-500">Lotes em estoque com validade residual inferior a 30 dias e exposição financeira (R$)</p>
@@ -712,7 +713,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-base font-bold text-[#003366]">Matriz Semáforo de Saúde de Estoque por CD (Posição Out/26)</h2>
+              <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Matriz Semáforo de Saúde de Estoque por CD (Posição Out/26)</h2>
               <button type="button" class="info-btn" data-glossary="DRP">i</button>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">Toque ou clique em qualquer célula SKU × CD abaixo para carregar a projeção dinâmica de 4 semanas no simulador DRP</p>
@@ -722,7 +723,7 @@
             <span class="px-2.5 py-1 rounded-md bg-red-50 text-[#DC3545] border border-red-200">Ruptura (&lt; 5d)</span>
             <span class="px-2.5 py-1 rounded-md bg-amber-50 text-[#D97706] border border-amber-200">Crítico (5–12d)</span>
             <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-[#198754] border border-emerald-200">Saudável (13–35d)</span>
-            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0072CE] border border-blue-200">Excesso (&gt; 35d)</span>
+            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[var(--apple-accent)] border border-blue-200">Excesso (&gt; 35d)</span>
           </div>
         </div>
 
@@ -738,7 +739,7 @@
 
       <!-- Etapa 6: Customer Service -->
       <div class="swiss-card p-5">
-        <h2 class="text-base font-bold text-[#003366]">Customer Service: OTIF por CD (nível pedido) e risco de ruptura</h2>
+        <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Customer Service: OTIF por CD (nível pedido) e risco de ruptura</h2>
         <p class="text-xs text-slate-500 mt-0.5 mb-3">OTIF = Pedidos Atendidos Full ÷ Pedidos Recebidos, somando pedidos (não linhas), no período dos filtros globais</p>
         <div id="otifCdContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
       </div>
@@ -748,7 +749,7 @@
         <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-4 border-b border-slate-200">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-base font-bold text-[#003366]">Simulador de Projeção Dinâmica de Estoque — Horizonte 4 Semanas (Nov/26)</h2>
+              <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Simulador de Projeção Dinâmica de Estoque — Horizonte 4 Semanas (Nov/26)</h2>
               <button type="button" class="info-btn" data-glossary="DOS">i</button>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">Projeção semanal de saldo final (Estoque Inicial + Recebimentos DRP − Demanda Consensuada) vs. Estoque de Segurança</p>
@@ -757,21 +758,21 @@
           <div class="flex flex-wrap items-center gap-3">
             <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
               <label for="simSkuSelect" class="text-xs font-semibold text-slate-500">SKU:</label>
-              <select id="simSkuSelect" class="text-xs font-bold text-[#003366] bg-transparent focus:outline-none cursor-pointer"></select>
+              <select id="simSkuSelect" class="text-xs font-bold text-[var(--apple-accent-deep)] bg-transparent focus:outline-none cursor-pointer"></select>
             </div>
 
             <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
               <label for="simCdSelect" class="text-xs font-semibold text-slate-500">CD Destino:</label>
-              <select id="simCdSelect" class="text-xs font-bold text-[#003366] bg-transparent focus:outline-none cursor-pointer">
+              <select id="simCdSelect" class="text-xs font-bold text-[var(--apple-accent-deep)] bg-transparent focus:outline-none cursor-pointer">
                 <option value="CD-JAB" selected>CD Jaboatão-PE (Nordeste)</option>
                 <option value="CD-CAJ">CD Cajamar-SP (Sudeste)</option>
                 <option value="CD-GRA">CD Gravataí-RS (Sul)</option>
               </select>
             </div>
 
-            <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[#0072CE] bg-blue-50/70 hover:bg-blue-100/70 cursor-pointer transition select-none">
-              <input id="simTransferToggle" type="checkbox" class="w-4 h-4 accent-[#003366] rounded cursor-pointer" />
-              <span class="text-xs font-bold text-[#003366]">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-[var(--apple-accent)] bg-blue-50/70 hover:bg-blue-100/70 cursor-pointer transition select-none">
+              <input id="simTransferToggle" type="checkbox" class="w-4 h-4 accent-[var(--apple-accent-deep)] rounded cursor-pointer" />
+              <span class="text-xs font-bold text-[var(--apple-accent-deep)]">
                 Simular Transferência DRP (+4.500 un. de CD Cajamar)
               </span>
             </label>
@@ -794,7 +795,7 @@
       <div class="swiss-card p-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-base font-bold text-[#003366]">Monitor de Data Quality &amp; Observabilidade de Pipelines ETL</h2>
+            <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Monitor de Data Quality &amp; Observabilidade de Pipelines ETL</h2>
             <p class="text-xs text-slate-500 mt-0.5">Telemetria das cargas SAP S/4HANA, Pyplan (S&amp;OP) e Data Lake — <strong>logs simulados para o case</strong>; o índice é calculado a partir de fData_Quality.csv</p>
           </div>
           <span id="dqSlaBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#198754] border border-emerald-200 tabular-nums self-start sm:self-auto">—</span>
@@ -822,16 +823,16 @@
 
       <!-- Arquitetura conceitual Power BI vs. protótipo HTML -->
       <div class="swiss-card p-5">
-        <h2 class="text-base font-bold text-[#003366]">Arquitetura Power BI: proposta conceitual vs. implementado no protótipo</h2>
+        <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Arquitetura Power BI: proposta conceitual vs. implementado no protótipo</h2>
         <p class="text-xs text-slate-500 mt-0.5 mb-4">Este HTML demonstra a lógica analítica; a plataforma corporativa seria construída no Power BI.</p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-600">
-          <div class="rounded-xl border border-[#0072CE]/30 bg-blue-50/40 p-4">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#0072CE] mb-2">Proposta conceitual (Power BI)</div>
-            <div class="font-semibold text-[#003366] leading-relaxed">Fontes: Comerciais, Pedidos, Forecast, Produção, Estoque e Distribuição → Power Query → Modelo Estrela → Medidas DAX</div>
+          <div class="rounded-xl border border-[var(--apple-accent)]/30 bg-blue-50/40 p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--apple-accent)] mb-2">Proposta conceitual (Power BI)</div>
+            <div class="font-semibold text-[var(--apple-accent-deep)] leading-relaxed">Fontes: Comerciais, Pedidos, Forecast, Produção, Estoque e Distribuição → Power Query → Modelo Estrela → Medidas DAX</div>
             <p class="mt-2">Medidas DAX: WMAPE, Bias, OTIF, Fill Rate e Cobertura (DOS), com DIVIDE() e snapshot de estoque. Refresh agendado, RLS regional e governança no Service.</p>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#63513D] mb-2">Implementado no protótipo HTML</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#8e8e93] mb-2">Implementado no protótipo HTML</div>
             <p class="leading-relaxed">8 CSVs sintéticos embutidos (modelo estrela), motor de cálculo em JavaScript, gráficos em SVG nativo, simulador DRP de 4 semanas e exportação dos CSVs, scripts M e medidas DAX. <strong>Não há</strong> conexão com SAP, Snowflake ou Power BI Service, nem RLS ou refresh reais.</p>
           </div>
         </div>
@@ -840,7 +841,7 @@
       <!-- Diagrama Visual da Arquitetura Ponta a Ponta -->
       <div class="swiss-card p-5">
         <div class="mb-4">
-          <h2 class="text-base font-bold text-[#003366]">Arquitetura de Dados Ponta a Ponta — Ecossistema DSP Nestlé</h2>
+          <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Arquitetura de Dados Ponta a Ponta — Ecossistema DSP Nestlé</h2>
           <p class="text-xs text-slate-500 mt-0.5">Fluxo automatizado desde os sistemas transacionais e de planejamento até a camada executiva S&amp;OP</p>
         </div>
 
@@ -848,88 +849,88 @@
           <svg viewBox="0 0 1120 270" class="w-full min-w-[820px] h-auto" role="img" aria-label="Diagrama da Arquitetura de Dados Ponta a Ponta">
             <defs>
               <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L9,3 z" fill="#0072CE"/>
+                <path d="M0,0 L0,6 L9,3 z" fill="var(--apple-accent)"/>
               </marker>
             </defs>
 
             <!-- Coluna 1: Fontes -->
-            <rect x="12" y="16" width="235" height="238" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="12" y="16" width="235" height="34" rx="12" fill="#003366"/>
+            <rect x="12" y="16" width="235" height="238" rx="12" fill="var(--apple-canvas)" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="12" y="16" width="235" height="34" rx="12" fill="var(--apple-accent-deep)"/>
             <text x="129" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">1. FONTES DE DADOS (ORIGEM)</text>
 
-            <rect x="28" y="64" width="203" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="40" y="85" fill="#003366" font-size="12" font-weight="700">SAP S/4HANA (ERP)</text>
-            <text x="40" y="102" fill="#64748B" font-size="10.5">Faturamento, Estoque, MPS, MARA/MARM</text>
+            <rect x="28" y="64" width="203" height="50" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="40" y="85" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">SAP S/4HANA (ERP)</text>
+            <text x="40" y="102" fill="var(--apple-text-secondary)" font-size="10.5">Faturamento, Estoque, MPS, MARA/MARM</text>
 
-            <rect x="28" y="126" width="203" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="40" y="147" fill="#003366" font-size="12" font-weight="700">Pyplan (S&amp;OP Engine)</text>
-            <text x="40" y="164" fill="#64748B" font-size="10.5">Forecast Estatístico &amp; Consenso</text>
+            <rect x="28" y="126" width="203" height="50" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="40" y="147" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Pyplan (S&amp;OP Engine)</text>
+            <text x="40" y="164" fill="var(--apple-text-secondary)" font-size="10.5">Forecast Estatístico &amp; Consenso</text>
 
-            <rect x="28" y="188" width="203" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="40" y="209" fill="#003366" font-size="12" font-weight="700">Trade &amp; Inputs Comerciais</text>
-            <text x="40" y="226" fill="#64748B" font-size="10.5">Calendário Promocional &amp; Sell-Out</text>
+            <rect x="28" y="188" width="203" height="50" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="40" y="209" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Trade &amp; Inputs Comerciais</text>
+            <text x="40" y="226" fill="var(--apple-text-secondary)" font-size="10.5">Calendário Promocional &amp; Sell-Out</text>
 
             <!-- Setas 1 -> 2 -->
-            <line x1="247" y1="89" x2="294" y2="89" stroke="#0072CE" stroke-width="2" marker-end="url(#arrowBlue)"/>
-            <line x1="247" y1="151" x2="294" y2="151" stroke="#0072CE" stroke-width="2" marker-end="url(#arrowBlue)"/>
-            <line x1="247" y1="213" x2="294" y2="213" stroke="#0072CE" stroke-width="2" marker-end="url(#arrowBlue)"/>
+            <line x1="247" y1="89" x2="294" y2="89" stroke="var(--apple-accent)" stroke-width="2" marker-end="url(#arrowBlue)"/>
+            <line x1="247" y1="151" x2="294" y2="151" stroke="var(--apple-accent)" stroke-width="2" marker-end="url(#arrowBlue)"/>
+            <line x1="247" y1="213" x2="294" y2="213" stroke="var(--apple-accent)" stroke-width="2" marker-end="url(#arrowBlue)"/>
 
             <!-- Coluna 2: Ingestão & Engenharia -->
-            <rect x="300" y="16" width="245" height="238" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="300" y="16" width="245" height="34" rx="12" fill="#1B365D"/>
+            <rect x="300" y="16" width="245" height="238" rx="12" fill="var(--apple-canvas)" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="300" y="16" width="245" height="34" rx="12" fill="var(--apple-accent-deep)"/>
             <text x="422" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">2. INGESTÃO &amp; ENGENHARIA</text>
 
-            <rect x="316" y="64" width="213" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="328" y="85" fill="#003366" font-size="12" font-weight="700">Azure Data Factory (ADF)</text>
-            <text x="328" y="102" fill="#64748B" font-size="10.5">Orquestração incremental &amp; CDC</text>
+            <rect x="316" y="64" width="213" height="50" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="328" y="85" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Azure Data Factory (ADF)</text>
+            <text x="328" y="102" fill="var(--apple-text-secondary)" font-size="10.5">Orquestração incremental &amp; CDC</text>
 
-            <rect x="316" y="126" width="213" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="328" y="147" fill="#003366" font-size="12" font-weight="700">Databricks (PySpark)</text>
-            <text x="328" y="164" fill="#64748B" font-size="10.5">Arquitetura Medalhão (Bronze/Silver/Gold)</text>
+            <rect x="316" y="126" width="213" height="50" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="328" y="147" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Databricks (PySpark)</text>
+            <text x="328" y="164" fill="var(--apple-text-secondary)" font-size="10.5">Arquitetura Medalhão (Bronze/Silver/Gold)</text>
 
             <rect x="316" y="188" width="213" height="50" rx="8" fill="#FEF3C7" stroke="#F59E0B"/>
             <text x="328" y="209" fill="#92400E" font-size="12" font-weight="700">Data Quality Gate &amp; Quarentena</text>
             <text x="328" y="226" fill="#78350F" font-size="10.5">Validação UoM (CX→UN), Nulos e Chaves</text>
 
             <!-- Seta 2 -> 3 -->
-            <line x1="545" y1="135" x2="594" y2="135" stroke="#0072CE" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+            <line x1="545" y1="135" x2="594" y2="135" stroke="var(--apple-accent)" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
 
             <!-- Coluna 3: Camada Analítica -->
             <rect x="600" y="16" width="235" height="238" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
-            <rect x="600" y="16" width="235" height="34" rx="12" fill="#0072CE"/>
+            <rect x="600" y="16" width="235" height="34" rx="12" fill="var(--apple-accent)"/>
             <text x="717" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3. CAMADA ANALÍTICA (DW)</text>
 
             <rect x="616" y="64" width="203" height="82" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
-            <text x="628" y="86" fill="#003366" font-size="12" font-weight="700">Snowflake Enterprise DW</text>
-            <text x="628" y="104" fill="#334155" font-size="10.5">• Modelagem Star Schema (1:*)</text>
-            <text x="628" y="120" fill="#334155" font-size="10.5">• Granularidade Diária/Semanal</text>
-            <text x="628" y="136" fill="#334155" font-size="10.5">• Tabelas Fato e Dimensões Puras</text>
+            <text x="628" y="86" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Snowflake Enterprise DW</text>
+            <text x="628" y="104" fill="var(--apple-text-primary)" font-size="10.5">• Modelagem Star Schema (1:*)</text>
+            <text x="628" y="120" fill="var(--apple-text-primary)" font-size="10.5">• Granularidade Diária/Semanal</text>
+            <text x="628" y="136" fill="var(--apple-text-primary)" font-size="10.5">• Tabelas Fato e Dimensões Puras</text>
 
             <rect x="616" y="158" width="203" height="80" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
-            <text x="628" y="180" fill="#003366" font-size="12" font-weight="700">Camada Semântica DSP</text>
-            <text x="628" y="198" fill="#334155" font-size="10.5">• KPIs Padronizados (WMAPE, FVA)</text>
-            <text x="628" y="214" fill="#334155" font-size="10.5">• Projeção Dinâmica DOS / DRP</text>
-            <text x="628" y="230" fill="#334155" font-size="10.5">• Row-Level Security (RLS Regional)</text>
+            <text x="628" y="180" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Camada Semântica DSP</text>
+            <text x="628" y="198" fill="var(--apple-text-primary)" font-size="10.5">• KPIs Padronizados (WMAPE, FVA)</text>
+            <text x="628" y="214" fill="var(--apple-text-primary)" font-size="10.5">• Projeção Dinâmica DOS / DRP</text>
+            <text x="628" y="230" fill="var(--apple-text-primary)" font-size="10.5">• Row-Level Security (RLS Regional)</text>
 
             <!-- Seta 3 -> 4 -->
-            <line x1="835" y1="135" x2="882" y2="135" stroke="#0072CE" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+            <line x1="835" y1="135" x2="882" y2="135" stroke="var(--apple-accent)" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
 
             <!-- Coluna 4: Consumo Executivo -->
-            <rect x="888" y="16" width="220" height="238" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="888" y="16" width="220" height="34" rx="12" fill="#003366"/>
+            <rect x="888" y="16" width="220" height="238" rx="12" fill="var(--apple-canvas)" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="888" y="16" width="220" height="34" rx="12" fill="var(--apple-accent-deep)"/>
             <text x="998" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">4. CONSUMO EXECUTIVO</text>
 
-            <rect x="904" y="64" width="188" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="916" y="85" fill="#003366" font-size="12" font-weight="700">Power BI Service / App</text>
-            <text x="916" y="102" fill="#64748B" font-size="10.5">Torre de Controle S&amp;OP &amp; Mobile</text>
+            <rect x="904" y="64" width="188" height="52" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="916" y="85" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Power BI Service / App</text>
+            <text x="916" y="102" fill="var(--apple-text-secondary)" font-size="10.5">Torre de Controle S&amp;OP &amp; Mobile</text>
 
-            <rect x="904" y="126" width="188" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="916" y="147" fill="#003366" font-size="12" font-weight="700">Ritos WOR (Semanal)</text>
-            <text x="916" y="164" fill="#64748B" font-size="10.5">Balanceamento DRP &amp; Rupturas</text>
+            <rect x="904" y="126" width="188" height="52" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="916" y="147" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Ritos WOR (Semanal)</text>
+            <text x="916" y="164" fill="var(--apple-text-secondary)" font-size="10.5">Balanceamento DRP &amp; Rupturas</text>
 
-            <rect x="904" y="188" width="188" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="916" y="209" fill="#003366" font-size="12" font-weight="700">Ritos MOR (Mensal)</text>
-            <text x="916" y="226" fill="#64748B" font-size="10.5">Consenso Executivo &amp; Capacidade</text>
+            <rect x="904" y="188" width="188" height="50" rx="8" fill="#FFFFFF" stroke="var(--apple-hairline)"/>
+            <text x="916" y="209" fill="var(--apple-accent-deep)" font-size="12" font-weight="700">Ritos MOR (Mensal)</text>
+            <text x="916" y="226" fill="var(--apple-text-secondary)" font-size="10.5">Consenso Executivo &amp; Capacidade</text>
           </svg>
         </div>
       </div>
@@ -940,7 +941,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-[#003366]">Modelagem Dimensional Star Schema (Esquema Estrela)</h2>
+                <h2 class="text-base font-bold text-[var(--apple-accent-deep)]">Modelagem Dimensional Star Schema (Esquema Estrela)</h2>
                 <button type="button" class="info-btn" data-glossary="STARSCHEMA">i</button>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">Relacionamentos 1:* de direção única. Extensão comercial: dCliente (1) → (*) fVendas_Cliente, ligada também a dProduto, dLocalidade e dCalendario.</p>
@@ -949,92 +950,92 @@
 
           <div class="w-full overflow-x-auto">
             <svg viewBox="0 0 680 340" class="w-full min-w-[540px] h-auto" role="img" aria-label="Diagrama Star Schema">
-              <line x1="175" y1="75" x2="255" y2="120" stroke="#0072CE" stroke-width="2"/>
-              <line x1="175" y1="75" x2="255" y2="235" stroke="#0072CE" stroke-width="2" stroke-dasharray="4 3"/>
-              <line x1="175" y1="265" x2="255" y2="145" stroke="#0072CE" stroke-width="2"/>
-              <line x1="175" y1="265" x2="255" y2="255" stroke="#0072CE" stroke-width="2" stroke-dasharray="4 3"/>
-              <line x1="505" y1="170" x2="435" y2="135" stroke="#0072CE" stroke-width="2"/>
-              <line x1="505" y1="170" x2="435" y2="245" stroke="#0072CE" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="175" y1="75" x2="255" y2="120" stroke="var(--apple-accent)" stroke-width="2"/>
+              <line x1="175" y1="75" x2="255" y2="235" stroke="var(--apple-accent)" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="175" y1="265" x2="255" y2="145" stroke="var(--apple-accent)" stroke-width="2"/>
+              <line x1="175" y1="265" x2="255" y2="255" stroke="var(--apple-accent)" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="505" y1="170" x2="435" y2="135" stroke="var(--apple-accent)" stroke-width="2"/>
+              <line x1="505" y1="170" x2="435" y2="245" stroke="var(--apple-accent)" stroke-width="2" stroke-dasharray="4 3"/>
 
               <!-- dProduto -->
-              <rect x="15" y="20" width="160" height="110" rx="8" fill="#FFFFFF" stroke="#003366" stroke-width="1.5"/>
-              <rect x="15" y="20" width="160" height="26" rx="8" fill="#003366"/>
+              <rect x="15" y="20" width="160" height="110" rx="8" fill="#FFFFFF" stroke="var(--apple-accent-deep)" stroke-width="1.5"/>
+              <rect x="15" y="20" width="160" height="26" rx="8" fill="var(--apple-accent-deep)"/>
               <text x="95" y="37" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">dProduto (Dimensão)</text>
-              <text x="25" y="61" fill="#0072CE" font-size="10" font-weight="700">PK: SKU_ID</text>
-              <text x="25" y="76" fill="#475569" font-size="10">Nome_Produto, Categoria</text>
-              <text x="25" y="91" fill="#475569" font-size="10">Marca, ABC, XYZ</text>
-              <text x="25" y="106" fill="#475569" font-size="10">Shelf_Life_Dias, Preco</text>
+              <text x="25" y="61" fill="var(--apple-accent)" font-size="10" font-weight="700">PK: SKU_ID</text>
+              <text x="25" y="76" fill="var(--apple-text-secondary)" font-size="10">Nome_Produto, Categoria</text>
+              <text x="25" y="91" fill="var(--apple-text-secondary)" font-size="10">Marca, ABC, XYZ</text>
+              <text x="25" y="106" fill="var(--apple-text-secondary)" font-size="10">Shelf_Life_Dias, Preco</text>
 
               <!-- dLocalidade -->
-              <rect x="15" y="210" width="160" height="110" rx="8" fill="#FFFFFF" stroke="#003366" stroke-width="1.5"/>
-              <rect x="15" y="210" width="160" height="26" rx="8" fill="#003366"/>
+              <rect x="15" y="210" width="160" height="110" rx="8" fill="#FFFFFF" stroke="var(--apple-accent-deep)" stroke-width="1.5"/>
+              <rect x="15" y="210" width="160" height="26" rx="8" fill="var(--apple-accent-deep)"/>
               <text x="95" y="227" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">dLocalidade (Dimensão)</text>
-              <text x="25" y="251" fill="#0072CE" font-size="10" font-weight="700">PK: Local_ID</text>
-              <text x="25" y="266" fill="#475569" font-size="10">Nome_Unidade</text>
-              <text x="25" y="281" fill="#475569" font-size="10">Tipo [Fabrica / CD]</text>
-              <text x="25" y="296" fill="#475569" font-size="10">Cidade, Estado, Regiao</text>
+              <text x="25" y="251" fill="var(--apple-accent)" font-size="10" font-weight="700">PK: Local_ID</text>
+              <text x="25" y="266" fill="var(--apple-text-secondary)" font-size="10">Nome_Unidade</text>
+              <text x="25" y="281" fill="var(--apple-text-secondary)" font-size="10">Tipo [Fabrica / CD]</text>
+              <text x="25" y="296" fill="var(--apple-text-secondary)" font-size="10">Cidade, Estado, Regiao</text>
 
               <!-- fDemanda_Forecast -->
-              <rect x="255" y="72" width="180" height="106" rx="8" fill="#EFF6FF" stroke="#0072CE" stroke-width="2"/>
-              <rect x="255" y="72" width="180" height="26" rx="8" fill="#0072CE"/>
+              <rect x="255" y="72" width="180" height="106" rx="8" fill="#EFF6FF" stroke="var(--apple-accent)" stroke-width="2"/>
+              <rect x="255" y="72" width="180" height="26" rx="8" fill="var(--apple-accent)"/>
               <text x="345" y="89" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">fDemanda_Forecast (Fato)</text>
               <text x="265" y="112" fill="#1E3A8A" font-size="9.5" font-weight="700">FK: Data | SKU_ID | Local_ID</text>
-              <text x="265" y="127" fill="#334155" font-size="9.5">Canal, Volume_Realizado</text>
-              <text x="265" y="142" fill="#334155" font-size="9.5">Forecast_Estatistico</text>
-              <text x="265" y="157" fill="#334155" font-size="9.5">Forecast_Consensuado, Promo</text>
+              <text x="265" y="127" fill="var(--apple-text-primary)" font-size="9.5">Canal, Volume_Realizado</text>
+              <text x="265" y="142" fill="var(--apple-text-primary)" font-size="9.5">Forecast_Estatistico</text>
+              <text x="265" y="157" fill="var(--apple-text-primary)" font-size="9.5">Forecast_Consensuado, Promo</text>
 
               <!-- fSupply_Estoque -->
-              <rect x="255" y="200" width="180" height="118" rx="8" fill="#EFF6FF" stroke="#0072CE" stroke-width="2"/>
-              <rect x="255" y="200" width="180" height="26" rx="8" fill="#0072CE"/>
+              <rect x="255" y="200" width="180" height="118" rx="8" fill="#EFF6FF" stroke="var(--apple-accent)" stroke-width="2"/>
+              <rect x="255" y="200" width="180" height="26" rx="8" fill="var(--apple-accent)"/>
               <text x="345" y="217" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">fSupply_Estoque (Fato)</text>
               <text x="265" y="240" fill="#1E3A8A" font-size="9.5" font-weight="700">FK: Data | SKU_ID | Local_ID</text>
-              <text x="265" y="255" fill="#334155" font-size="9.5">Estoque_Atual, Estoque_Seg</text>
-              <text x="265" y="270" fill="#334155" font-size="9.5">Prod_Plan, Prod_Real, Capac.</text>
-              <text x="265" y="285" fill="#334155" font-size="9.5">Lotes_Risco, Pedidos_OTIF</text>
+              <text x="265" y="255" fill="var(--apple-text-primary)" font-size="9.5">Estoque_Atual, Estoque_Seg</text>
+              <text x="265" y="270" fill="var(--apple-text-primary)" font-size="9.5">Prod_Plan, Prod_Real, Capac.</text>
+              <text x="265" y="285" fill="var(--apple-text-primary)" font-size="9.5">Lotes_Risco, Pedidos_OTIF</text>
 
               <!-- dCalendario -->
-              <rect x="505" y="115" width="160" height="110" rx="8" fill="#FFFFFF" stroke="#003366" stroke-width="1.5"/>
-              <rect x="505" y="115" width="160" height="26" rx="8" fill="#003366"/>
+              <rect x="505" y="115" width="160" height="110" rx="8" fill="#FFFFFF" stroke="var(--apple-accent-deep)" stroke-width="1.5"/>
+              <rect x="505" y="115" width="160" height="26" rx="8" fill="var(--apple-accent-deep)"/>
               <text x="585" y="132" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">dCalendario (Dimensão)</text>
-              <text x="515" y="156" fill="#0072CE" font-size="10" font-weight="700">PK: Data</text>
-              <text x="515" y="171" fill="#475569" font-size="10">Ano, Mes, Nome_Mes</text>
-              <text x="515" y="186" fill="#475569" font-size="10">Semana_ISO</text>
-              <text x="515" y="201" fill="#475569" font-size="10">Tipo_Periodo [Hist/Proj]</text>
+              <text x="515" y="156" fill="var(--apple-accent)" font-size="10" font-weight="700">PK: Data</text>
+              <text x="515" y="171" fill="var(--apple-text-secondary)" font-size="10">Ano, Mes, Nome_Mes</text>
+              <text x="515" y="186" fill="var(--apple-text-secondary)" font-size="10">Semana_ISO</text>
+              <text x="515" y="201" fill="var(--apple-text-secondary)" font-size="10">Tipo_Periodo [Hist/Proj]</text>
 
-              <circle cx="187" cy="82" r="9" fill="#003366"/><text x="187" y="85" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">1</text>
-              <circle cx="243" cy="113" r="9" fill="#0072CE"/><text x="243" y="116" text-anchor="middle" fill="#FFF" font-size="10" font-weight="700">*</text>
-              <circle cx="493" cy="164" r="9" fill="#003366"/><text x="493" y="167" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">1</text>
-              <circle cx="447" cy="141" r="9" fill="#0072CE"/><text x="447" y="144" text-anchor="middle" fill="#FFF" font-size="10" font-weight="700">*</text>
+              <circle cx="187" cy="82" r="9" fill="var(--apple-accent-deep)"/><text x="187" y="85" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">1</text>
+              <circle cx="243" cy="113" r="9" fill="var(--apple-accent)"/><text x="243" y="116" text-anchor="middle" fill="#FFF" font-size="10" font-weight="700">*</text>
+              <circle cx="493" cy="164" r="9" fill="var(--apple-accent-deep)"/><text x="493" y="167" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">1</text>
+              <circle cx="447" cy="141" r="9" fill="var(--apple-accent)"/><text x="447" y="144" text-anchor="middle" fill="#FFF" font-size="10" font-weight="700">*</text>
             </svg>
           </div>
         </div>
 
         <div class="swiss-card p-5 lg:col-span-5 flex flex-col justify-between bg-gradient-to-b from-white to-slate-50/70">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0072CE]">Por que Modelagem Star Schema?</span>
-            <h3 class="text-base font-bold text-[#003366] mt-1 mb-3">Benefícios Diretos para a Diretoria de Supply Chain</h3>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--apple-accent)]">Por que Modelagem Star Schema?</span>
+            <h3 class="text-base font-bold text-[var(--apple-accent-deep)] mt-1 mb-3">Benefícios Diretos para a Diretoria de Supply Chain</h3>
 
             <div class="space-y-3.5 text-xs sm:text-sm text-slate-600">
               <div class="flex gap-3">
-                <div class="w-7 h-7 rounded-lg bg-blue-100 text-[#003366] font-extrabold flex items-center justify-center flex-shrink-0 text-xs">1</div>
+                <div class="w-7 h-7 rounded-lg bg-blue-100 text-[var(--apple-accent-deep)] font-extrabold flex items-center justify-center flex-shrink-0 text-xs">1</div>
                 <div>
-                  <strong class="text-[#003366] block">Zero Duplicidade de Números (Sem "Fan-Trap"):</strong>
+                  <strong class="text-[var(--apple-accent-deep)] block">Zero Duplicidade de Números (Sem "Fan-Trap"):</strong>
                   Separar <em>Demanda</em> e <em>Estoque/Produção</em> em duas tabelas Fato distintas conectadas pelas mesmas Dimensões evita que o estoque seja multiplicado pelos canais de venda.
                 </div>
               </div>
 
               <div class="flex gap-3">
-                <div class="w-7 h-7 rounded-lg bg-blue-100 text-[#003366] font-extrabold flex items-center justify-center flex-shrink-0 text-xs">2</div>
+                <div class="w-7 h-7 rounded-lg bg-blue-100 text-[var(--apple-accent-deep)] font-extrabold flex items-center justify-center flex-shrink-0 text-xs">2</div>
                 <div>
-                  <strong class="text-[#003366] block">Velocidade Instantânea nas Reuniões WOR/MOR:</strong>
+                  <strong class="text-[var(--apple-accent-deep)] block">Velocidade Instantânea nas Reuniões WOR/MOR:</strong>
                   O motor colunar VertiPaq (Power BI) comprime colunas numéricas puras nas tabelas Fato e filtra instantaneamente por Dimensões leves, garantindo resposta em milissegundos.
                 </div>
               </div>
 
               <div class="flex gap-3">
-                <div class="w-7 h-7 rounded-lg bg-blue-100 text-[#003366] font-extrabold flex items-center justify-center flex-shrink-0 text-xs">3</div>
+                <div class="w-7 h-7 rounded-lg bg-blue-100 text-[var(--apple-accent-deep)] font-extrabold flex items-center justify-center flex-shrink-0 text-xs">3</div>
                 <div>
-                  <strong class="text-[#003366] block">Governança &amp; Linguagem Única de Negócio:</strong>
+                  <strong class="text-[var(--apple-accent-deep)] block">Governança &amp; Linguagem Única de Negócio:</strong>
                   Quando um gerente filtra "Chocolates" ou "Nordeste" em <code>dProduto</code> ou <code>dLocalidade</code>, todos os KPIs (WMAPE, DOS, OTIF e MPS) respondem sob a mesma regra oficial.
                 </div>
               </div>
@@ -1044,7 +1045,7 @@
           <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
             <span class="text-slate-500">Modelo compatível 100% com Power BI Desktop</span>
             <button type="button" onclick="document.getElementById('btnOpenExportModal').click()"
-              class="font-bold text-[#0072CE] hover:underline cursor-pointer">
+              class="font-bold text-[var(--apple-accent)] hover:underline cursor-pointer">
               Ver Scripts M &amp; DAX →
             </button>
           </div>
@@ -1055,12 +1056,12 @@
       <div class="swiss-card overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-[#003366]">Dicionário de Dados Corporativo (8 Tabelas • Star Schema)</h3>
+            <h3 class="text-base font-bold text-[var(--apple-accent-deep)]">Dicionário de Dados Corporativo (8 Tabelas • Star Schema)</h3>
             <p class="text-xs text-slate-500">Catálogo completo de metadados, chaves primárias/estrangeiras, tipos de dados e regras de negócio</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <select id="dictTableFilter" class="text-xs font-semibold text-[#003366] bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none">
+            <select id="dictTableFilter" class="text-xs font-semibold text-[var(--apple-accent-deep)] bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none">
               <option value="ALL">Todas as Tabelas (8)</option>
               <option value="dProduto.csv">dProduto.csv (Dimensão)</option>
               <option value="dLocalidade.csv">dLocalidade.csv (Dimensão)</option>
@@ -1073,7 +1074,7 @@
             </select>
 
             <input id="dictSearchInput" type="text" placeholder="Buscar coluna ou regra..."
-              class="text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 w-56 focus:outline-none focus:border-[#0072CE]" />
+              class="text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 w-56 focus:outline-none focus:border-[var(--apple-accent)]" />
           </div>
         </div>
 
@@ -1103,7 +1104,7 @@
   <footer class="bg-white border-t border-slate-200 mt-10 py-4">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>
-        <strong class="text-[#003366]">Torre de Controle DSP • Nestlé Brasil</strong> — Portfólio de Arquitetura de Business Intelligence &amp; Supply Chain Analytics.
+        <strong class="text-[var(--apple-accent-deep)]">Torre de Controle DSP • Nestlé Brasil</strong> — Portfólio de Arquitetura de Business Intelligence &amp; Supply Chain Analytics.
       </div>
       <div class="tabular-nums">
         Dados reconciliados: 8 CSVs relacionáveis • 100% compatível com Power BI Desktop (M + DAX)
@@ -1117,8 +1118,8 @@
   <div id="glossaryPopover" class="fixed z-50 hidden max-w-sm w-[92vw] sm:w-96 bg-white rounded-xl border border-slate-200 shadow-2xl p-4 popover-animate" role="dialog" aria-live="polite">
     <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
       <div>
-        <span id="popAcronym" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0072CE]">SIGLA</span>
-        <h4 id="popTitle" class="text-sm font-bold text-[#003366] leading-snug">Título do Indicador</h4>
+        <span id="popAcronym" class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--apple-accent)]">SIGLA</span>
+        <h4 id="popTitle" class="text-sm font-bold text-[var(--apple-accent-deep)] leading-snug">Título do Indicador</h4>
       </div>
       <button id="popCloseBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer" aria-label="Fechar">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1128,12 +1129,12 @@
     </div>
     <div class="space-y-2.5 pt-2.5 text-xs text-slate-600 leading-relaxed">
       <div>
-        <strong class="text-[#003366] block mb-0.5">1. Significado Executivo:</strong>
+        <strong class="text-[var(--apple-accent-deep)] block mb-0.5">1. Significado Executivo:</strong>
         <p id="popMeaning"></p>
       </div>
       <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2">
-        <strong class="text-[#63513D] block mb-0.5">2. Fórmula Simplificada:</strong>
-        <code id="popFormula" class="text-[11px] font-semibold text-[#003366] break-words"></code>
+        <strong class="text-[#8e8e93] block mb-0.5">2. Fórmula Simplificada:</strong>
+        <code id="popFormula" class="text-[11px] font-semibold text-[var(--apple-accent-deep)] break-words"></code>
       </div>
       <div>
         <strong class="text-[#198754] block mb-0.5">3. Como Interpretar:</strong>
@@ -1147,7 +1148,7 @@
        ============================================================================ -->
   <div id="exportModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden popover-animate">
-      <div class="px-6 py-4 bg-[#003366] text-white flex items-center justify-between">
+      <div class="px-6 py-4 bg-[var(--apple-accent-deep)] text-white flex items-center justify-between">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-blue-200">Pacote Completo de Portfólio • Nestlé DSP</span>
           <h3 class="text-lg font-extrabold">Exportar Bases CSV, Scripts Power BI (M + DAX) &amp; Tema JSON</h3>
@@ -1161,18 +1162,18 @@
 
       <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm">
         <div>
-          <h4 class="text-sm font-bold text-[#003366] mb-1">1. Bases de Dados Star Schema (8 tabelas em .txt)</h4>
+          <h4 class="text-sm font-bold text-[var(--apple-accent-deep)] mb-1">1. Bases de Dados Star Schema (8 tabelas em .txt)</h4>
           <p class="text-xs text-slate-500 mb-3">Baixe as tabelas em <code>.txt</code> (UTF-8, separado por vírgula, com cabeçalho) para uma pasta local e importe no Power BI Desktop.</p>
-          <button type="button" id="btnDownloadAllTxt" class="w-full mb-3 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#003366] hover:bg-[#0072CE] text-white text-xs font-bold transition cursor-pointer">Baixar todas as tabelas (.txt)</button>
+          <button type="button" id="btnDownloadAllTxt" class="w-full mb-3 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--apple-accent-deep)] hover:bg-[var(--apple-accent)] text-white text-xs font-bold transition cursor-pointer">Baixar todas as tabelas (.txt)</button>
           <div id="csvDownloadGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
 
         <div class="pt-4 border-t border-slate-200">
-          <h4 class="text-sm font-bold text-[#003366] mb-1">2. Kit de Replicação no Power BI Desktop</h4>
+          <h4 class="text-sm font-bold text-[var(--apple-accent-deep)] mb-1">2. Kit de Replicação no Power BI Desktop</h4>
           <p class="text-xs text-slate-500 mb-3">Inclui scripts em Linguagem M (Power Query), mapa de relacionamentos 1:*, todas as medidas DAX com <code>DIVIDE()</code> e o Tema JSON oficial Nestlé.</p>
           <div class="flex flex-wrap gap-3">
             <button id="btnDownloadPbiMd" type="button"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0072CE] hover:bg-[#003366] text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--apple-accent)] hover:bg-[var(--apple-accent-deep)] text-white text-xs font-bold shadow-xs transition cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
               </svg>
@@ -1180,7 +1181,7 @@
             </button>
 
             <button id="btnDownloadThemeJson" type="button"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#63513D] hover:bg-[#4A3C2D] text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#8e8e93] hover:bg-[#4A3C2D] text-white text-xs font-bold shadow-xs transition cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
               </svg>
@@ -1188,7 +1189,7 @@
             </button>
 
             <button id="btnCopyDaxSnippet" type="button"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[#003366] text-xs font-bold transition cursor-pointer">
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[var(--apple-accent-deep)] text-xs font-bold transition cursor-pointer">
               Copiar Medidas DAX para Área de Transferência
             </button>
           </div>
@@ -1199,7 +1200,7 @@
 
         <div class="pt-4 border-t border-slate-200">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-[#003366]">Pré-visualização: Medidas DAX &amp; Power Query M</span>
+            <span class="text-xs font-bold text-[var(--apple-accent-deep)]">Pré-visualização: Medidas DAX &amp; Power Query M</span>
             <span class="text-[11px] text-slate-400">Pronto para produção</span>
           </div>
           <pre id="pbiCodePreview" class="bg-slate-900 text-slate-100 text-[11px] p-4 rounded-xl overflow-x-auto max-h-56 leading-relaxed font-mono"></pre>
@@ -1802,10 +1803,10 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
 
       if (parts.length === 0) {
         badge.textContent = "Todos os dados";
-        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-[#003366] border border-[#0072CE]/30 shadow-2xs";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-[var(--apple-accent-deep)] border border-[var(--apple-accent)]/30 shadow-2xs";
       } else {
         badge.textContent = parts.join(" • ");
-        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#003366] text-white shadow-2xs";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--apple-accent-deep)] text-white shadow-2xs";
       }
     }
 
@@ -1926,7 +1927,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         green: "bg-emerald-50 text-[#198754] border-emerald-200",
         amber: "bg-amber-50 text-[#D97706] border-amber-200",
         red: "bg-red-50 text-[#DC3545] border-red-200",
-        blue: "bg-blue-50 text-[#0072CE] border-blue-200",
+        blue: "bg-blue-50 text-[var(--apple-accent)] border-blue-200",
       };
       return `
         <div class="swiss-card p-4 border-t-4" style="border-top-color: ${accentColor};">
@@ -1934,7 +1935,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500 truncate">${label}</span>
             <button type="button" class="info-btn" data-glossary="${glossaryKey}" title="Ver definição de ${label}">i</button>
           </div>
-          <div class="text-2xl sm:text-[26px] font-extrabold text-[#003366] tabular-nums tracking-tight leading-none my-1.5">
+          <div class="text-2xl sm:text-[26px] font-extrabold text-[var(--apple-accent-deep)] tabular-nums tracking-tight leading-none my-1.5">
             ${valueText}
           </div>
           <div class="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-slate-100">
@@ -1984,7 +1985,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
           badgeText: kpis.dos < 5 ? "Ruptura" : (kpis.dos > 35 ? "Excesso" : "Saudável"),
           badgeTone: kpis.dos < 5 ? "red" : (kpis.dos > 35 ? "amber" : "green"),
           subText: "Alvo 13–35d",
-          accentColor: kpis.dos < 5 ? "#DC3545" : (kpis.dos > 35 ? "#D97706" : "#0072CE"),
+          accentColor: kpis.dos < 5 ? "#DC3545" : (kpis.dos > 35 ? "#D97706" : "var(--apple-accent)"),
         }),
         buildKpiCard({
           label: "Aderência MPS (%)",
@@ -2013,12 +2014,12 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
             <span class="px-2.5 py-1 rounded-md text-[11px] font-extrabold border ${e.sevClass}">${e.sev}</span>
           </td>
           <td class="py-3.5 px-4">
-            <div class="font-bold text-[#003366]">${e.sku}</div>
+            <div class="font-bold text-[var(--apple-accent-deep)]">${e.sku}</div>
             <div class="text-xs text-slate-500">${e.unit}</div>
           </td>
           <td class="py-3.5 px-4 font-semibold text-slate-800 tabular-nums">${e.diag}</td>
           <td class="py-3.5 px-4 text-slate-600 max-w-xs">${e.cause}</td>
-          <td class="py-3.5 px-4 text-[#003366] font-medium max-w-xs">${e.action}</td>
+          <td class="py-3.5 px-4 text-[var(--apple-accent-deep)] font-medium max-w-xs">${e.action}</td>
         </tr>
       `).join("");
     }
@@ -2053,18 +2054,18 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         const val = (maxVal / 4) * i;
         const y = yScale(val);
         gridSvg += `
-          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#64748B" font-size="10.5" font-weight="600">${Math.round(val / 1000)}k</text>
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--apple-hairline)" stroke-dasharray="3 3"/>
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--apple-text-secondary)" font-size="10.5" font-weight="600">${Math.round(val / 1000)}k</text>
         `;
       }
-      gridSvg += `<text x="${padL}" y="12" fill="#64748B" font-size="10" font-weight="700">un./mês</text>`;
+      gridSvg += `<text x="${padL}" y="12" fill="var(--apple-text-secondary)" font-size="10" font-weight="700">un./mês</text>`;
 
       // Faixa de projeção (Nov/26 fechado = soma S1–S4)
       const projStartX = padL + 6 * stepX;
       const projZone = `
         <rect x="${projStartX}" y="${padT}" width="${stepX}" height="${plotH}" fill="#EFF6FF" opacity="0.7"/>
-        <line x1="${projStartX}" y1="${padT}" x2="${projStartX}" y2="${padT + plotH}" stroke="#0072CE" stroke-dasharray="4 3" stroke-width="1.5"/>
-        <text x="${projStartX + stepX / 2}" y="${padT + 14}" text-anchor="middle" fill="#0072CE" font-size="10" font-weight="700">PROJETADO</text>
+        <line x1="${projStartX}" y1="${padT}" x2="${projStartX}" y2="${padT + plotH}" stroke="var(--apple-accent)" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <text x="${projStartX + stepX / 2}" y="${padT + 14}" text-anchor="middle" fill="var(--apple-accent)" font-size="10" font-weight="700">PROJETADO</text>
       `;
 
       // Barras de Realizado + Linhas de Estatístico e Consensuado
@@ -2078,13 +2079,13 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
           const barW = Math.min(28, stepX * 0.48);
           const yBar = yScale(d.real);
           const hBar = padT + plotH - yBar;
-          barsSvg += `<rect x="${cx - barW / 2}" y="${yBar}" width="${barW}" height="${hBar}" rx="4" fill="#003366" opacity="0.9"/>`;
+          barsSvg += `<rect x="${cx - barW / 2}" y="${yBar}" width="${barW}" height="${hBar}" rx="4" fill="var(--apple-accent-deep)" opacity="0.9"/>`;
         }
         statPts.push(`${cx},${yScale(d.stat)}`);
         consPts.push(`${cx},${yScale(d.cons)}`);
 
         barsSvg += `
-          <text x="${cx}" y="${H - 16}" text-anchor="middle" fill="${d.isProj ? '#0072CE' : '#475569'}" font-size="10" font-weight="${d.isProj ? '700' : '600'}">
+          <text x="${cx}" y="${H - 16}" text-anchor="middle" fill="${d.isProj ? 'var(--apple-accent)' : 'var(--apple-text-secondary)'}" font-size="10" font-weight="${d.isProj ? '700' : '600'}">
             ${d.label}
           </text>
         `;
@@ -2092,7 +2093,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
 
       const linesSvg = `
         <polyline fill="none" stroke="#6C757D" stroke-width="2.2" stroke-dasharray="5 4" points="${statPts.join(" ")}"/>
-        <polyline fill="none" stroke="#0072CE" stroke-width="2.8" points="${consPts.join(" ")}"/>
+        <polyline fill="none" stroke="var(--apple-accent)" stroke-width="2.8" points="${consPts.join(" ")}"/>
       `;
 
       let dotsSvg = "";
@@ -2102,7 +2103,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         dotsSvg += `
           <g class="cursor-pointer">
             <title>${d.label}: Faturado ${d.isProj ? "n/d (projeção)" : fmtInt.format(d.real)} | Estatístico ${fmtInt.format(d.stat)} | Consensuado ${fmtInt.format(d.cons)}</title>
-            <circle cx="${cx}" cy="${cyCons}" r="4.5" fill="#FFFFFF" stroke="#0072CE" stroke-width="2.5"/>
+            <circle cx="${cx}" cy="${cyCons}" r="4.5" fill="#FFFFFF" stroke="var(--apple-accent)" stroke-width="2.5"/>
           </g>
         `;
       });
@@ -2181,17 +2182,17 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
 
       [-30, -15, 0, 15, 30].forEach(bx => {
         const x = xScale(bx);
-        svg += `<text x="${x}" y="${H - 14}" text-anchor="middle" fill="#64748B" font-size="10" font-weight="600">${bx > 0 ? '+' + bx : bx}%</text>`;
+        svg += `<text x="${x}" y="${H - 14}" text-anchor="middle" fill="var(--apple-text-secondary)" font-size="10" font-weight="600">${bx > 0 ? '+' + bx : bx}%</text>`;
       });
       [0, 15, 30, 45, 60].forEach(dy => {
         const y = yScale(dy);
-        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#64748B" font-size="10" font-weight="600">${dy}d</text>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--apple-text-secondary)" font-size="10" font-weight="600">${dy}d</text>`;
       });
 
       points.forEach(pt => {
         const cx = xScale(pt.biasPct);
         const cy = yScale(pt.dos);
-        const color = pt.dos < 5 ? "#DC3545" : (pt.dos > 35 ? "#D97706" : "#0072CE");
+        const color = pt.dos < 5 ? "#DC3545" : (pt.dos > 35 ? "#D97706" : "var(--apple-accent)");
         const shortLabel = pt.sku.replace("SKU-", "");
         // Deslocamentos individuais (dx, dy) dos rótulos do agrupamento central, para evitar sobreposição e cortes
         const lo = { "NES-002": [-30, -4], "PRE-004": [34, 2], "NIN-005": [36, -4], "MOL-006": [36, 4], "MAG-007": [36, 12] }[shortLabel] || [0, -10];
@@ -2199,7 +2200,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
           <g class="cursor-pointer">
             <title>${pt.name} (${pt.sku}) — Bias: ${pt.biasPct >= 0 ? '+' : ''}${fmtDec1.format(pt.biasPct)}% | DOS: ${fmtDec1.format(pt.dos)} dias</title>
             <circle cx="${cx}" cy="${cy}" r="7" fill="${color}" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="${cx + lo[0]}" y="${cy + lo[1]}" text-anchor="middle" fill="#003366" font-size="9.5" font-weight="700">${shortLabel}</text>
+            <text x="${cx + lo[0]}" y="${cy + lo[1]}" text-anchor="middle" fill="var(--apple-accent-deep)" font-size="9.5" font-weight="700">${shortLabel}</text>
           </g>
         `;
       });
@@ -2219,7 +2220,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
           badgeText: "Plano S&OP",
           badgeTone: kpis.wmape <= 0.14 ? "green" : "amber",
           subText: "Ponderado por volume",
-          accentColor: "#003366",
+          accentColor: "var(--apple-accent-deep)",
         }),
         buildKpiCard({
           label: "WMAPE Estatístico",
@@ -2246,7 +2247,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
           badgeText: "Ativação Trade",
           badgeTone: "blue",
           subText: "Volume promocional",
-          accentColor: "#0072CE",
+          accentColor: "var(--apple-accent)",
         }),
       ].join("");
 
@@ -2264,11 +2265,11 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-2.5 px-3">
-              <div class="font-bold text-[#003366]">${p.Nome_Produto}</div>
+              <div class="font-bold text-[var(--apple-accent-deep)]">${p.Nome_Produto}</div>
               <div class="text-[11px] text-slate-400">${p.SKU_ID} • ${p.Categoria}</div>
             </td>
             <td class="py-2.5 px-3 text-right text-slate-600">${fmtPct(wStat, 1)}</td>
-            <td class="py-2.5 px-3 text-right font-bold text-[#003366]">${fmtPct(wCons, 1)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-[var(--apple-accent-deep)]">${fmtPct(wCons, 1)}</td>
             <td class="py-2.5 px-3 text-right font-bold ${fvaPositive ? 'text-[#198754]' : 'text-[#DC3545]'}">
               ${fvaPositive ? '+' : ''}${fmtDec1.format(fvaPp)} p.p.
             </td>
@@ -2291,7 +2292,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         const real = rows.reduce((a, b) => a + b.Volume_Realizado, 0);
         const bias = real > 0 ? (rows.reduce((a, b) => a + (b.Forecast_Consensuado - b.Volume_Realizado), 0) / real) * 100 : 0;
         const barW = Math.min(100, Math.abs(bias) * 2.8);
-        const color = bias > 10 ? "#D97706" : (bias < -5 ? "#DC3545" : "#0072CE");
+        const color = bias > 10 ? "#D97706" : (bias < -5 ? "#DC3545" : "var(--apple-accent)");
         return `
           <div>
             <div class="flex justify-between text-xs mb-1">
@@ -2311,7 +2312,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         const real = rows.reduce((a, b) => a + b.Volume_Realizado, 0);
         const bias = real > 0 ? (rows.reduce((a, b) => a + (b.Forecast_Consensuado - b.Volume_Realizado), 0) / real) * 100 : 0;
         const barW = Math.min(100, Math.abs(bias) * 3.5);
-        const color = bias >= 0 ? "#003366" : "#DC3545";
+        const color = bias >= 0 ? "var(--apple-accent-deep)" : "#DC3545";
         return `
           <div>
             <div class="flex justify-between text-xs mb-1">
@@ -2350,9 +2351,9 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         pSvg += `
           <g>
             <title>${d.label}: Baseline ${fmtInt.format(d.base)} | Promo Lift ${fmtInt.format(d.promo)}</title>
-            <rect x="${cx - bw/2}" y="${yBase}" width="${bw}" height="${hBase}" fill="#003366"/>
-            <rect x="${cx - bw/2}" y="${yTot}" width="${bw}" height="${hPromo}" rx="3" fill="#0072CE"/>
-            <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">${d.label}</text>
+            <rect x="${cx - bw/2}" y="${yBase}" width="${bw}" height="${hBase}" fill="var(--apple-accent-deep)"/>
+            <rect x="${cx - bw/2}" y="${yTot}" width="${bw}" height="${hPromo}" rx="3" fill="var(--apple-accent)"/>
+            <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="var(--apple-text-secondary)" font-size="10" font-weight="600">${d.label}</text>
           </g>
         `;
       });
@@ -2375,7 +2376,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         return `
           <div class="p-3 rounded-xl border ${c.tone} flex flex-col justify-between min-h-[88px]">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-[#003366]">${c.code}</span>
+              <span class="text-xs font-extrabold text-[var(--apple-accent-deep)]">${c.code}</span>
               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-slate-600 border border-slate-200">${items.length} SKU</span>
             </div>
             <div class="my-1.5 text-[11px] font-semibold text-slate-800 leading-tight">
@@ -2404,7 +2405,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
           badgeText: "3 Plantas Sudeste",
           badgeTone: kpis.ocupacao > 0.90 ? "amber" : "green",
           subText: "Alerta gargalo > 95%",
-          accentColor: "#003366",
+          accentColor: "var(--apple-accent-deep)",
         }),
         buildKpiCard({
           label: "Aderência MPS Global",
@@ -2444,12 +2445,12 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
       }
       if (plantStats.length) document.getElementById("plantCapacityContainer").innerHTML = plantStats.map(p => {
         const isBottleneck = p.occ > 95;
-        const barColor = isBottleneck ? "#DC3545" : "#0072CE";
+        const barColor = isBottleneck ? "#DC3545" : "var(--apple-accent)";
         return `
           <div class="p-3.5 rounded-xl border ${isBottleneck ? 'border-red-200 bg-red-50/40' : 'border-slate-200 bg-slate-50/50'}">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <div>
-                <strong class="text-[#003366]">${p.name}</strong>
+                <strong class="text-[var(--apple-accent-deep)]">${p.name}</strong>
                 <span class="text-slate-400 ml-1">(${p.pid})</span>
               </div>
               <span class="font-extrabold tabular-nums text-sm" style="color:${barColor}">${fmtDec1.format(p.occ)}%</span>
@@ -2471,7 +2472,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         return `
           <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
             <div class="flex items-center justify-between text-xs mb-1.5">
-              <strong class="text-[#003366]">${p.name}</strong>
+              <strong class="text-[var(--apple-accent-deep)]">${p.name}</strong>
               <span class="font-extrabold tabular-nums text-sm" style="color:${barColor}">${fmtDec1.format(p.mps)}%</span>
             </div>
             <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
@@ -2499,13 +2500,13 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4">
-              <div class="font-bold text-[#003366]">${prod.Nome_Produto}</div>
+              <div class="font-bold text-[var(--apple-accent-deep)]">${prod.Nome_Produto}</div>
               <div class="text-xs text-slate-400">${r.SKU_ID}</div>
             </td>
             <td class="py-3 px-4 font-semibold text-slate-700">${loc.Nome_Unidade}</td>
             <td class="py-3 px-4 text-right">${prod.Shelf_Life_Dias} dias</td>
             <td class="py-3 px-4 text-right font-bold ${dos > 35 ? 'text-[#D97706]' : 'text-slate-700'}">${fmtDec1.format(dos)}d</td>
-            <td class="py-3 px-4 text-right font-bold text-[#003366]">${fmtInt.format(r.Lotes_Risco_Vencimento)} un.</td>
+            <td class="py-3 px-4 text-right font-bold text-[var(--apple-accent-deep)]">${fmtInt.format(r.Lotes_Risco_Vencimento)} un.</td>
             <td class="py-3 px-4 text-right font-extrabold text-[#DC3545]">${fmtBRL.format(expBRL)}</td>
             <td class="py-3 px-4 text-xs text-slate-600">Priorizar expedição FEFO + combo promocional Cash &amp; Carry</td>
           </tr>
@@ -2539,7 +2540,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
             tone = "bg-amber-50 text-[#D97706] border-amber-200 hover:bg-amber-100";
           } else if (dos > 35) {
             statusLabel = "Excesso";
-            tone = "bg-blue-50 text-[#0072CE] border-blue-200 hover:bg-blue-100";
+            tone = "bg-blue-50 text-[var(--apple-accent)] border-blue-200 hover:bg-blue-100";
           }
 
           return `
@@ -2556,7 +2557,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         return `
           <tr class="hover:bg-slate-50/70">
             <td class="py-2.5 px-4">
-              <div class="font-bold text-[#003366]">${p.Nome_Produto}</div>
+              <div class="font-bold text-[var(--apple-accent-deep)]">${p.Nome_Produto}</div>
               <div class="text-[11px] text-slate-400">${p.SKU_ID} • ${p.Categoria}</div>
             </td>
             ${cellsHtml}
@@ -2626,7 +2627,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         pts.push(`${cx},${cy}`);
       });
 
-      svg += `<polyline fill="none" stroke="${state.simTransfer ? '#198754' : '#0072CE'}" stroke-width="3" points="${pts.join(" ")}"/>`;
+      svg += `<polyline fill="none" stroke="${state.simTransfer ? '#198754' : 'var(--apple-accent)'}" stroke-width="3" points="${pts.join(" ")}"/>`;
 
       series.forEach((s, i) => {
         const cx = padL + i * step + step / 2;
@@ -2638,7 +2639,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
             <text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="${dotColor}" font-size="10.5" font-weight="800">
               ${fmtInt.format(s.stock)}
             </text>
-            <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">${s.label}</text>
+            <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="var(--apple-text-secondary)" font-size="10.5" font-weight="700">${s.label}</text>
           </g>
         `;
       });
@@ -2667,7 +2668,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
           <div class="text-[11px] font-extrabold uppercase tracking-wider ${hasRupture ? 'text-[#DC3545]' : 'text-[#198754]'}">
             ${hasRupture ? "ALERTA: RUPTURA PROJETADA EM NOV/26" : belowSafety ? "ATENÇÃO: ABAIXO DO ESTOQUE DE SEGURANÇA" : "ABASTECIMENTO EQUILIBRADO (4 SEMANAS)"}
           </div>
-          <div class="text-sm font-bold text-[#003366] mt-1">${prod.Nome_Produto}</div>
+          <div class="text-sm font-bold text-[var(--apple-accent-deep)] mt-1">${prod.Nome_Produto}</div>
           <div class="text-xs text-slate-600 mt-0.5">${locMap[cd].Nome_Unidade} • Saldo Inicial: <strong>${fmtInt.format(startStock)} un.</strong></div>
           <p class="text-xs text-slate-600 mt-2 leading-relaxed">
             ${hasRupture
@@ -2697,7 +2698,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         return `
           <div class="p-4 rounded-xl border ${hasWarn ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-slate-50/60'}">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-[#003366]">${pipe}</span>
+              <span class="text-xs font-extrabold text-[var(--apple-accent-deep)]">${pipe}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${hasWarn ? 'bg-amber-100 text-[#D97706] border-amber-300' : 'bg-emerald-50 text-[#198754] border-emerald-200'}">
                 ${hasWarn ? '1 Alerta Quarentena' : '100% Saudável'}
               </span>
@@ -2716,7 +2717,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
         return `
           <tr class="${isWarn ? 'bg-amber-50/60' : 'hover:bg-slate-50'}">
             <td class="py-2.5 px-3 font-medium text-slate-700 whitespace-nowrap">${r.Data_Carga}</td>
-            <td class="py-2.5 px-3 font-bold text-[#003366]">${r.Pipeline_Origem}</td>
+            <td class="py-2.5 px-3 font-bold text-[var(--apple-accent-deep)]">${r.Pipeline_Origem}</td>
             <td class="py-2.5 px-3">
               <span class="px-2 py-0.5 rounded text-[11px] font-bold border ${isWarn ? 'bg-amber-100 text-[#D97706] border-amber-300' : 'bg-emerald-50 text-[#198754] border-emerald-200'}">
                 ${r.Status_Carga}
@@ -2779,8 +2780,8 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
 
       document.getElementById("tableDictBody").innerHTML = filtered.map(d => `
         <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-4 font-bold text-[#003366] whitespace-nowrap">${d.table}</td>
-          <td class="py-2.5 px-4 font-mono text-[11px] font-bold text-[#0072CE]">${d.col}</td>
+          <td class="py-2.5 px-4 font-bold text-[var(--apple-accent-deep)] whitespace-nowrap">${d.table}</td>
+          <td class="py-2.5 px-4 font-mono text-[11px] font-bold text-[var(--apple-accent)]">${d.col}</td>
           <td class="py-2.5 px-4 text-slate-500">${d.type}</td>
           <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded bg-slate-100 font-bold text-[10px] text-slate-700">${d.key}</span></td>
           <td class="py-2.5 px-4 text-slate-600 whitespace-nowrap">${d.src}</td>
@@ -2990,10 +2991,10 @@ ${DAX_MEASURES_TEXT}
 
     const NESTLE_THEME_JSON = JSON.stringify({
       name: "Nestle Corporate DSP Control Tower",
-      dataColors: ["#003366", "#0072CE", "#63513D", "#198754", "#D97706", "#DC3545", "#6C757D", "#1B365D"],
-      background: "#F8F9FA",
-      foreground: "#003366",
-      tableAccent: "#0072CE",
+      dataColors: ["var(--apple-accent-deep)", "var(--apple-accent)", "#8e8e93", "#198754", "#D97706", "#DC3545", "#6C757D", "var(--apple-accent-deep)"],
+      background: "var(--apple-canvas)",
+      foreground: "var(--apple-accent-deep)",
+      tableAccent: "var(--apple-accent)",
       good: "#198754",
       neutral: "#D97706",
       bad: "#DC3545",
@@ -3001,7 +3002,7 @@ ${DAX_MEASURES_TEXT}
         "*": {
           "*": {
             fontFamily: [{ value: "Segoe UI" }],
-            border: [{ show: true, color: { solid: { color: "#E2E8F0" } }, radius: 12 }],
+            border: [{ show: true, color: { solid: { color: "var(--apple-hairline)" } }, radius: 12 }],
             background: [{ color: { solid: { color: "#FFFFFF" } } }]
           }
         }
@@ -3065,12 +3066,12 @@ ${DAX_MEASURES_TEXT}
         const lineCount = CSV_FILES[fname].trim().split("\n").length - 1;
         return `
           <button type="button" onclick="triggerDownload('${txtName(fname)}', exportTxt('${fname}'), 'text/plain;charset=utf-8')"
-            class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-[#0072CE] transition text-left cursor-pointer">
+            class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-[var(--apple-accent)] transition text-left cursor-pointer">
             <div>
-              <div class="text-xs font-bold text-[#003366]">${txtName(fname)}</div>
+              <div class="text-xs font-bold text-[var(--apple-accent-deep)]">${txtName(fname)}</div>
               <div class="text-[11px] text-slate-500">${lineCount} registros</div>
             </div>
-            <span class="text-xs font-bold text-[#0072CE]">TXT ↓</span>
+            <span class="text-xs font-bold text-[var(--apple-accent)]">TXT ↓</span>
           </button>
         `;
       }).join("");
@@ -3140,7 +3141,7 @@ ${DAX_MEASURES_TEXT}
     const TONE = {
       red: "bg-red-50 text-[#DC3545] border-red-200",
       amber: "bg-amber-50 text-[#D97706] border-amber-200",
-      blue: "bg-blue-50 text-[#0072CE] border-blue-200",
+      blue: "bg-blue-50 text-[var(--apple-accent)] border-blue-200",
       green: "bg-emerald-50 text-[#198754] border-emerald-200",
     };
 
@@ -3307,9 +3308,9 @@ ${DAX_MEASURES_TEXT}
       const top3 = g.totVol > 0 ? sumF(g.cust.slice(0, 3), c => c.vol) / g.totVol : 0;
       document.getElementById("cdiCmpLabel").textContent = `Volume faturado (Sell-In) no horizonte filtrado; Δ compara ${lbl}`;
       document.getElementById("kpiRowCdi").innerHTML = [
-        buildKpiCard({ label: "Volume Faturado (Sell-In)", glossaryKey: "SELLIN", valueText: fmtInt.format(g.totVol), badgeText: `${g.totD >= 0 ? "+" : ""}${fmtInt.format(g.totD)} un.`, badgeTone: g.totD >= 0 ? "green" : "red", subText: `Δ ${lbl}`, accentColor: "#003366" }),
-        buildKpiCard({ label: "Receita Líquida (R$)", glossaryKey: "SELLIN", valueText: fmtBRL.format(g.totRev), badgeText: "Preço sim.", badgeTone: "blue", subText: "Volume × preço × fator de canal", accentColor: "#0072CE" }),
-        buildKpiCard({ label: "Contas Ativas", glossaryKey: "PARETO", valueText: String(g.cust.length), badgeText: `${g.chan.length} canal(is)`, badgeTone: "blue", subText: "Contas-chave + cauda", accentColor: "#63513D" }),
+        buildKpiCard({ label: "Volume Faturado (Sell-In)", glossaryKey: "SELLIN", valueText: fmtInt.format(g.totVol), badgeText: `${g.totD >= 0 ? "+" : ""}${fmtInt.format(g.totD)} un.`, badgeTone: g.totD >= 0 ? "green" : "red", subText: `Δ ${lbl}`, accentColor: "var(--apple-accent-deep)" }),
+        buildKpiCard({ label: "Receita Líquida (R$)", glossaryKey: "SELLIN", valueText: fmtBRL.format(g.totRev), badgeText: "Preço sim.", badgeTone: "blue", subText: "Volume × preço × fator de canal", accentColor: "var(--apple-accent)" }),
+        buildKpiCard({ label: "Contas Ativas", glossaryKey: "PARETO", valueText: String(g.cust.length), badgeText: `${g.chan.length} canal(is)`, badgeTone: "blue", subText: "Contas-chave + cauda", accentColor: "#8e8e93" }),
         buildKpiCard({ label: "Concentração Top-3", glossaryKey: "PARETO", valueText: fmtPct(top3, 1), badgeText: top3 > 0.6 ? "Concentrado" : "Diversificado", badgeTone: top3 > 0.6 ? "amber" : "green", subText: "% do volume nas 3 maiores contas", accentColor: top3 > 0.6 ? "#D97706" : "#198754" }),
       ].join("");
 
@@ -3318,9 +3319,9 @@ ${DAX_MEASURES_TEXT}
         <div>
           <div class="flex justify-between text-xs mb-1">
             <span class="font-semibold text-slate-700">${c.name}</span>
-            <span class="font-bold tabular-nums text-[#003366]">${fmtPct(g.totVol > 0 ? c.vol / g.totVol : 0, 1)} • <span class="${c.d >= 0 ? "text-[#198754]" : "text-[#DC3545]"}">${c.d >= 0 ? "+" : ""}${fmtInt.format(c.d)} un.</span></span>
+            <span class="font-bold tabular-nums text-[var(--apple-accent-deep)]">${fmtPct(g.totVol > 0 ? c.vol / g.totVol : 0, 1)} • <span class="${c.d >= 0 ? "text-[#198754]" : "text-[#DC3545]"}">${c.d >= 0 ? "+" : ""}${fmtInt.format(c.d)} un.</span></span>
           </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${(c.vol / maxCh) * 100}%; background:#0072CE;"></div></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${(c.vol / maxCh) * 100}%; background:var(--apple-accent);"></div></div>
         </div>`).join("");
 
       let cum = 0;
@@ -3328,7 +3329,7 @@ ${DAX_MEASURES_TEXT}
         cum += c.vol;
         const dp = c.va > 0 ? c.d / c.va : 0;
         return `<tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-3"><div class="font-bold text-[#003366]">${c.name}</div><div class="text-[11px] text-slate-400">${c.canal}</div></td>
+          <td class="py-2.5 px-3"><div class="font-bold text-[var(--apple-accent-deep)]">${c.name}</div><div class="text-[11px] text-slate-400">${c.canal}</div></td>
           <td class="py-2.5 px-3 text-right">${fmtInt.format(c.vol)}</td>
           <td class="py-2.5 px-3 text-right">${fmtPct(g.totVol > 0 ? c.vol / g.totVol : 0, 1)}</td>
           <td class="py-2.5 px-3 text-right text-slate-500">${fmtPct(g.totVol > 0 ? cum / g.totVol : 0, 1)}</td>
@@ -3347,11 +3348,11 @@ ${DAX_MEASURES_TEXT}
         const cx = pL + i * st + st / 2, bw = Math.min(26, st * 0.6);
         pts.push(`${cx},${yC(g.totVol > 0 ? cs / g.totVol : 0)}`);
         svg += `<g><title>${c.name}: ${fmtInt.format(c.vol)} un. • acumulado ${fmtPct(g.totVol > 0 ? cs / g.totVol : 0, 1)}</title>
-          <rect x="${cx - bw / 2}" y="${yB(c.vol)}" width="${bw}" height="${pT + ph - yB(c.vol)}" rx="2" fill="#003366"/>
-          <text x="${cx}" y="${pT + ph + 10}" text-anchor="end" transform="rotate(-38 ${cx} ${pT + ph + 10})" fill="#475569" font-size="9" font-weight="600">${c.name.split(" ").slice(0, 2).join(" ").slice(0, 16)}</text></g>`;
+          <rect x="${cx - bw / 2}" y="${yB(c.vol)}" width="${bw}" height="${pT + ph - yB(c.vol)}" rx="2" fill="var(--apple-accent-deep)"/>
+          <text x="${cx}" y="${pT + ph + 10}" text-anchor="end" transform="rotate(-38 ${cx} ${pT + ph + 10})" fill="var(--apple-text-secondary)" font-size="9" font-weight="600">${c.name.split(" ").slice(0, 2).join(" ").slice(0, 16)}</text></g>`;
       });
-      svg += `<polyline fill="none" stroke="#0072CE" stroke-width="2.5" points="${pts.join(" ")}"/>`;
-      [0, 0.5, 1].forEach(f => { svg += `<text x="${pL - 6}" y="${yC(f) + 3}" text-anchor="end" fill="#64748B" font-size="9.5" font-weight="600">${fmtPct(f, 0)}</text>`; });
+      svg += `<polyline fill="none" stroke="var(--apple-accent)" stroke-width="2.5" points="${pts.join(" ")}"/>`;
+      [0, 0.5, 1].forEach(f => { svg += `<text x="${pL - 6}" y="${yC(f) + 3}" text-anchor="end" fill="var(--apple-text-secondary)" font-size="9.5" font-weight="600">${fmtPct(f, 0)}</text>`; });
       document.getElementById("chartParetoContainer").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">${svg}</svg>`;
       const topD = [...g.cust].sort((a, b) => b.d - a.d);
       const n80 = (() => { let a = 0, k = 0; for (const c of g.cust) { a += c.vol; k++; if (g.totVol > 0 && a / g.totVol >= 0.8) break; } return k; })();
@@ -3370,7 +3371,7 @@ ${DAX_MEASURES_TEXT}
         const dv = x.va > 0 ? x.vb / x.va - 1 : 0, dr = x.rb - x.ra, up = dr >= 0;
         const tag = dv > 0.02 ? "Crescendo" : (dv < -0.02 ? "Perdendo" : "Estável");
         return `<tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-3"><div class="font-bold text-[#003366]">${x.p.Nome_Produto}</div><div class="text-[11px] text-slate-400">${x.p.Categoria} • ${tag}</div></td>
+          <td class="py-2.5 px-3"><div class="font-bold text-[var(--apple-accent-deep)]">${x.p.Nome_Produto}</div><div class="text-[11px] text-slate-400">${x.p.Categoria} • ${tag}</div></td>
           <td class="py-2.5 px-3 text-right font-bold ${dv >= 0 ? "text-[#198754]" : "text-[#DC3545]"}">${fmtPct(dv, 1, true)}</td>
           <td class="py-2.5 px-3 min-w-[150px]"><div class="text-[11px] font-semibold ${up ? "text-[#198754]" : "text-[#DC3545]"}">${up ? "+" : "−"}${fmtBRL.format(Math.abs(dr))}</div>
             <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1"><div class="h-full rounded-full" style="width:${(Math.abs(dr) / mxR) * 100}%; background:${up ? "#198754" : "#DC3545"};"></div></div></td></tr>`;
@@ -3383,10 +3384,10 @@ ${DAX_MEASURES_TEXT}
       const idxB = ms.map(m => f0.base > 0 ? m.base / f0.base * 100 : 100), idxT = ms.map(m => f0.tot > 0 ? m.tot / f0.tot * 100 : 100);
       const lo = Math.min(...idxB, ...idxT, 100) - 2, hi = Math.max(...idxB, ...idxT, 100) + 2;
       const xs = i => sL + (ms.length > 1 ? i / (ms.length - 1) : 0.5) * sw, ys = v => sT + sh - ((v - lo) / (hi - lo)) * sh;
-      let cv = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${sL}" y1="${ys(v)}" x2="${SW - sR}" y2="${ys(v)}" stroke="#E2E8F0" stroke-dasharray="3 3"/><text x="${sL - 5}" y="${ys(v) + 3}" text-anchor="end" fill="#64748B" font-size="9.5" font-weight="600">${Math.round(v)}</text>`).join("");
-      cv += `<polyline fill="none" stroke="#003366" stroke-width="2.5" points="${idxB.map((v, i) => `${xs(i)},${ys(v)}`).join(" ")}"/>`;
-      cv += `<polyline fill="none" stroke="#0072CE" stroke-width="2" stroke-dasharray="5 4" points="${idxT.map((v, i) => `${xs(i)},${ys(v)}`).join(" ")}"/>`;
-      ms.forEach((m, i) => { cv += `<circle cx="${xs(i)}" cy="${ys(idxB[i])}" r="3.5" fill="#003366"><title>${mesLbl(m.d)}: baseline ${fmtInt.format(m.base)} | promo ${fmtInt.format(m.pr)} (${fmtPct(m.tot > 0 ? m.pr / m.tot : 0, 1)})</title></circle><text x="${xs(i)}" y="${SH - 6}" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600">${mesLbl(m.d)}</text>`; });
+      let cv = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${sL}" y1="${ys(v)}" x2="${SW - sR}" y2="${ys(v)}" stroke="var(--apple-hairline)" stroke-dasharray="3 3"/><text x="${sL - 5}" y="${ys(v) + 3}" text-anchor="end" fill="var(--apple-text-secondary)" font-size="9.5" font-weight="600">${Math.round(v)}</text>`).join("");
+      cv += `<polyline fill="none" stroke="var(--apple-accent-deep)" stroke-width="2.5" points="${idxB.map((v, i) => `${xs(i)},${ys(v)}`).join(" ")}"/>`;
+      cv += `<polyline fill="none" stroke="var(--apple-accent)" stroke-width="2" stroke-dasharray="5 4" points="${idxT.map((v, i) => `${xs(i)},${ys(v)}`).join(" ")}"/>`;
+      ms.forEach((m, i) => { cv += `<circle cx="${xs(i)}" cy="${ys(idxB[i])}" r="3.5" fill="var(--apple-accent-deep)"><title>${mesLbl(m.d)}: baseline ${fmtInt.format(m.base)} | promo ${fmtInt.format(m.pr)} (${fmtPct(m.tot > 0 ? m.pr / m.tot : 0, 1)})</title></circle><text x="${xs(i)}" y="${SH - 6}" text-anchor="middle" fill="var(--apple-text-secondary)" font-size="9.5" font-weight="600">${mesLbl(m.d)}</text>`; });
       document.getElementById("chartStructContainer").innerHTML = `<svg viewBox="0 0 ${SW} ${SH}" class="w-full h-full overflow-visible">${cv}</svg>`;
       const avg = sumF(ms, m => m.tot) / ms.length;
       document.getElementById("seasonStrip").innerHTML = ms.map(m => { const ix = avg > 0 ? m.tot / avg : 1; return `<div class="rounded-lg border ${ix > 1.03 ? TONE.amber : (ix < 0.97 ? TONE.blue : "bg-slate-50 text-slate-600 border-slate-200")} text-center py-1.5"><div class="text-[10px] font-semibold">${mesLbl(m.d)}</div><div class="text-xs font-extrabold tabular-nums">${fmtDec2.format(ix)}</div></div>`; }).join("");
@@ -3402,16 +3403,16 @@ ${DAX_MEASURES_TEXT}
     function renderConcepts(f) {
       const r = f.demandHist, S = k => sumF(r, x => x[k]), irr = S("Demanda_Irrestrita_Est");
       const steps = [
-        ["Pedidos Recebidos", "Qtd_Pedida_Un", "Intenção de compra do cliente", "#0072CE"],
-        ["Faturado (Sell-In)", "Volume_Realizado", "NF emitida pela Nestlé", "#003366"],
-        ["Expedido", "Volume_Expedido", "Saída física do CD", "#1B365D"],
-        ["Sell-Out (proxy)", "Sell_Out_Un", "Consumo na ponta", "#63513D"],
+        ["Pedidos Recebidos", "Qtd_Pedida_Un", "Intenção de compra do cliente", "var(--apple-accent)"],
+        ["Faturado (Sell-In)", "Volume_Realizado", "NF emitida pela Nestlé", "var(--apple-accent-deep)"],
+        ["Expedido", "Volume_Expedido", "Saída física do CD", "var(--apple-accent-deep)"],
+        ["Sell-Out (proxy)", "Sell_Out_Un", "Consumo na ponta", "#8e8e93"],
         ["Demanda Irrestrita (est.)", "Demanda_Irrestrita_Est", "Pedidos + vendas perdidas", "#DC3545"],
       ];
       document.getElementById("conceptCards").innerHTML = steps.map(s => `
         <div class="rounded-xl border border-slate-200 p-3 border-t-4" style="border-top-color:${s[3]}">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${s[0]}</div>
-          <div class="text-xl font-extrabold text-[#003366] tabular-nums mt-1">${fmtInt.format(S(s[1]))}</div>
+          <div class="text-xl font-extrabold text-[var(--apple-accent-deep)] tabular-nums mt-1">${fmtInt.format(S(s[1]))}</div>
           <div class="text-[11px] text-slate-500 mt-1">${s[2]} • ${fmtPct(irr > 0 ? S(s[1]) / irr : 0, 1)} da irrestrita</div>
         </div>`).join("");
       const lastD = getAllowedHistDates().slice(-1)[0];
@@ -3429,8 +3430,8 @@ ${DAX_MEASURES_TEXT}
         const worst = [...cs].sort((a, b) => a.otif - b.otif)[0], rupt = cs.filter(c => c.dos < 5).length;
         const col = o >= 0.95 ? "#198754" : (o >= 0.9 ? "#D97706" : "#DC3545");
         return `<div class="p-3.5 rounded-xl border ${o >= 0.95 ? "border-slate-200 bg-slate-50/50" : "border-red-200 bg-red-50/40"}">
-          <div class="flex items-center justify-between text-xs mb-1.5"><strong class="text-[#003366]">${locMap[cd].Nome_Unidade}</strong><span class="font-extrabold text-sm tabular-nums" style="color:${col}">${fmtPct(o, 1)}</span></div>
-          <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, o * 100)}%; background:${col};"></div><div class="absolute top-0 bottom-0 w-0.5 bg-[#003366]" style="left:95%"></div></div>
+          <div class="flex items-center justify-between text-xs mb-1.5"><strong class="text-[var(--apple-accent-deep)]">${locMap[cd].Nome_Unidade}</strong><span class="font-extrabold text-sm tabular-nums" style="color:${col}">${fmtPct(o, 1)}</span></div>
+          <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, o * 100)}%; background:${col};"></div><div class="absolute top-0 bottom-0 w-0.5 bg-[var(--apple-accent-deep)]" style="left:95%"></div></div>
           <div class="text-[11px] text-slate-500 mt-1.5 tabular-nums">${fmtInt.format(pf)} full de ${fmtInt.format(pr)} pedidos • meta 95%</div>
           <div class="text-[11px] text-slate-600 mt-1">Pior item: ${worst.p.Nome_Produto} (${fmtPct(worst.otif, 1)}) • ${rupt} SKU(s) com DOS &lt; 5d</div></div>`;
       }).join("");
@@ -3452,8 +3453,8 @@ ${DAX_MEASURES_TEXT}
     function renderStory(tabId) {
       const el = document.getElementById("storyStrip");
       el.innerHTML = `<div class="flex flex-wrap items-center gap-1.5">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#63513D] mr-1">Fio condutor</span>
-        ${STORY_STEPS.map(s => `<button type="button" data-go="${s[2]}" class="px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer transition ${s[2] === tabId ? "bg-[#003366] text-white border-[#003366]" : "bg-white text-[#003366] border-slate-200 hover:border-[#0072CE]"}">${s[0]}. ${s[1]}</button>`).join("")}
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#8e8e93] mr-1">Fio condutor</span>
+        ${STORY_STEPS.map(s => `<button type="button" data-go="${s[2]}" class="px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer transition ${s[2] === tabId ? "bg-[var(--apple-accent-deep)] text-white border-[var(--apple-accent-deep)]" : "bg-white text-[var(--apple-accent-deep)] border-slate-200 hover:border-[var(--apple-accent)]"}">${s[0]}. ${s[1]}</button>`).join("")}
         </div><p class="text-xs text-slate-600 mt-2">${STORY_TEXT[tabId] || ""}</p>`;
       el.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => document.querySelector(`.tab-btn[data-tab="${b.dataset.go}"]`).click()));
     }
@@ -3465,8 +3466,8 @@ ${DAX_MEASURES_TEXT}
 
       const distinctSkus = new Set(filtered.demandHist.map(r => r.SKU_ID)).size;
       document.getElementById("filterStatusBadge").innerHTML = `
-        Analisando <strong class="text-[#003366]">${distinctSkus} SKUs</strong> •
-        <strong class="text-[#003366]">${filtered.demandHist.length}</strong> registros históricos de demanda
+        Analisando <strong class="text-[var(--apple-accent-deep)]">${distinctSkus} SKUs</strong> •
+        <strong class="text-[var(--apple-accent-deep)]">${filtered.demandHist.length}</strong> registros históricos de demanda
       `;
 
       renderTab1(filtered, kpis);
