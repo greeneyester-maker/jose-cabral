@@ -30,7 +30,7 @@ export default function Analyses() {
           mercado e demanda, restrições de supply, execução diária e governança.
         </p>
         <div className="mt-7 grid md:grid-cols-2 gap-5">
-          {/* Case 2 — Torre de Controle DSP (Nestlé / Valenza) */}
+          {/* Case 2 — Torre de Controle DSP (Nestlé) */}
           <a
             href={casesUrl("nestle-brasil/")}
             className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:col-span-2"
@@ -52,12 +52,7 @@ export default function Analyses() {
               <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                 Abrir o painel <ArrowUpRight className="size-4" aria-hidden="true" />
               </p>
-              <a
-                href={casesUrl("valenza-alimentos/")}
-                className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
-              >
-                Ver a versão anonimizada (Valenza Alimentos)
-              </a>
+              
             </div>
           </a>
           <a

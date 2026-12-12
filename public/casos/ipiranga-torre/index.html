@@ -8,35 +8,79 @@
   <meta name="description" content="Painel de Planejamento Integrado de Negócios (IBP) da Ipiranga — Visão do Ciclo, Mercado & Demanda, Supply Restrito, Execução & Gargalos, Indicadores & PDCAL." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* ============================================================
+       TOKENS DO PORTFÓLIO — fonte: _CANON/DESIGN-SHEET-CASES.md §1
+       Copiados literalmente: este case é uma extensão visual do site
+       do portfólio (limpo, clean, foco no dado).
+       ============================================================ */
     :root {
-      --bg-canvas: #F8FAFC;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --border-hairline: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #94A3B8;
-      --brand-blue: #0033A0;
-      --brand-blue-soft: #EFF6FF;
-      --brand-yellow: #F59E0B;
-      --brand-yellow-bright: #FFCC00;
-      --brand-yellow-soft: #FEFCE8;
-      --ok: #059669;
-      --ok-soft: #ECFDF5;
-      --warn: #D97706;
-      --warn-soft: #FFFBEB;
-      --crit: #DC2626;
-      --crit-soft: #FEF2F2;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 12px;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-float: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -6px rgba(15, 23, 42, 0.08);
+      --primary: oklch(.46 .095 164);
+      --primary-foreground: oklch(1 0 0);
+      --destructive: oklch(.577 .245 27);
+      --ink: oklch(.19 .003 260);
+      --ink-accent: oklch(.81 .093 164);
+      --hero-surface: oklch(.942 .005 260);
+      --border: oklch(.9 .004 260);
+      --muted-foreground: oklch(.51 .008 260);
+      --chart-1: var(--primary);
+      --radius: .5rem;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ============================================================
+       MAPEAMENTO DO PAINEL → TOKENS DO PORTFÓLIO
+       Os nomes abaixo são os do painel; os VALORES passam a ser os
+       tokens do site. Nada de conteúdo/JS é tocado — as cores dos
+       números sobem por variável, inclusive nos style="" inline e nos
+       trechos JS que já apontam para var(--ok)/var(--crit)/var(--warn).
+       ============================================================ */
+    :root {
+      /* superfícies e neutros */
+      --bg-canvas: var(--hero-surface);
+      --bg-surface: oklch(1 0 0);
+      --bg-subtle: color-mix(in oklch, var(--border) 55%, var(--bg-surface));
+      --border-hairline: var(--border);
+      --border-strong: color-mix(in oklch, var(--border) 70%, var(--ink));
+      --text-primary: var(--ink);
+      --text-secondary: var(--muted-foreground);
+      --text-muted: color-mix(in oklch, var(--muted-foreground) 55%, var(--bg-surface));
+
+      /* marca/destaque: azul Ipiranga → --primary (verde da casa) */
+      --brand-blue: var(--primary);
+      --brand-blue-soft: color-mix(in oklch, var(--primary) 12%, var(--bg-surface));
+
+      /* amarelo Ipiranga (acento decorativo secundário) → neutro do portfólio */
+      --brand-yellow: var(--muted-foreground);
+      --brand-yellow-bright: var(--ink-accent);
+      --brand-yellow-soft: var(--hero-surface);
+
+      /* ============================================================
+         COR SEMÂNTICA (design sheet §2) — a cor segue o EFEITO no
+         negócio, nunca o sinal do número sozinha:
+           --ok    positivo / meta batida  → --primary   (verde)
+           --crit  negativo / alerta      → --destructive (vermelho)
+           --warn  atenção = efeito negativo → --destructive
+         Sempre acompanhada de sinal (+, −) e rótulo.
+         ============================================================ */
+      --ok: var(--primary);
+      --ok-soft: color-mix(in oklch, var(--primary) 12%, var(--bg-surface));
+      --crit: var(--destructive);
+      --crit-soft: color-mix(in oklch, var(--destructive) 10%, var(--bg-surface));
+      --warn: var(--destructive);
+      --warn-soft: color-mix(in oklch, var(--destructive) 8%, var(--bg-surface));
+
+      /* tipografia única (Manrope) e raio de card do portfólio */
+      --font-mono: var(--font-sans);
+      --radius-sm: var(--radius);
+      --radius-md: var(--radius);
+      --radius-lg: var(--radius);
+
+      /* sombras discretas — design sheet: "sem sombras pesadas" */
+      --shadow-xs: 0 1px 2px color-mix(in oklch, var(--ink) 6%, transparent);
+      --shadow-float: 0 2px 8px -2px color-mix(in oklch, var(--ink) 10%, transparent),
+                      0 1px 2px color-mix(in oklch, var(--ink) 6%, transparent);
       --transition: 0.18s ease;
     }
 
@@ -59,7 +103,7 @@
       top: -40px;
       left: 0;
       background: var(--brand-blue);
-      color: #fff;
+      color: var(--primary-foreground);
       padding: 8px 16px;
       z-index: 100;
       transition: top 0.2s;
@@ -479,7 +523,7 @@
       margin-left: 4px;
       font-style: normal;
     }
-    .info-tip:hover { background: var(--brand-blue); color: #fff; }
+    .info-tip:hover { background: var(--brand-blue); color: var(--primary-foreground); }
     .info-tip::after {
       content: attr(data-tip);
       position: absolute;
@@ -585,7 +629,7 @@
       overflow: hidden;
       font-size: 11px;
       font-weight: 600;
-      color: #fff;
+      color: var(--primary-foreground);
     }
     .gap-ok { background: var(--ok); display: flex; align-items: center; justify-content: center; }
     .gap-gap { background: var(--crit); display: flex; align-items: center; justify-content: center; }
@@ -621,7 +665,7 @@
       height: 26px;
       border-radius: 50%;
       background: var(--brand-blue);
-      color: #fff;
+      color: var(--primary-foreground);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -652,7 +696,7 @@
       justify-content: center;
       font-weight: 700;
       font-size: 14px;
-      color: #fff;
+      color: var(--primary-foreground);
       margin-bottom: 8px;
     }
     .pdcal-card .pdc-title { font-weight: 600; font-size: 12.5px; margin-bottom: 4px; }
@@ -801,7 +845,7 @@
 
     .btn-export {
       background: var(--brand-blue);
-      color: #fff;
+      color: var(--primary-foreground);
       border: none;
       padding: 9px 16px;
       border-radius: var(--radius-sm);
@@ -909,7 +953,7 @@
     .data-menu-wrap { position: relative; display: inline-block; }
     .btn-data-menu {
       background: var(--brand-blue);
-      color: #fff;
+      color: var(--primary-foreground);
       border: none;
       padding: 8px 14px;
       border-radius: 6px;
@@ -1093,7 +1137,7 @@
     }
     .import-sheet-btn.active {
       background: var(--brand-blue);
-      color: #fff;
+      color: var(--primary-foreground);
       border-color: var(--brand-blue);
     }
     .import-modal-foot {
@@ -1151,7 +1195,7 @@
     }
     .mobile-nav-btn.active {
       background: var(--brand-blue);
-      color: #fff;
+      color: var(--primary-foreground);
       border-color: var(--brand-blue);
     }
 
