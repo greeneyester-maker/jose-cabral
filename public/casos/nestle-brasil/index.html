@@ -7,10 +7,10 @@
   <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
   <title>Torre de Controle DSP | Nestlé Brasil — Executive BI Portal</title>
 
-  <!-- Tipografia corporativa: Plus Jakarta Sans & Inter como fallback geométrico/humanista fiel para 'Nestlé Text' -->
+  <!-- Tipografia: Manrope (400–800) — mesma família do site do portfólio -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -43,20 +43,57 @@
 
   <style>
     /* ============================================================================
-       IDENTIDADE VISUAL CORPORATIVA NESTLÉ / SWISS DESIGN
+       IDENTIDADE VISUAL — extensão do site do portfólio (DESIGN-SHEET-CASES)
+       Fundo claro, cards 1px --border + radius .5rem, sem sombras pesadas.
+       Regra semântica de cor (sempre acompanhada de sinal +/− e rótulo —
+       a cor reforça, nunca substitui):
+         • crescimento / positivo    → --primary     (verde da casa)
+         • queda / negativo / alerta → --destructive (vermelho)
+         • atenção / intermediário   → --warning     (âmbar: "atenção", não "ruim")
+       Modo escuro: case claro-only (sem .dark) — os tokens já o suportariam.
        ============================================================================ */
     :root {
-      --nestle-navy: #003366;
-      --nestle-deep: #1B365D;
-      --nestle-blue: #0072CE;
-      --nestle-brown: #63513D;
-      --nestle-gray: #6C757D;
-      --nestle-bg: #F8F9FA;
-      --nestle-card: #FFFFFF;
-      --nestle-border: #E2E8F0;
-      --status-green: #198754;
-      --status-amber: #D97706;
-      --status-red: #DC3545;
+      /* --- tokens do portfólio (literais do design sheet) --- */
+      --primary: oklch(.46 .095 164);
+      --primary-foreground: oklch(1 0 0);
+      --destructive: oklch(.577 .245 27);
+      --ink: oklch(.19 .003 260);
+      --ink-accent: oklch(.81 .093 164);
+      --hero-surface: oklch(.942 .005 260);
+      --border: oklch(.9 .004 260);
+      --muted-foreground: oklch(.51 .008 260);
+      --foreground: oklch(.19 .003 260);
+      --card: #FFFFFF;
+      --radius: .5rem;
+      --chart-1: oklch(.46 .095 164);
+      --chart-2: oklch(.58 .13 240);
+      --chart-3: oklch(.769 .188 70);
+      --chart-4: oklch(.62 .19 25);
+      --chart-5: oklch(.55 .09 190);
+      /* --- tons derivados (mesma matiz, para superfícies e bordas suaves) --- */
+      --primary-soft: color-mix(in oklch, var(--primary) 8%, white);
+      --primary-200: color-mix(in oklch, var(--primary) 20%, white);
+      --primary-300: color-mix(in oklch, var(--primary) 42%, white);
+      --primary-ink: color-mix(in oklch, var(--primary) 65%, black);
+      --warning: oklch(.769 .188 70);
+      --warning-soft: color-mix(in oklch, var(--warning) 10%, white);
+      --warning-200: color-mix(in oklch, var(--warning) 22%, white);
+      --warning-ink: color-mix(in oklch, var(--warning) 72%, black);
+      --destructive-soft: color-mix(in oklch, var(--destructive) 8%, white);
+      --destructive-200: color-mix(in oklch, var(--destructive) 20%, white);
+      --line: color-mix(in oklch, var(--muted-foreground) 45%, white);
+      /* --- aliases legados, agora apontando para os tokens do portfólio --- */
+      --nestle-navy: var(--ink);                 /* #003366 → tinta */
+      --nestle-deep: var(--ink);                 /* #1B365D → tinta */
+      --nestle-blue: var(--primary);             /* #0072CE → verde da casa (marca) */
+      --nestle-brown: var(--muted-foreground);   /* #63513D → secundário */
+      --nestle-gray: var(--muted-foreground);    /* #6C757D → secundário */
+      --nestle-bg: var(--hero-surface);          /* #F8F9FA → superfície suave */
+      --nestle-card: var(--card);
+      --nestle-border: var(--border);            /* #E2E8F0 → borda de card */
+      --status-green: var(--primary);
+      --status-amber: var(--warning);
+      --status-red: var(--destructive);
     }
 
     * {
@@ -64,9 +101,9 @@
     }
 
     body {
-      font-family: 'Nestlé Text', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--nestle-bg);
-      color: #1E293B;
+      font-family: 'Manrope', system-ui, sans-serif;
+      background-color: var(--hero-surface);
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -77,16 +114,15 @@
       font-feature-settings: "tnum" 1, "cv05" 1;
     }
 
-    /* Cards estilo Swiss Design */
+    /* Cards: borda 1px --border + raio .5rem, sem sombra pesada */
     .swiss-card {
-      background: var(--nestle-card);
-      border: 1px solid var(--nestle-border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease;
     }
     .swiss-card:hover {
-      box-shadow: 0 4px 12px rgba(0, 51, 102, 0.06);
+      border-color: color-mix(in oklch, var(--primary) 40%, var(--border));
     }
 
     /* Botão discreto de informação (i) */
@@ -97,9 +133,9 @@
       width: 19px;
       height: 19px;
       border-radius: 9999px;
-      background-color: #EFF6FF;
-      color: #0072CE;
-      border: 1px solid #BFDBFE;
+      background-color: var(--primary-soft);
+      color: var(--primary-ink);
+      border: 1px solid var(--primary-200);
       font-size: 11px;
       font-weight: 700;
       font-style: italic;
@@ -109,33 +145,33 @@
       line-height: 1;
     }
     .info-btn:hover, .info-btn:focus {
-      background-color: #003366;
-      color: #FFFFFF;
-      border-color: #003366;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
       transform: scale(1.08);
       outline: none;
     }
 
-    /* Navegação por Abas */
+    /* Navegação por Abas: discretas, estado ativo em --primary */
     .tab-btn {
       position: relative;
       padding: 0.75rem 1rem;
       font-size: 0.85rem;
       font-weight: 600;
-      color: #64748B;
+      color: var(--muted-foreground);
       border-bottom: 2.5px solid transparent;
       transition: all 0.15s ease;
       white-space: nowrap;
       cursor: pointer;
     }
     .tab-btn:hover {
-      color: #003366;
-      background-color: rgba(0, 114, 206, 0.04);
+      color: var(--ink);
+      background-color: var(--primary-soft);
     }
     .tab-btn.active {
-      color: #003366;
-      border-bottom-color: #0072CE;
-      background-color: rgba(0, 114, 206, 0.06);
+      color: var(--ink);
+      border-bottom-color: var(--primary);
+      background-color: var(--primary-soft);
     }
 
     /* Animação suave para Popover e Painel de Filtros */
@@ -161,15 +197,183 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #F1F5F9;
+      background: var(--hero-surface);
     }
     ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
+      background: var(--primary-200);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
+      background: var(--primary-300);
     }
+
+    /* ============================================================================
+       REMAPEAMENTO DA PALETA CORPORATIVA → TOKENS DO PORTFÓLIO
+       O painel nasceu com a paleta Nestlé (azul/verde/âmbar/vermelho corporativos),
+       aplicada via utilitários Tailwind (CDN, gerados em tempo de execução), via
+       atributos SVG e via estilos inline emitidos pelo JS. Os overrides abaixo
+       usam !important porque o CSS do Tailwind CDN é injetado depois deste bloco
+       e porque estilos inline só perdem para declarações importantes.
+       Nenhuma linha do JS foi alterada: o mapeamento é 100% CSS.
+       ============================================================================ */
+
+    /* --- utilitários com hex arbitrário (cores de marca e de estado) --- */
+    .text-\[\#003366\],
+    .text-\[\#1B365D\] { color: var(--ink) !important; }
+    .text-\[\#0072CE\],
+    .text-\[\#198754\] { color: var(--primary-ink) !important; }
+    /* #60A5FA só aparece em ícone sobre fundo escuro (botão) e no logo → tom claro */
+    .text-\[\#60A5FA\] { color: var(--primary-300) !important; }
+    .text-\[\#D97706\],
+    .text-\[\#B45309\] { color: var(--warning-ink) !important; }
+    .text-\[\#DC3545\] { color: var(--destructive) !important; }
+    .text-\[\#6C757D\],
+    .text-\[\#63513D\] { color: var(--muted-foreground) !important; }
+    .text-slate-500 { color: var(--muted-foreground) !important; }
+    .text-blue-200 { color: var(--primary-200) !important; }
+
+    .bg-\[\#003366\],
+    .bg-\[\#1B365D\],
+    .bg-\[\#63513D\] { background-color: var(--ink) !important; }
+    .bg-\[\#0072CE\],
+    .bg-\[\#198754\] { background-color: var(--primary) !important; }
+    .bg-\[\#D97706\] { background-color: var(--warning) !important; }
+    .bg-\[\#DC3545\] { background-color: var(--destructive) !important; }
+    .bg-\[\#EBF5FF\],
+    .bg-\[\#EBF5FF\]\/80,
+    .bg-\[\#EFF6FF\] { background-color: var(--primary-soft) !important; }
+    .accent-\[\#003366\] { accent-color: var(--primary) !important; }
+
+    .border-\[\#0072CE\],
+    .border-l-\[\#0072CE\] { border-color: var(--primary) !important; }
+    .border-\[\#0072CE\]\/30 { border-color: var(--primary-200) !important; }
+    .border-l-\[\#63513D\] { border-color: var(--muted-foreground) !important; }
+
+    .hover\:bg-\[\#1B365D\]:hover,
+    .hover\:bg-\[\#4A3C2D\]:hover { background-color: color-mix(in oklch, var(--ink) 82%, black) !important; }
+    .hover\:bg-\[\#0072CE\]:hover { background-color: var(--primary) !important; }
+    .hover\:bg-\[\#003366\]:hover { background-color: color-mix(in oklch, var(--primary) 82%, black) !important; }
+    .hover\:bg-\[\#EBF5FF\]:hover { background-color: var(--primary-soft) !important; }
+    .hover\:text-\[\#003366\]:hover { color: var(--ink) !important; }
+    .hover\:border-\[\#0072CE\]:hover { border-color: var(--primary) !important; }
+    .focus\:border-\[\#0072CE\]:focus { border-color: var(--primary) !important; }
+
+    /* --- utilitários de tom do Tailwind: verde = positivo, âmbar = atenção,
+           vermelho = negativo, azul = marca → todos para os tokens --- */
+    .bg-emerald-50 { background-color: var(--primary-soft) !important; }
+    .bg-emerald-100,
+    .bg-emerald-200 { background-color: var(--primary-200) !important; }
+    .border-emerald-200,
+    .border-emerald-300 { border-color: var(--primary-200) !important; }
+    .hover\:bg-emerald-100:hover { background-color: var(--primary-200) !important; }
+
+    .bg-amber-50 { background-color: var(--warning-soft) !important; }
+    .bg-amber-100,
+    .bg-amber-200 { background-color: var(--warning-200) !important; }
+    .border-amber-200,
+    .border-amber-300 { border-color: var(--warning-200) !important; }
+    .hover\:bg-amber-100:hover { background-color: var(--warning-200) !important; }
+
+    .bg-red-50 { background-color: var(--destructive-soft) !important; }
+    .bg-red-100,
+    .bg-red-200 { background-color: var(--destructive-200) !important; }
+    .border-red-200,
+    .border-red-300 { border-color: var(--destructive-200) !important; }
+    .hover\:bg-red-100:hover { background-color: var(--destructive-200) !important; }
+
+    .bg-blue-50,
+    .bg-blue-50\/40,
+    .bg-blue-50\/70,
+    .bg-blue-100,
+    .bg-blue-100\/70 { background-color: var(--primary-soft) !important; }
+    .border-blue-100,
+    .border-blue-200,
+    .border-blue-300 { border-color: var(--primary-200) !important; }
+    .hover\:bg-blue-50:hover,
+    .hover\:bg-blue-100\/70:hover { background-color: var(--primary-soft) !important; }
+    .from-blue-50\/40 { --tw-gradient-from: var(--primary-soft) !important; }
+    .from-amber-50\/30 { --tw-gradient-from: var(--warning-soft) !important; }
+
+    /* --- SVG: atributos fill/stroke (estáticos e os emitidos pelo JS) --- */
+    [stroke="#003366"], [stroke="#1B365D"] { stroke: var(--ink) !important; }
+    [fill="#003366"], [fill="#1B365D"] { fill: var(--ink) !important; }
+    [stroke="#0072CE"], [stroke="#198754"] { stroke: var(--primary) !important; }
+    [fill="#0072CE"], [fill="#198754"] { fill: var(--primary) !important; }
+    [stroke="#D97706"], [stroke="#F59E0B"] { stroke: var(--warning-200) !important; }
+    [fill="#D97706"] { fill: var(--warning) !important; }
+    [stroke="#DC3545"] { stroke: var(--destructive) !important; }
+    [fill="#DC3545"] { fill: var(--destructive) !important; }
+    [stroke="#93C5FD"], [stroke="#BFDBFE"] { stroke: var(--primary-200) !important; }
+    [fill="#93C5FD"] { fill: var(--primary-200) !important; }
+    [stroke="#60A5FA"] { stroke: var(--primary-300) !important; }
+    [fill="#EFF6FF"] { fill: var(--primary-soft) !important; }
+    [fill="#FEF3C7"] { fill: var(--warning-soft) !important; }
+    [fill="#FEE2E2"] { fill: var(--destructive-soft) !important; }
+    [fill="#F8FAFC"] { fill: var(--hero-surface) !important; }
+    [stroke="#E2E8F0"], [stroke="#CBD5E1"] { stroke: var(--border) !important; }
+    [stroke="#94A3B8"], [stroke="#64748B"] { stroke: var(--line) !important; }
+    [stroke="#6C757D"] { stroke: var(--muted-foreground) !important; }
+    [fill="#64748B"], [fill="#475569"], [fill="#334155"], [fill="#6C757D"] { fill: var(--muted-foreground) !important; }
+    [fill="#B45309"], [fill="#92400E"], [fill="#78350F"] { fill: var(--warning-ink) !important; }
+    [fill="#1E3A8A"] { fill: var(--primary-ink) !important; }
+
+    /* ============================================================================
+       COR SEMÂNTICA — EXCEÇÕES DOCUMENTADAS (semântica invertida por métrica)
+       Onde "subir é ruim" ou "cair é bom" a cor segue o EFEITO no negócio, nunca
+       o sinal do número. Continua havendo sinal (+, −) e rótulo em todos os casos.
+       ── WMAPE (erro de previsão): valor ALTO é ruim → --primary só quando
+          ≤ meta (14%); --warning entre 14% e 20%; acima disso --destructive.
+       ── Forecast Bias: o que importa é |bias| → 0 ("Equilibrado", --primary);
+          desvio relevante → --warning; viés < −5% (subestimativa, perde venda)
+          → --destructive. Não é o sinal, é o desvio.
+       ── OTIF (nível pedido): cair é ruim → --primary só ≥ 95% (meta);
+          abaixo → --destructive (com rótulo "Atenção CD").
+       ── Cobertura DOS: nem alto nem baixo é bom → < 5d ruptura --destructive,
+          > 35d excesso --warning, faixa 13–35d --primary. Métrica de ALVO.
+       ── Ocupação de capacidade: acima de 95% é gargalo fabril → subir é ruim
+          → --destructive; abaixo → --primary.
+       ── Concentração Top-3 (Pareto): acima de 60% é risco de dependência
+          comercial → subir é ruim → --warning; abaixo → --primary.
+       ── Estoque projetado (simulador): estoque < 0 ou abaixo do safety stock
+          → cair é ruim → --destructive / --warning. Transferência ativa (verde)
+          indica ação corretiva, não resultado.
+       ── Risco FEFO / Shelf-Life e exposição financeira: métrica de RISCO —
+          existir já é ruim (não há "lado bom" de subir) → --destructive (valor
+          em R$) e --warning (lotes/área críticas), sempre com o rótulo.
+       ── Data Quality (registros com erro, SLA): subir erros é ruim →
+          --destructive; pipeline saudável → --primary.
+       ── Demanda irrestrita (vendas perdidas): negativa por natureza →
+          série em --destructive.
+       NÃO invertidos (sinal = efeito, mapeamento direto): FVA por SKU (+ cria
+       valor → --primary; − destruiu valor → --destructive); variação de
+       volume/receita (+ → --primary, − → --destructive); receita delta por
+       produto (+/− → --primary/--destructive).
+       ============================================================================ */
+
+    /* --- cores definidas inline pelo JS (border-top-color dos KPIs, color de
+           valores e background de barras) → tokens --- */
+    [class*="border-t-4"][style*="#003366"],
+    [class*="border-t-4"][style*="#1B365D"] { border-top-color: var(--ink) !important; }
+    [class*="border-t-4"][style*="#0072CE"],
+    [class*="border-t-4"][style*="#198754"] { border-top-color: var(--primary) !important; }
+    [class*="border-t-4"][style*="#D97706"] { border-top-color: var(--warning) !important; }
+    [class*="border-t-4"][style*="#DC3545"] { border-top-color: var(--destructive) !important; }
+    [class*="border-t-4"][style*="#63513D"],
+    [class*="border-t-4"][style*="#6C757D"] { border-top-color: var(--muted-foreground) !important; }
+
+    div[style*="#003366"]:not(.swiss-card):not(.border-t-4) { background-color: var(--ink) !important; }
+    div[style*="#0072CE"]:not(.swiss-card):not(.border-t-4) { background-color: var(--primary) !important; }
+    div[style*="#198754"]:not(.swiss-card):not(.border-t-4) { background-color: var(--primary) !important; }
+    div[style*="#D97706"]:not(.swiss-card):not(.border-t-4) { background-color: var(--warning) !important; }
+    div[style*="#DC3545"]:not(.swiss-card):not(.border-t-4) { background-color: var(--destructive) !important; }
+
+    span[style*="#003366"] { color: var(--ink) !important; }
+    span[style*="#0072CE"] { color: var(--primary-ink) !important; }
+    span[style*="#198754"] { color: var(--primary) !important; }
+    span[style*="#D97706"] { color: var(--warning) !important; }
+    span[style*="#DC3545"] { color: var(--destructive) !important; }
+    span[style*="#63513D"],
+    span[style*="#6C757D"] { color: var(--muted-foreground) !important; }
   </style>
 </head>
 
