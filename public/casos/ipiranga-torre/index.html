@@ -3992,5 +3992,353 @@
       });
     })();
   </script>
+
+  <!-- ============================================================
+       GUIA DE LEITURA DO PAINEL
+       Conteúdo incorporado do antigo arquivo public/casos/ipiranga-guia/
+       index.html (documentação funcional do painel), que passou a ser
+       apenas um redirecionamento para esta âncora.
+       HTML puro: reaproveita tokens e classes já existentes do painel.
+       Nenhum CSS, JS ou dado foi alterado para isso.
+       ============================================================ -->
+  <section id="guia" aria-labelledby="guia-title" style="padding: 24px; max-width: 1520px; width: 100%; margin: 0 auto;">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Documentação funcional • incorporada ao painel</div>
+        <h2 class="page-title" id="guia-title">Guia de leitura do painel</h2>
+        <p class="page-desc">
+          Este guia existia como página independente e agora faz parte da própria Torre de Controle IBP. Ele traduz os números, gráficos e travas de governança do painel de Planejamento Integrado de Negócios (IBP) — leitura em menos de 5 minutos, sem alterar nenhum cálculo do painel.
+        </p>
+      </div>
+      <span class="badge badge-blue">Guia • Documentação de apoio</span>
+    </div>
+
+    <div class="block-purpose">
+      <span class="purpose-tag">Sobre esta seção</span>
+      <span>
+        O guia original oferecia três modos de leitura — <strong>Visão Completa</strong> (explicação simples ao lado da leitura técnica),
+        <strong>Primeira vez vendo um painel IBP</strong> (só texto direto, sem jargão) e <strong>Já conheço a rotina IBP / S&OP Ipiranga</strong>
+        (foco em AOP, FVA, reconciliação irrestrito/restrito, piso ANP e EBITDA incremental) — além de filtros por área no dicionário de indicadores.
+        Aqui tudo aparece em sequência, pois o JavaScript e os dados do painel permanecem intactos.
+      </span>
+    </div>
+
+    <!-- 1. COMO UTILIZAR O PAINEL -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">1. Como utilizar o painel na prática</div>
+          <div class="card-sub">O painel funciona 100% no navegador e recalcula todos os indicadores automaticamente quando você troca a planilha.</div>
+        </div>
+        <span class="badge badge-neutral">Passo 1 • Operação da ferramenta</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">Etapa 1</span>
+          <div class="card-title" style="font-size: 12.5px;">Confira o ciclo no topo</div>
+          <p class="card-sub" style="margin-top: 4px;">Olhe o selo superior direito (ex.: <strong>Nov/2026</strong> ou <strong>Dez/2026</strong>) e a data de extração (<em>Snapshot</em>). Ele garante que toda a sala está olhando a mesma fotografia do mês.</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">Etapa 2</span>
+          <div class="card-title" style="font-size: 12.5px;">Atualize dados via Excel</div>
+          <p class="card-sub" style="margin-top: 4px;">Clique em <strong>Importar Planilha (.xlsx)</strong> para carregar um novo fechamento. O motor lê as 8 abas padrão e atualiza gráficos, bridges e comentários instantaneamente.</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">Etapa 3</span>
+          <div class="card-title" style="font-size: 12.5px;">Compare cenários de decisão</div>
+          <p class="card-sub" style="margin-top: 4px;">No bloco de Supply e Trade-off, compare o impacto no <strong>EBITDA</strong> entre manter o plano restrito, pagar frete spot rodoviário ou priorizar mix de maior margem.</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">Etapa 4</span>
+          <div class="card-title" style="font-size: 12.5px;">Valide o semáforo de governança</div>
+          <p class="card-sub" style="margin-top: 4px;">Antes de encerrar a reunião, verifique se não há alertas vermelhos de divergência entre Comercial e Logística ou bases abaixo do mínimo regulatório da ANP.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ROTEIRO DE LEITURA DE CIMA PARA BAIXO -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">2. Como ler a tela de cima para baixo</div>
+          <div class="card-sub">O dashboard segue exatamente a sequência lógica de uma reunião executiva de IBP.</div>
+        </div>
+        <span class="badge badge-neutral">Passo 2 • Ordem de leitura</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Bloco 1 -->
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 16px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 10px;">
+            <div>
+              <div class="card-title">Visão Executiva & KPIs</div>
+              <div class="card-sub">Bloco 1 • Topo &nbsp;•&nbsp; Tempo de leitura: <span style="font-variant-numeric: tabular-nums;">30 segundos</span></div>
+            </div>
+            <span class="badge badge-neutral">KPIs</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow" style="color: var(--text-secondary);">Para quem nunca viu</div>
+              <p class="card-sub">Responde rápido: <em>"Vendemos mais ou menos que o planejado? Deu lucro acima da meta? Os postos estão abastecidos?"</em> Verde significa dentro ou acima da meta; amarelo/vermelho pede atenção.</p>
+            </div>
+            <div style="background: var(--brand-blue-soft); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow">Dinâmica IBP Ipiranga</div>
+              <p class="card-sub">Confronta o volume consensado e o EBITDA projetado contra o <strong>AOP (Orçamento Anual)</strong>, checando acuracidade (WMAPE < <span style="font-variant-numeric: tabular-nums;">4,0%</span>), viés (Bias ~ <span style="font-variant-numeric: tabular-nums;">0%</span>) e cobertura média ponderada (&ge; <span style="font-variant-numeric: tabular-nums;">7,0 dias</span>).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloco 2 -->
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 16px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 10px;">
+            <div>
+              <div class="card-title">Bridge & Evolução Mensal</div>
+              <div class="card-sub">Bloco 2 • Demanda &nbsp;•&nbsp; Tempo de leitura: <span style="font-variant-numeric: tabular-nums;">1 minuto</span></div>
+            </div>
+            <span class="badge badge-neutral">Demanda</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow" style="color: var(--text-secondary);">Para quem nunca viu</div>
+              <p class="card-sub">Mostra como chegamos no volume final: começamos com a previsão estatística do sistema e somamos os pedidos extras do time comercial e promoções. Depois, mostra o volume por região do Brasil.</p>
+            </div>
+            <div style="background: var(--brand-blue-soft); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow">Dinâmica IBP Ipiranga</div>
+              <p class="card-sub">Audita o <strong>FVA (Forecast Value Added)</strong>: mede quanto o ajuste comercial e as ações promocionais adicionaram ao forecast estatístico base, além de expor viés regional (ex.: sobreprevisão no Nordeste vs. subprevisão no Sudeste).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloco 3 -->
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 16px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 10px;">
+            <div>
+              <div class="card-title">Restrições & Trade-offs</div>
+              <div class="card-sub">Bloco 3 • Supply & Financeiro &nbsp;•&nbsp; Tempo de leitura: <span style="font-variant-numeric: tabular-nums;">1 minuto</span></div>
+            </div>
+            <span class="badge badge-neutral">Supply</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow" style="color: var(--text-secondary);">Para quem nunca viu</div>
+              <p class="card-sub">Compara o que o comercial <em>quer vender</em> com o que a logística <em>consegue entregar</em>. Quando falta navio, trem ou tanque, o painel mostra quanto volume ficou de fora e qual a melhor saída para não perder dinheiro.</p>
+            </div>
+            <div style="background: var(--brand-blue-soft); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow">Dinâmica IBP Ipiranga</div>
+              <p class="card-sub">Reconcilia o corte entre <strong>Plano Irrestrito</strong> e <strong>Plano Restrito</strong> com os gargalos ativos (ex.: Santos/Cubatão, Rondonópolis, Araucária) e orienta a deliberação financeira entre <em>Frete Spot</em> vs. <em>Priorização de Mix Nobre</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloco 4 -->
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 16px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 10px;">
+            <div>
+              <div class="card-title">Bases ANP, Custos & Viagens</div>
+              <div class="card-sub">Bloco 4 • Execução (S&OE) &nbsp;•&nbsp; Tempo de leitura: <span style="font-variant-numeric: tabular-nums;">45 segundos</span></div>
+            </div>
+            <span class="badge badge-neutral">Execução</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow" style="color: var(--text-secondary);">Para quem nunca viu</div>
+              <p class="card-sub">Olha o dia a dia da operação: quantos dias de combustível temos em cada base, se pagamos multa por atraso de navio (demurrage) e se os caminhões/trens chegaram no horário.</p>
+            </div>
+            <div style="background: var(--brand-blue-soft); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: 12px;">
+              <div class="eyebrow">Dinâmica IBP Ipiranga</div>
+              <p class="card-sub">Monitora o cumprimento do <strong>piso regulatório da ANP</strong> por base primária, eficiência portuária (ocupação de tancagem, <em>dwell time</em> e <em>demurrage</em> vs. budget) e a <strong>Pontualidade (Proxy OTIF)</strong> na malha S&OE.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. DICIONÁRIO DE INDICADORES -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">3. O que significa cada indicador no painel</div>
+          <div class="card-sub">Definição simples, a conta usada e o que esperar de um bom resultado — agrupados por área (Demanda & Mercado, Supply & Finanças, Execução & ANP).</div>
+        </div>
+        <span class="badge badge-neutral">Passo 3 • Glossário traduzido</span>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom: 8px;">Demanda & mercado</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 18px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">Volume Consensado (MM m³)</div>
+            <span class="badge badge-neutral">Demanda</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> É o volume oficial de combustíveis (em milhões de metros cúbicos) acordado entre Comercial, Marketing e Logística para o mês.</p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Conta:</strong> Forecast Base + Ajuste Comercial + Efeito Promocional</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Fechar igual ou acima do orçamento anual (AOP), sem inflar números artificialmente.</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">WMAPE (Erro de Previsão)</div>
+            <span class="badge badge-neutral">Demanda</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> Mede o quanto erramos na previsão de vendas, dando peso maior para as regiões e produtos de maior volume. <strong>Quanto menor, melhor.</strong></p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Conta:</strong> Soma dos erros absolutos ÷ Volume total realizado (%)</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Abaixo da meta de <span style="font-variant-numeric: tabular-nums;">4,0%</span> (indica alta previsibilidade para comprar e transportar).</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">Bias (Viés de Previsão)</div>
+            <span class="badge badge-neutral">Demanda</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> Mostra se a equipe tende a ser otimista demais (prever mais do que vende) ou pessimista demais (vender mais do que previu).</p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Leitura:</strong> Positivo (+) = sobrou produto • Negativo (−) = faltou previsão</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Próximo de <span style="font-variant-numeric: tabular-nums;">0,0%</span> (equilíbrio entre regiões sem tendência viciada).</p>
+        </div>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom: 8px;">Supply & finanças</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 18px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">Plano Irrestrito vs. Restrito</div>
+            <span class="badge badge-neutral">Supply</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> O <em>Irrestrito</em> é toda a demanda que o mercado quer comprar. O <em>Restrito</em> é o quanto a infraestrutura (portos, dutos, ferrovias) consegue atender.</p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Conta:</strong> Plano Irrestrito − Soma das Restrições Ativas = Plano Restrito</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Atendimento físico acima de <span style="font-variant-numeric: tabular-nums;">97%</span> e 100% da diferença explicada por gargalos reais.</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">Trade-off: Mix Nobre vs. Frete Spot</div>
+            <span class="badge badge-neutral">Finanças</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> Quando falta produto, contratar caminhões extras de última hora (<em>Frete Spot</em>) sai caro e derruba o lucro. Priorizar produtos de maior margem (<em>Mix Nobre</em>) protege o caixa.</p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Decisão:</strong> Compara Volume Capturado × Custo Logístico Extra × EBITDA Final</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Escolher a opção que maximiza o <strong>EBITDA incremental</strong> (ex.: <span style="font-variant-numeric: tabular-nums;">+R$ 8,8 MM</span> no Mix Nobre).</p>
+        </div>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom: 8px;">Execução & ANP</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">Cobertura de Estoque & Piso ANP</div>
+            <span class="badge badge-neutral">Regulatório</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> Quantos dias de vendas o estoque atual de cada base aguenta. A ANP exige um estoque mínimo obrigatório por lei para garantir o abastecimento do país.</p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Conta:</strong> Estoque Físico (m³) ÷ Demanda Média Diária (m³/dia)</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Média geral acima de <span style="font-variant-numeric: tabular-nums;">7,0 dias</span> e nenhuma base operando abaixo do mínimo ANP.</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">Pontualidade (Proxy OTIF)</div>
+            <span class="badge badge-neutral">Execução S&OE</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> Percentual de viagens entregues no prazo combinado. O painel chama de <em>Proxy OTIF</em> por rigor técnico: mede o prazo (<em>On-Time</em>), mas avisa que a base atual ainda não traz o corte de volume (<em>In-Full</em>).</p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Conta:</strong> Viagens entregues "No Prazo" ÷ Total de viagens monitoradas</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Acima de <span style="font-variant-numeric: tabular-nums;">90%</span> em períodos de pico e sem atrasos críticos recorrentes na mesma rota.</p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-surface);">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: 12.5px;">Demurrage & Dwell Time</div>
+            <span class="badge badge-neutral">Portos & terminais</span>
+          </div>
+          <p class="card-sub"><strong>O que é:</strong> <em>Dwell Time</em> é o tempo médio que o caminhão fica parado carregando na base. <em>Demurrage</em> é a multa paga quando um navio fica esperando além do tempo contratado para descarregar.</p>
+          <p class="card-sub" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bg-subtle);"><strong>Comparação:</strong> Demurrage Realizado (R$ MM) vs. Budget aprovado</p>
+          <p class="card-sub" style="margin-top: 6px; color: var(--ok);"><strong>Bom sinal:</strong> Demurrage abaixo do orçamento (economia de caixa) e Dwell Time controlado (~<span style="font-variant-numeric: tabular-nums;">2,2h</span>).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. SEMÁFORO DE GOVERNANÇA -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">4. Como funcionam os alertas de governança</div>
+          <div class="card-sub">O painel possui regras matemáticas embutidas para impedir que números inconsistentes sejam aprovados na reunião.</div>
+        </div>
+        <span class="badge badge-neutral">Passo 4 • Travas automáticas</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+        <div style="border: 1px solid var(--border-hairline); border-left: 3px solid var(--ok); background: var(--ok-soft); border-radius: var(--radius-lg); padding: 14px;">
+          <div class="card-title" style="font-size: 12.5px; color: var(--ok); margin-bottom: 6px;">Verde: ciclo reconciliado</div>
+          <p class="card-sub">A soma da Bridge fecha exatamente com o volume das Regionais, os gargalos de Supply explicam 100% da diferença entre plano irrestrito e restrito, e todas as bases respeitam o piso ANP. <strong>Pronto para homologação.</strong></p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: var(--radius-lg); padding: 14px;">
+          <div class="card-title" style="font-size: 12.5px; color: var(--warn); margin-bottom: 6px;">Amarelo: aviso de qualidade de dado</div>
+          <p class="card-sub">O cálculo principal fecha, mas existe uma limitação metodológica documentada — por exemplo, o aviso de <strong>OTIF não verificável</strong> enquanto a planilha não trouxer volume pedido vs. entregue. <strong>Transparência executiva.</strong></p>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-left: 3px solid var(--crit); background: var(--crit-soft); border-radius: var(--radius-lg); padding: 14px;">
+          <div class="card-title" style="font-size: 12.5px; color: var(--crit); margin-bottom: 6px;">Vermelho: bloqueio de homologação</div>
+          <p class="card-sub">Dispara automaticamente se houver divergência matemática (ex.: Comercial declara <span style="font-variant-numeric: tabular-nums;">4,35 MM m³</span>, mas a bridge soma <span style="font-variant-numeric: tabular-nums;">4,20 MM m³</span>) ou se alguma base ficar abaixo do mínimo ANP. <strong>Exige correção antes do fechamento.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. CHECKLIST DE REUNIÃO -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">5. Checklist rápido para conduzir a leitura em comitê</div>
+          <div class="card-sub">Marque os itens conforme valida cada etapa do fechamento mensal.</div>
+        </div>
+        <span class="badge badge-neutral">Passo 5 • Guia de bolso</span>
+      </div>
+
+      <div>
+        <label style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bg-subtle);">
+          <input type="checkbox" checked style="width: 16px; height: 16px; margin-top: 3px; accent-color: var(--primary);" />
+          <span>
+            <span class="card-title" style="display: block; font-size: 12px;">1. Validar fechamento da Bridge e Regionais</span>
+            <span class="card-sub">Conferir se Forecast Base + Ajustes + Promoções batem 100% com a soma das 5 regionais.</span>
+          </span>
+        </label>
+
+        <label style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bg-subtle);">
+          <input type="checkbox" checked style="width: 16px; height: 16px; margin-top: 3px; accent-color: var(--primary);" />
+          <span>
+            <span class="card-title" style="display: block; font-size: 12px;">2. Avaliar acuracidade (WMAPE) e tendência de viés (Bias)</span>
+            <span class="card-sub">Verificar se o erro está abaixo da meta (<span style="font-variant-numeric: tabular-nums;">4,0%</span>) e se alguma regional está superestimando demanda.</span>
+          </span>
+        </label>
+
+        <label style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bg-subtle);">
+          <input type="checkbox" style="width: 16px; height: 16px; margin-top: 3px; accent-color: var(--primary);" />
+          <span>
+            <span class="card-title" style="display: block; font-size: 12px;">3. Auditar gargalos físicos de Supply</span>
+            <span class="card-sub">Confirmar se cada m³ cortado do plano irrestrito está justificado na tabela de restrições ativas.</span>
+          </span>
+        </label>
+
+        <label style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bg-subtle);">
+          <input type="checkbox" style="width: 16px; height: 16px; margin-top: 3px; accent-color: var(--primary);" />
+          <span>
+            <span class="card-title" style="display: block; font-size: 12px;">4. Checar piso regulatório ANP nas 6 bases</span>
+            <span class="card-sub">Garantir margem de segurança acima do mínimo legal em Paulínia, Caxias, Araucária, Rondonópolis, Suape e Belém.</span>
+          </span>
+        </label>
+
+        <label style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 0;">
+          <input type="checkbox" style="width: 16px; height: 16px; margin-top: 3px; accent-color: var(--primary);" />
+          <span>
+            <span class="card-title" style="display: block; font-size: 12px;">5. Deliberar o cenário financeiro vencedor</span>
+            <span class="card-sub">Aprovar formalmente a recomendação de maior EBITDA (ex.: Priorização de Mix Nobre) e registrar a ata no ciclo.</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <p class="card-sub" style="margin: 4px 0 8px;">Guia de Leitura & Governança IBP • Padrão Visual Ipiranga • Documentação de Apoio à Torre de Controle S&OP / IBP</p>
+  </section>
 </body>
 </html>
