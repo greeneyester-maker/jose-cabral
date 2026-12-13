@@ -128,7 +128,7 @@ function trocarTudo(html, pares) {
   return html;
 }
 
-for (const painel of ["ipiranga-torre", "ipiranga-guia", "nestle-brasil"]) {
+for (const painel of ["ipiranga-torre", "ipiranga-guia", "nutri-global-brasil"]) {
   const caminho = resolve(casosDir, painel, "index.html");
   let html = readFileSync(caminho, "utf8");
   const antes = html;
@@ -138,7 +138,7 @@ for (const painel of ["ipiranga-torre", "ipiranga-guia", "nestle-brasil"]) {
     html = html.replace("</head>", `  ${SKIN_LINK}\n</head>`);
   }
 
-  if (painel === "valenza-alimentos" || painel === "nestle-brasil") {
+  if (painel === "valenza-alimentos" || painel === "nestle-brasil" || painel === "nutri-global-brasil") {
     // Mesma família: substituição de hex por cores literais da pele Apple.
     html = trocarTudo(html, CORES);
     html = trocarTudo(html, TINTAS_TAILWIND);
