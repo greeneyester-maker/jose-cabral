@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, LayoutDashboard, BookOpenCheck, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, LayoutDashboard, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnalysisPortfolio } from "@/components/analysis-portfolio";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -8,7 +8,6 @@ const GH_PAGES = "https://greeneyester-maker.github.io";
 const caseUrls = {
   nestle: `${GH_PAGES}/nutri-global-brasil/`,
   ipiranga: `${GH_PAGES}/petro-via-brasil/`,
-  ipirangaGuia: `${GH_PAGES}/petro-via-brasil/#guia`,
   byd: `${GH_PAGES}/volt-motors-brasil/`,
 };
 
@@ -80,27 +79,6 @@ export default function Analyses() {
             </p>
             <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
               Abrir o painel <ExternalLink className="size-4" aria-hidden="true" />
-            </p>
-          </a>
-          {/* Case 3 — Guia de Leitura Petro Via Brasil (integrado ao painel) */}
-          <a
-            href={caseUrls.ipirangaGuia}
-            target="_blank" rel="noopener noreferrer"
-            className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Guia de leitura</p>
-                <h3 className="mt-2 text-xl font-semibold leading-tight">Como conduzir a leitura</h3>
-              </div>
-              <BookOpenCheck className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              O painel explicado em menos de cinco minutos: o que cada indicador significa, como funcionam
-              os alertas de governança e um checklist para comitê.
-            </p>
-            <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-              Abrir o guia <ExternalLink className="size-4" aria-hidden="true" />
             </p>
           </a>
           {/* Case 4 — Dashboard Executivo (BYD) */}
