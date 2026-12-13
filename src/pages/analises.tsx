@@ -23,7 +23,7 @@ export default function Analyses() {
       <p className="eyebrow text-primary">Portfólio analítico · José Cabral</p>
       <h1 className="section-title mt-5 max-w-3xl">Cases de inteligência comercial.<br /><span className="text-muted-foreground">Além do indicador.</span></h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Metas batidas com demanda em queda. Crescimento que destrói margem. Receita de mídia sem retorno econômico. Cinco decisões em que o número isolado não conta toda a história.</p>
-      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Demonstrações com dados simulados</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os números, produtos e cenários são fictícios. Os painéis de Ipiranga, Nestlé e BYD foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados. Os exemplos demonstram métodos ligados à minha experiência, sem expor informações confidenciais.</p></div>
+      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Demonstrações com dados simulados</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os números, produtos e cenários são fictícios. Os painéis de Petro Via Brasil, Nestlé e BYD foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados. Os exemplos demonstram métodos ligados à minha experiência, sem expor informações confidenciais.</p></div>
 
       <section className="mt-12">
         <p className="eyebrow text-primary">Case completo · painel executivo</p>
@@ -61,7 +61,7 @@ export default function Analyses() {
               </p>
             </div>
           </a>
-          {/* Case 2 — Torre de Controle IBP (Ipiranga) */}
+          {/* Case 2 — Torre de Controle IBP (Petro Via Brasil) */}
           <a
             href={caseUrls.ipiranga}
             target="_blank" rel="noopener noreferrer"
@@ -82,7 +82,7 @@ export default function Analyses() {
               Abrir o painel <ExternalLink className="size-4" aria-hidden="true" />
             </p>
           </a>
-          {/* Case 3 — Guia de Leitura Ipiranga (integrado ao painel) */}
+          {/* Case 3 — Guia de Leitura Petro Via Brasil (integrado ao painel) */}
           <a
             href={caseUrls.ipirangaGuia}
             target="_blank" rel="noopener noreferrer"
