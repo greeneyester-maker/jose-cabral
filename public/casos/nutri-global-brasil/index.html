@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-  <title>Torre de Controle DSP | Nestlé Brasil — Executive BI Portal</title>
+  <title>Torre de Controle DSP | Nutri Global Brasil — Executive BI Portal</title>
 
   <!-- Tipografia: Manrope (400–800) — mesma família do site do portfólio -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
             sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Segoe UI", "sans-serif"],
           },
           colors: {
-            nestle: {
+            nutri: {
               navy: "#115e59",
               deep: "#115e59",
               blue: "#0f766e",
@@ -83,14 +83,14 @@
       --destructive-200: color-mix(in oklch, var(--destructive) 20%, white);
       --line: color-mix(in oklch, var(--muted-foreground) 45%, white);
       /* --- aliases legados, agora apontando para os tokens do portfólio --- */
-      --nestle-navy: var(--ink);                 /* #115e59 → tinta */
-      --nestle-deep: var(--ink);                 /* #115e59 → tinta */
-      --nestle-blue: var(--primary);             /* #0f766e → verde da casa (marca) */
-      --nestle-brown: var(--muted-foreground);   /* #8e8e93 → secundário */
-      --nestle-gray: var(--muted-foreground);    /* #6C757D → secundário */
-      --nestle-bg: var(--hero-surface);          /* #f5f5f7 → superfície suave */
-      --nestle-card: var(--card);
-      --nestle-border: var(--border);            /* #d8d8dc → borda de card */
+      --nutri-navy: var(--ink);                 /* #115e59 → tinta */
+      --nutri-deep: var(--ink);                 /* #115e59 → tinta */
+      --nutri-blue: var(--primary);             /* #0f766e → verde da casa (marca) */
+      --nutri-brown: var(--muted-foreground);   /* #8e8e93 → secundário */
+      --nutri-gray: var(--muted-foreground);    /* #6C757D → secundário */
+      --nutri-bg: var(--hero-surface);          /* #f5f5f7 → superfície suave */
+      --nutri-card: var(--card);
+      --nutri-border: var(--border);            /* #d8d8dc → borda de card */
       --status-green: var(--primary);
       --status-amber: var(--warning);
       --status-red: var(--destructive);
@@ -209,7 +209,7 @@
 
     /* ============================================================================
        REMAPEAMENTO DA PALETA CORPORATIVA → TOKENS DO PORTFÓLIO
-       O painel nasceu com a paleta Nestlé (azul/verde/âmbar/vermelho corporativos),
+       O painel nasceu com a paleta Nutri (azul/verde/âmbar/vermelho corporativos),
        aplicada via utilitários Tailwind (CDN, gerados em tempo de execução), via
        atributos SVG e via estilos inline emitidos pelo JS. Os overrides abaixo
        usam !important porque o CSS do Tailwind CDN é injetado depois deste bloco
@@ -387,9 +387,9 @@
   <header class="bg-white border-b border-slate-200 md:sticky md:top-0 z-30 shadow-2xs">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Bloco Superior: Identidade Nestlé + Botão Download + Botão Retrátil Filtros -->
+      <!-- Bloco Superior: Identidade Nutri + Botão Download + Botão Retrátil Filtros -->
       <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Identidade Institucional Nestlé Brasil -->
+        <!-- Identidade Institucional Nutri Global Brasil -->
         <div class="flex items-start sm:items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-[#115e59] flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">
             <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -404,7 +404,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#0f766e]">
-                NESTLÉ BRASIL • SUPPLY CHAIN
+                NUTRI BRASIL • SUPPLY CHAIN
               </span>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#198754] border border-emerald-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#198754]"></span>
@@ -1046,7 +1046,7 @@
       <!-- Diagrama Visual da Arquitetura Ponta a Ponta -->
       <div class="swiss-card p-5">
         <div class="mb-4">
-          <h2 class="text-base font-bold text-[#115e59]">Arquitetura de Dados Ponta a Ponta — Ecossistema DSP Nestlé</h2>
+          <h2 class="text-base font-bold text-[#115e59]">Arquitetura de Dados Ponta a Ponta — Ecossistema DSP Nutri</h2>
           <p class="text-xs text-slate-500 mt-0.5">Fluxo automatizado desde os sistemas transacionais e de planejamento até a camada executiva S&amp;OP</p>
         </div>
 
@@ -1309,7 +1309,7 @@
   <footer class="bg-white border-t border-slate-200 mt-10 py-4">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>
-        <strong class="text-[#115e59]">Torre de Controle DSP • Nestlé Brasil</strong> — Portfólio de Arquitetura de Business Intelligence &amp; Supply Chain Analytics.
+        <strong class="text-[#115e59]">Torre de Controle DSP • Nutri Global Brasil</strong> — Portfólio de Arquitetura de Business Intelligence &amp; Supply Chain Analytics.
       </div>
       <div class="tabular-nums">
         Dados reconciliados: 8 CSVs relacionáveis • 100% compatível com Power BI Desktop (M + DAX)
@@ -1355,7 +1355,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden popover-animate">
       <div class="px-6 py-4 bg-[#115e59] text-white flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-[#a7d3cc]">Pacote Completo de Portfólio • Nestlé DSP</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#a7d3cc]">Pacote Completo de Portfólio • Nutri DSP</span>
           <h3 class="text-lg font-extrabold">Exportar Bases CSV, Scripts Power BI (M + DAX) &amp; Tema JSON</h3>
         </div>
         <button id="btnCloseExportModal" type="button" class="text-[#a7d3cc] hover:text-white p-1.5 rounded-lg cursor-pointer">
@@ -1375,7 +1375,7 @@
 
         <div class="pt-4 border-t border-slate-200">
           <h4 class="text-sm font-bold text-[#115e59] mb-1">2. Kit de Replicação no Power BI Desktop</h4>
-          <p class="text-xs text-slate-500 mb-3">Inclui scripts em Linguagem M (Power Query), mapa de relacionamentos 1:*, todas as medidas DAX com <code>DIVIDE()</code> e o Tema JSON oficial Nestlé.</p>
+          <p class="text-xs text-slate-500 mb-3">Inclui scripts em Linguagem M (Power Query), mapa de relacionamentos 1:*, todas as medidas DAX com <code>DIVIDE()</code> e o Tema JSON oficial Nutri.</p>
           <div class="flex flex-wrap gap-3">
             <button id="btnDownloadPbiMd" type="button"
               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white text-xs font-bold shadow-xs transition cursor-pointer">
@@ -1390,7 +1390,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
               </svg>
-              Baixar Nestle_Theme.json (Tema Power BI)
+              Baixar Nutri_Theme.json (Tema Power BI)
             </button>
 
             <button id="btnCopyDaxSnippet" type="button"
@@ -1476,7 +1476,7 @@
         title: "On-Time In-Full / Case Fill Rate (Atendimento Completo e no Prazo)",
         meaning: "Percentual de pedidos dos clientes entregues na quantidade exata solicitada e dentro da janela acordada.",
         formula: "OTIF (%) = Pedidos Atendidos Full ÷ Pedidos Recebidos",
-        interpretation: "Meta corporativa Nestlé ≥ 95,0%. Quedas abaixo de 90% sinalizam ruptura nos CDs ou atraso de abastecimento fabril."
+        interpretation: "Meta corporativa Nutri ≥ 95,0%. Quedas abaixo de 90% sinalizam ruptura nos CDs ou atraso de abastecimento fabril."
       },
       DOS: {
         acronym: "DOS",
@@ -1530,7 +1530,7 @@
       SELLIN: {
         acronym: "Sell-In / Sell-Out",
         title: "Pedidos, Sell-In, Expedição e Sell-Out",
-        meaning: "Pedido Recebido = intenção de compra do cliente; Sell-In = volume faturado pela Nestlé (Volume_Realizado); Expedido = saída física do CD; Sell-Out = venda do cliente ao consumidor final (proxy simulada).",
+        meaning: "Pedido Recebido = intenção de compra do cliente; Sell-In = volume faturado pela Nutri (Volume_Realizado); Expedido = saída física do CD; Sell-Out = venda do cliente ao consumidor final (proxy simulada).",
         formula: "Pedidos Recebidos → Faturado (Sell-In) → Expedido → Sell-Out",
         interpretation: "Sell-In pode antecipar ou atrasar o Sell-Out (estoque no cliente). Use os quatro sinais juntos antes de ajustar o forecast."
       },
@@ -2942,7 +2942,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
     const DATA_DICTIONARY = [
       { table: "dProduto.csv", col: "SKU_ID", type: "Texto", key: "PK", src: "SAP MARA", rule: "Código identificador único do produto acabado (ex: SKU-NES-001)." },
       { table: "dProduto.csv", col: "Nome_Produto", type: "Texto", key: "—", src: "SAP MAKT", rule: "Descrição comercial completa com gramatura/embalagem." },
-      { table: "dProduto.csv", col: "Categoria", type: "Texto", key: "—", src: "Hierarquia Nestlé", rule: "Agrupamento estratégico: Cafés, Chocolates, Lácteos & Nutrição ou Culinários." },
+      { table: "dProduto.csv", col: "Categoria", type: "Texto", key: "—", src: "Hierarquia Nutri", rule: "Agrupamento estratégico: Cafés, Chocolates, Lácteos & Nutrição ou Culinários." },
       { table: "dProduto.csv", col: "Classificacao_ABC", type: "Texto", key: "—", src: "Pyplan", rule: "Curva ABC de relevância de faturamento (A = 80%, B = 15%, C = 5%)." },
       { table: "dProduto.csv", col: "Classificacao_XYZ", type: "Texto", key: "—", src: "Pyplan", rule: "Segmentação de volatilidade da demanda (X = estável, Y = sazonal, Z = errática)." },
       { table: "dProduto.csv", col: "Shelf_Life_Dias", type: "Inteiro", key: "—", src: "SAP MARA", rule: "Vida útil total do produto em dias desde a fabricação." },
@@ -2999,7 +2999,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
        L. SCRIPTS POWER BI (LINGUAGEM M, DAX E TEMA JSON) + DOWNLOADS
        ========================================================================== */
     const DAX_MEASURES_TEXT = `// ============================================================================
-// MEDIDAS DAX OFICIAIS — TORRE DE CONTROLE DSP (NESTLÉ BRASIL)
+// MEDIDAS DAX OFICIAIS — TORRE DE CONTROLE DSP (NUTRI BRASIL)
 // Todas as divisões protegidas com DIVIDE() para evitar erros de divisão por zero
 // ============================================================================
 
@@ -3088,15 +3088,15 @@ RETURN
         fSupply_Estoque[Lotes_Risco_Vencimento] * RELATED(dProduto[Preco_Unitario])
     )`;
 
-    const POWER_BI_MD_CONTENT = `# Roteiro de Implementação & Scripts Power BI Desktop — Torre de Controle DSP (Nestlé Brasil)
+    const POWER_BI_MD_CONTENT = `# Roteiro de Implementação & Scripts Power BI Desktop — Torre de Controle DSP (Nutri Global Brasil)
 
 ## 1. Scripts Power Query (Linguagem M)
-Salve os 8 arquivos CSV na pasta \`C:\\Nestle_DSP_BI\\\` e cole cada script abaixo no **Editor Avançado** do Power Query:
+Salve os 8 arquivos CSV na pasta \`C:\\Nutri_DSP_BI\\\` e cole cada script abaixo no **Editor Avançado** do Power Query:
 
 ### dProduto
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\dProduto.txt"),[Delimiter=";", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\dProduto.txt"),[Delimiter=";", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"SKU_ID", type text}, {"Nome_Produto", type text}, {"Categoria", type text}, {"Marca", type text}, {"Classificacao_ABC", type text}, {"Classificacao_XYZ", type text}, {"Shelf_Life_Dias", Int64.Type}, {"Preco_Unitario", type number}})
 in
@@ -3106,7 +3106,7 @@ in
 ### dLocalidade
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\dLocalidade.txt"),[Delimiter=";", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\dLocalidade.txt"),[Delimiter=";", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"Local_ID", type text}, {"Nome_Unidade", type text}, {"Tipo_Unidade", type text}, {"Cidade", type text}, {"Estado", type text}, {"Regiao", type text}})
 in
@@ -3116,7 +3116,7 @@ in
 ### dCalendario
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\dCalendario.txt"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\dCalendario.txt"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"Data", type date}, {"Ano", Int64.Type}, {"Mes", Int64.Type}, {"Nome_Mes", type text}, {"Semana_ISO", type text}, {"Tipo_Periodo", type text}, {"Dias_No_Periodo", Int64.Type}})
 in
@@ -3126,7 +3126,7 @@ in
 ### fDemanda_Forecast
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\fDemanda_Forecast.txt"),[Delimiter=";", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\fDemanda_Forecast.txt"),[Delimiter=";", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"Data", type date}, {"SKU_ID", type text}, {"Local_ID", type text}, {"Canal", type text}, {"Volume_Realizado", Int64.Type}, {"Forecast_Estatistico", Int64.Type}, {"Forecast_Consensuado", Int64.Type}, {"Volume_Promocional", Int64.Type}, {"Qtd_Pedida_Un", Int64.Type}, {"Volume_Expedido", Int64.Type}, {"Sell_Out_Un", Int64.Type}, {"Demanda_Irrestrita_Est", Int64.Type}})
 in
@@ -3136,7 +3136,7 @@ in
 ### fSupply_Estoque
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\fSupply_Estoque.txt"),[Delimiter=";", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\fSupply_Estoque.txt"),[Delimiter=";", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"Data", type date}, {"SKU_ID", type text}, {"Local_ID", type text}, {"Estoque_Atual", Int64.Type}, {"Estoque_Seguranca", Int64.Type}, {"Volume_Producao_Planejada", Int64.Type}, {"Volume_Producao_Realizada", Int64.Type}, {"Capacidade_Maxima", Int64.Type}, {"Lotes_Risco_Vencimento", Int64.Type}, {"Pedidos_Recebidos", Int64.Type}, {"Pedidos_Atendidos_Full", Int64.Type}})
 in
@@ -3146,7 +3146,7 @@ in
 ### dCliente
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\dCliente.txt"),[Delimiter=";", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\dCliente.txt"),[Delimiter=";", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"Cliente_ID", type text}, {"Nome_Cliente", type text}, {"Canal", type text}, {"Local_ID_Atendimento", type text}, {"Tipo_Conta", type text}})
 in
@@ -3156,7 +3156,7 @@ in
 ### fVendas_Cliente
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\fVendas_Cliente.txt"),[Delimiter=";", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\fVendas_Cliente.txt"),[Delimiter=";", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"Data", type date}, {"SKU_ID", type text}, {"Cliente_ID", type text}, {"Local_ID", type text}, {"Canal", type text}, {"Volume_Faturado", Int64.Type}, {"Volume_Promocional", Int64.Type}, {"Receita_Liquida_BRL", type number}})
 in
@@ -3166,7 +3166,7 @@ in
 ### fData_Quality (tabela de governança, sem relacionamento com o modelo)
 \`\`\`powerquery
 let
-    Fonte = Csv.Document(File.Contents("C:\\Nestle_DSP_BI\\fData_Quality.txt"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Fonte = Csv.Document(File.Contents("C:\\Nutri_DSP_BI\\fData_Quality.txt"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
     Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
     Tipos = Table.TransformColumnTypes(Cabecalhos,{{"Data_Carga", type datetime}, {"Pipeline_Origem", type text}, {"Status_Carga", type text}, {"Registros_Lidos", Int64.Type}, {"Registros_Com_Erro", Int64.Type}, {"Latencia_Minutos", Int64.Type}, {"Motivo_Falha", type text}})
 in
@@ -3194,8 +3194,8 @@ ${DAX_MEASURES_TEXT}
 \`\`\`
 `;
 
-    const NESTLE_THEME_JSON = JSON.stringify({
-      name: "Nestle Corporate DSP Control Tower",
+    const NUTRI_THEME_JSON = JSON.stringify({
+      name: "Nutri Corporate DSP Control Tower",
       dataColors: ["#115e59", "#0f766e", "#8e8e93", "#198754", "#D97706", "#DC3545", "#6C757D", "#115e59"],
       background: "#f5f5f7",
       foreground: "#115e59",
@@ -3288,7 +3288,7 @@ ${DAX_MEASURES_TEXT}
       });
 
       document.getElementById("btnDownloadThemeJson").addEventListener("click", () => {
-        triggerDownload("Nestle_Theme.json", NESTLE_THEME_JSON, "application/json;charset=utf-8");
+        triggerDownload("Nutri_Theme.json", NUTRI_THEME_JSON, "application/json;charset=utf-8");
       });
 
       document.getElementById("btnCopyDaxSnippet").addEventListener("click", () => {
@@ -3609,7 +3609,7 @@ ${DAX_MEASURES_TEXT}
       const r = f.demandHist, S = k => sumF(r, x => x[k]), irr = S("Demanda_Irrestrita_Est");
       const steps = [
         ["Pedidos Recebidos", "Qtd_Pedida_Un", "Intenção de compra do cliente", "#0f766e"],
-        ["Faturado (Sell-In)", "Volume_Realizado", "NF emitida pela Nestlé", "#115e59"],
+        ["Faturado (Sell-In)", "Volume_Realizado", "NF emitida pela Nutri", "#115e59"],
         ["Expedido", "Volume_Expedido", "Saída física do CD", "#115e59"],
         ["Sell-Out (proxy)", "Sell_Out_Un", "Consumo na ponta", "#8e8e93"],
         ["Demanda Irrestrita (est.)", "Demanda_Irrestrita_Est", "Pedidos + vendas perdidas", "#DC3545"],
