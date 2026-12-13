@@ -81,7 +81,7 @@ export default function Analyses() {
               Abrir o painel <ExternalLink className="size-4" aria-hidden="true" />
             </p>
           </a>
-          {/* Case 4 — Dashboard Executivo (BYD) */}
+          {/* Case 4 — Dashboard Executivo (Volt Motors Brasil) */}
           <a
             href={caseUrls.byd}
             target="_blank" rel="noopener noreferrer"
@@ -90,7 +90,7 @@ export default function Analyses() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Dashboard executivo · case para processo seletivo</p>
-                <h3 className="mt-2 text-xl font-semibold leading-tight">Dashboard Executivo — BYD</h3>
+                <h3 className="mt-2 text-xl font-semibold leading-tight">Dashboard Executivo — Volt Motors Brasil</h3>
               </div>
               <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
             </div>
