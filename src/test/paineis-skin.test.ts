@@ -6,8 +6,8 @@ import { describe, expect, it } from "vitest";
 // Contexto: a primeira aplicação usou var(--apple-*) nas substituições e quebrou os
 // painéis — atributos SVG (fill/stroke) não aceitam var() e o JSON do tema Power BI
 // saía corrompido para download. A pele deve entrar só com valores literais.
-const PAINEIS = ["ipiranga-torre", "ipiranga-guia", "nestle-brasil", "valenza-alimentos"];
-const PAINEIS_COM_TEMA = ["nestle-brasil", "valenza-alimentos"];
+const PAINEIS = ["ipiranga-torre", "ipiranga-guia", "nestle-brasil"];
+const PAINEIS_COM_TEMA = ["nestle-brasil"];
 const MARCADOR = /Skin Apple \(gerado por scripts\/aplicar-apple-skin\.mjs\)/g;
 
 const raizCasos = resolve(import.meta.dirname, "../../public/casos");

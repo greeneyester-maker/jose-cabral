@@ -128,7 +128,7 @@ function trocarTudo(html, pares) {
   return html;
 }
 
-for (const painel of ["ipiranga-torre", "ipiranga-guia", "nestle-brasil", "valenza-alimentos"]) {
+for (const painel of ["ipiranga-torre", "ipiranga-guia", "nestle-brasil"]) {
   const caminho = resolve(casosDir, painel, "index.html");
   let html = readFileSync(caminho, "utf8");
   const antes = html;
