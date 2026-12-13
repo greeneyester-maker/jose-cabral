@@ -1,86 +1,41 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta name="robots" content="noindex">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Petro Via Brasil | Torre de Controle IBP â€” Painel de Planejamento Integrado</title>
   <meta name="description" content="Painel de Planejamento Integrado de NegÃ³cios (IBP) da Petro Via Brasil â€” VisÃ£o do Ciclo, Mercado & Demanda, Supply Restrito, ExecuÃ§Ã£o & Gargalos, Indicadores & PDCAL." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ============================================================
-       TOKENS DO PORTFÃ“LIO â€” fonte: _CANON/DESIGN-SHEET-CASES.md Â§1
-       Copiados literalmente: este case Ã© uma extensÃ£o visual do site
-       do portfÃ³lio (limpo, clean, foco no dado).
-       ============================================================ */
     :root {
-      --primary: oklch(.46 .095 164);
-      --primary-foreground: oklch(1 0 0);
-      --destructive: oklch(.577 .245 27);
-      --ink: oklch(.19 .003 260);
-      --ink-accent: oklch(.81 .093 164);
-      --hero-surface: oklch(.942 .005 260);
-      --border: oklch(.9 .004 260);
-      --muted-foreground: oklch(.51 .008 260);
-      --chart-1: var(--primary);
-      --radius: .5rem;
-      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    /* ============================================================
-       MAPEAMENTO DO PAINEL â†’ TOKENS DO PORTFÃ“LIO
-       Os nomes abaixo sÃ£o os do painel; os VALORES passam a ser os
-       tokens do site. Nada de conteÃºdo/JS Ã© tocado â€” as cores dos
-       nÃºmeros sobem por variÃ¡vel, inclusive nos style="" inline e nos
-       trechos JS que jÃ¡ apontam para var(--ok)/var(--crit)/var(--warn).
-       ============================================================ */
-    :root {
-      /* superfÃ­cies e neutros */
-      --bg-canvas: var(--hero-surface);
-      --bg-surface: oklch(1 0 0);
-      --bg-subtle: color-mix(in oklch, var(--border) 55%, var(--bg-surface));
-      --border-hairline: var(--border);
-      --border-strong: color-mix(in oklch, var(--border) 70%, var(--ink));
-      --text-primary: var(--ink);
-      --text-secondary: var(--muted-foreground);
-      --text-muted: color-mix(in oklch, var(--muted-foreground) 55%, var(--bg-surface));
-
-      /* marca/destaque: azul Petro Via Brasil â†’ --primary (verde da casa) */
-      --brand-blue: var(--primary);
-      --brand-blue-soft: color-mix(in oklch, var(--primary) 12%, var(--bg-surface));
-
-      /* amarelo Petro Via Brasil (acento decorativo secundÃ¡rio) â†’ neutro do portfÃ³lio */
-      --brand-yellow: var(--muted-foreground);
-      --brand-yellow-bright: var(--ink-accent);
-      --brand-yellow-soft: var(--hero-surface);
-
-      /* ============================================================
-         COR SEMÃ‚NTICA (design sheet Â§2) â€” a cor segue o EFEITO no
-         negÃ³cio, nunca o sinal do nÃºmero sozinha:
-           --ok    positivo / meta batida  â†’ --primary   (verde)
-           --crit  negativo / alerta      â†’ --destructive (vermelho)
-           --warn  atenÃ§Ã£o = efeito negativo â†’ --destructive
-         Sempre acompanhada de sinal (+, âˆ’) e rÃ³tulo.
-         ============================================================ */
-      --ok: var(--primary);
-      --ok-soft: color-mix(in oklch, var(--primary) 12%, var(--bg-surface));
-      --crit: var(--destructive);
-      --crit-soft: color-mix(in oklch, var(--destructive) 10%, var(--bg-surface));
-      --warn: var(--destructive);
-      --warn-soft: color-mix(in oklch, var(--destructive) 8%, var(--bg-surface));
-
-      /* tipografia Ãºnica (Manrope) e raio de card do portfÃ³lio */
-      --font-mono: var(--font-sans);
-      --radius-sm: var(--radius);
-      --radius-md: var(--radius);
-      --radius-lg: var(--radius);
-
-      /* sombras discretas â€” design sheet: "sem sombras pesadas" */
-      --shadow-xs: 0 1px 2px color-mix(in oklch, var(--ink) 6%, transparent);
-      --shadow-float: 0 2px 8px -2px color-mix(in oklch, var(--ink) 10%, transparent),
-                      0 1px 2px color-mix(in oklch, var(--ink) 6%, transparent);
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --brand-blue: #0033A0;
+      --brand-blue-soft: #EFF6FF;
+      --brand-yellow: #F59E0B;
+      --brand-yellow-bright: #FFCC00;
+      --brand-yellow-soft: #FEFCE8;
+      --ok: #059669;
+      --ok-soft: #ECFDF5;
+      --warn: #D97706;
+      --warn-soft: #FFFBEB;
+      --crit: #DC2626;
+      --crit-soft: #FEF2F2;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-float: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -6px rgba(15, 23, 42, 0.08);
       --transition: 0.18s ease;
     }
 
@@ -103,7 +58,7 @@
       top: -40px;
       left: 0;
       background: var(--brand-blue);
-      color: var(--primary-foreground);
+      color: #fff;
       padding: 8px 16px;
       z-index: 100;
       transition: top 0.2s;
@@ -179,8 +134,8 @@
     .demo-banner {
       grid-column: 2 / -1;
       background: var(--brand-yellow-soft);
-      border-bottom: 1px solid var(--border);
-      color: var(--text-secondary);
+      border-bottom: 1px solid #FDE68A;
+      color: #854D0E;
       padding: 7px 24px;
       font-size: 11px;
       font-family: var(--font-mono);
@@ -285,7 +240,7 @@
       font-weight: 600;
     }
     .nav-btn.active .nav-tag {
-      background: var(--brand-blue-soft);
+      background: #DBEAFE;
       color: var(--brand-blue);
     }
 
@@ -375,8 +330,9 @@
     }
 
     .exec-summary-box {
-      border: 1px solid var(--brand-blue-soft);
-      background: color-mix(in oklch, var(--primary) 5%, var(--bg-surface));
+      background: var(--bg-surface);
+      border: 1px solid #BFDBFE;
+      background-color: #F8FAFF;
       border-radius: var(--radius-md);
       padding: 14px 16px;
       margin-bottom: 18px;
@@ -429,8 +385,8 @@
 
     .kpi-card.kpi-primary {
       border-left: 3px solid var(--brand-blue);
-      background: color-mix(in oklch, var(--primary) 5%, var(--bg-surface));
-      border-color: var(--brand-blue-soft);
+      background: linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%);
+      border-color: #BFDBFE;
       border-left-width: 3px;
       border-left-color: var(--brand-blue);
     }
@@ -500,7 +456,7 @@
       vertical-align: top;
     }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: var(--bg-subtle); }
+    tr:hover td { background: #FAFBFD; }
     .num { text-align: right; font-family: var(--font-mono); font-size: 11.5px; }
 
     .info-tip {
@@ -522,7 +478,7 @@
       margin-left: 4px;
       font-style: normal;
     }
-    .info-tip:hover { background: var(--brand-blue); color: var(--primary-foreground); }
+    .info-tip:hover { background: var(--brand-blue); color: #fff; }
     .info-tip::after {
       content: attr(data-tip);
       position: absolute;
@@ -531,16 +487,16 @@
       transform: translateX(-50%);
       width: max-content;
       max-width: min(260px, 70vw);
-      background: var(--ink);
-      color: var(--primary-foreground);
+      background: #0F172A;
+      color: #F8FAFC;
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 400;
       line-height: 1.4;
       padding: 8px 10px;
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       box-shadow: var(--shadow-float);
-      border: 1px solid color-mix(in oklch, var(--ink-accent) 28%, transparent);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -579,8 +535,8 @@
     }
     .timeline-step:first-child { border-radius: 8px 0 0 8px; }
     .timeline-step:last-child { border-right: 1px solid var(--border-hairline); border-radius: 0 8px 8px 0; }
-    .timeline-step.done { background: var(--ok-soft); border-color: color-mix(in oklch, var(--primary) 30%, var(--bg-surface)); }
-    .timeline-step.current { background: var(--brand-blue-soft); border-color: color-mix(in oklch, var(--primary) 25%, var(--bg-surface)); }
+    .timeline-step.done { background: var(--ok-soft); border-color: #A7F3D0; }
+    .timeline-step.current { background: var(--brand-blue-soft); border-color: #BFDBFE; }
     .timeline-step.pending { background: var(--bg-subtle); }
     .timeline-step .step-label { font-size: 10px; font-family: var(--font-mono); font-weight: 600; text-transform: uppercase; color: var(--text-muted); }
     .timeline-step .step-title { font-size: 13px; font-weight: 600; margin: 3px 0; }
@@ -588,7 +544,7 @@
 
     .desvio-group {
       border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       padding: 12px 14px;
       margin-bottom: 12px;
       background: var(--bg-surface);
@@ -610,7 +566,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 12px;
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       margin-bottom: 6px;
       font-size: 12px;
     }
@@ -624,11 +580,11 @@
     .gap-bar {
       display: flex;
       height: 30px;
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       overflow: hidden;
       font-size: 11px;
       font-weight: 600;
-      color: var(--primary-foreground);
+      color: #fff;
     }
     .gap-ok { background: var(--ok); display: flex; align-items: center; justify-content: center; }
     .gap-gap { background: var(--crit); display: flex; align-items: center; justify-content: center; }
@@ -636,7 +592,7 @@
     .restricao-card, .excecao-card {
       padding: 12px 14px;
       border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       background: var(--bg-surface);
       margin-bottom: 10px;
     }
@@ -655,7 +611,7 @@
       gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       margin-bottom: 8px;
       background: var(--bg-surface);
     }
@@ -664,7 +620,7 @@
       height: 26px;
       border-radius: 50%;
       background: var(--brand-blue);
-      color: var(--primary-foreground);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -682,60 +638,60 @@
     .pdcal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     .pdcal-card {
       padding: 14px;
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface);
     }
     .pdcal-card .pdc-letter {
       width: 30px;
       height: 30px;
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 14px;
-      color: var(--primary-foreground);
+      color: #fff;
       margin-bottom: 8px;
     }
     .pdcal-card .pdc-title { font-weight: 600; font-size: 12.5px; margin-bottom: 4px; }
     .pdcal-card .pdc-text { font-size: 11px; color: var(--text-secondary); line-height: 1.5; }
     .pdcal-box {
       background: var(--brand-yellow-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
       padding: 14px;
     }
     .pdcal-box h4 {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-secondary);
+      color: #854D0E;
       margin-bottom: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .pdcal-box p { font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+    .pdcal-box p { font-size: 12px; color: #713F12; line-height: 1.55; }
 
     .semaforo { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
 
     .chart-tooltip {
       position: fixed;
       display: none;
-      background: var(--ink);
-      color: var(--primary-foreground);
+      background: #0F172A;
+      color: #F8FAFC;
       padding: 9px 12px;
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       font-size: 11.5px;
       line-height: 1.45;
       box-shadow: var(--shadow-float);
       pointer-events: none;
       z-index: 100;
       max-width: 300px;
-      border: 1px solid color-mix(in oklch, var(--ink-accent) 28%, transparent);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .chart-tooltip .tt-title { font-weight: 600; color: var(--ink-accent); margin-bottom: 3px; font-size: 11px; }
+    .chart-tooltip .tt-title { font-weight: 600; color: #FFCC00; margin-bottom: 3px; font-size: 11px; }
     .chart-tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; font-family: var(--font-mono); font-size: 11px; }
     .chart-bar, .chart-pt { cursor: pointer; transition: opacity 0.15s; }
     .chart-bar:hover, .chart-pt:hover { opacity: 0.82; }
@@ -783,20 +739,18 @@
       align-items: center;
       justify-content: space-between;
     }
-    /* Categorias do glossÃ¡rio: um Ãºnico acento neutro (design sheet Â§3 â€”
-       "nada de arco-Ã­ris de categorias: uma cor por vez"). */
-    .gcat-blue,
-    .gcat-green,
-    .gcat-yellow,
-    .gcat-purple,
-    .gcat-red,
-    .gcat-orange { border-left: 4px solid var(--muted-foreground); }
-    .gcat-blue h3,
-    .gcat-green h3,
-    .gcat-yellow h3,
-    .gcat-purple h3,
-    .gcat-red h3,
-    .gcat-orange h3 { color: var(--text-primary); }
+    .gcat-blue { border-left: 4px solid #0033A0; }
+    .gcat-blue h3 { color: #0033A0; }
+    .gcat-green { border-left: 4px solid #059669; }
+    .gcat-green h3 { color: #059669; }
+    .gcat-yellow { border-left: 4px solid #D97706; }
+    .gcat-yellow h3 { color: #B45309; }
+    .gcat-purple { border-left: 4px solid #7C3AED; }
+    .gcat-purple h3 { color: #6D28D9; }
+    .gcat-red { border-left: 4px solid #DC2626; }
+    .gcat-red h3 { color: #DC2626; }
+    .gcat-orange { border-left: 4px solid #EA580C; }
+    .gcat-orange h3 { color: #C2410C; }
 
     .glossary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .glossary-term {
@@ -816,7 +770,7 @@
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
       padding: 6px 10px;
-      border-radius: var(--radius-md);
+      border-radius: 5px;
       margin-top: 8px;
       color: var(--brand-blue);
       font-weight: 500;
@@ -827,7 +781,7 @@
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
       border-left: 3px solid var(--brand-blue);
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       margin-bottom: 8px;
     }
     .pitch-step strong { color: var(--brand-blue); font-family: var(--font-mono); font-size: 11.5px; }
@@ -837,7 +791,7 @@
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
       border-left: 3px solid var(--brand-yellow);
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       margin-bottom: 10px;
     }
     .qa-card:last-child { margin-bottom: 0; }
@@ -846,7 +800,7 @@
 
     .btn-export {
       background: var(--brand-blue);
-      color: var(--primary-foreground);
+      color: #fff;
       border: none;
       padding: 9px 16px;
       border-radius: var(--radius-sm);
@@ -858,7 +812,7 @@
       gap: 6px;
       transition: background var(--transition);
     }
-    .btn-export:hover { background: color-mix(in oklch, var(--primary) 85%, var(--ink)); }
+    .btn-export:hover { background: #002880; }
     .btn-export:active { transform: scale(0.98); }
 
     .tab-content { display: none; }
@@ -892,12 +846,12 @@
     .comment-tag.auto {
       background: var(--brand-blue-soft);
       color: var(--brand-blue);
-      border: 1px solid var(--brand-blue-soft);
+      border: 1px solid #BFDBFE;
     }
     .comment-tag.manual {
       background: var(--brand-yellow-soft);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
+      color: #854D0E;
+      border: 1px solid #FDE68A;
     }
     .manual-hint {
       display: inline-flex;
@@ -905,9 +859,9 @@
       gap: 4px;
       font-size: 10px;
       font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--hero-surface);
-      border: 1px dashed var(--border);
+      color: #92400E;
+      background: rgba(254, 243, 199, 0.55);
+      border: 1px dashed #FCD34D;
       padding: 2px 7px;
       border-radius: 99px;
       white-space: nowrap;
@@ -954,10 +908,10 @@
     .data-menu-wrap { position: relative; display: inline-block; }
     .btn-data-menu {
       background: var(--brand-blue);
-      color: var(--primary-foreground);
+      color: #fff;
       border: none;
       padding: 8px 14px;
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
@@ -975,7 +929,7 @@
       right: 0;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       box-shadow: var(--shadow-float);
       min-width: 240px;
       z-index: 200;
@@ -1046,7 +1000,7 @@
     .import-modal-close {
       background: transparent;
       border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       width: 30px;
       height: 30px;
       cursor: pointer;
@@ -1095,22 +1049,20 @@
       font-size: 12px;
       border: 1px solid var(--border-hairline);
     }
-    /* TrÃªs estÃ¡gios de validaÃ§Ã£o, sem terceira cor: atenÃ§Ã£o/erro escalam
-       em INTENSIDADE do mesmo --destructive (regra "uma cor por vez"). */
     .import-validation-box.valid {
       background: var(--ok-soft);
-      border-color: color-mix(in oklch, var(--primary) 30%, var(--bg-surface));
-      color: color-mix(in oklch, var(--primary) 70%, var(--ink));
+      border-color: #A7F3D0;
+      color: #065F46;
     }
     .import-validation-box.warn {
       background: var(--warn-soft);
-      border-color: color-mix(in oklch, var(--destructive) 28%, var(--bg-surface));
-      color: color-mix(in oklch, var(--destructive) 72%, var(--ink));
+      border-color: #FDE68A;
+      color: #92400E;
     }
     .import-validation-box.error {
-      background: color-mix(in oklch, var(--destructive) 16%, var(--bg-surface));
-      border-color: var(--destructive);
-      color: color-mix(in oklch, var(--destructive) 82%, var(--ink));
+      background: var(--crit-soft);
+      border-color: #FECACA;
+      color: #991B1B;
     }
     .import-validation-list {
       margin-top: 6px;
@@ -1140,7 +1092,7 @@
     }
     .import-sheet-btn.active {
       background: var(--brand-blue);
-      color: var(--primary-foreground);
+      color: #fff;
       border-color: var(--brand-blue);
     }
     .import-modal-foot {
@@ -1198,7 +1150,7 @@
     }
     .mobile-nav-btn.active {
       background: var(--brand-blue);
-      color: var(--primary-foreground);
+      color: #fff;
       border-color: var(--brand-blue);
     }
 
@@ -1245,48 +1197,8 @@
       .btn-data-menu { padding: 8px 10px; font-size: 11px; }
       .mobile-nav-btn { padding: 7px 10px; font-size: 11px; }
     }
-
-    /* ============================================================
-       CONSOLIDAÃ‡ÃƒO DA LINGUAGEM VISUAL (design sheet Â§3)
-       ============================================================ */
-
-    /* Tipografia Ãºnica: os rÃ³tulos dos grÃ¡ficos sÃ£o <text> de SVG gerados
-       pelo JS (atributo font-family no prÃ³prio elemento). A regra abaixo
-       sobrescreve o atributo por CSS â€” o JS nÃ£o Ã© alterado. */
-    svg text { font-family: var(--font-sans); }
-
-    /* NÃºmeros sempre alinhados e com largura fixa de dÃ­gito (foco no dado). */
-    .kpi-value, .kpi-unit, .num, td.num, .prio-metric, .br-value,
-    .import-meta-val, .chart-tooltip .tt-row, .prog-fill { font-variant-numeric: tabular-nums; }
-    table td.num, table th.num, .num { text-align: right; }
-
-    /* Case claro-only: os tokens do portfÃ³lio suportam .dark, mas este
-       painel nÃ£o declara modo escuro (design sheet Â§3). */
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <link rel="stylesheet" href="../apple-skin.css" />
-  <style>
-/* Skin Apple (gerado por scripts/aplicar-apple-skin.mjs) */
-:root {
-  --bg-canvas: #f5f5f7;
-  --bg-subtle: #f0f0f2;
-  --bg-surface: #ffffff;
-  --border-hairline: #d8d8dc;
-  --border-strong: #c7c7cc;
-  --text-primary: #1c1c1e;
-  --text-secondary: #6e6e73;
-  --text-muted: #8e8e93;
-  --brand-blue: #0f766e;
-  --brand-blue-soft: #e7f4f1;
-  --brand-yellow: #b45309;
-  --brand-yellow-bright: #b45309;
-  --brand-yellow-soft: #fdf3e7;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .12);
-}</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Pular para o conteÃºdo principal</a>
@@ -1332,6 +1244,7 @@
       <button type="button" class="mobile-nav-btn" data-tab="tab4">4. ExecuÃ§Ã£o</button>
       <button type="button" class="mobile-nav-btn" data-tab="tab5">5. Indicadores</button>
       <button type="button" class="mobile-nav-btn" data-tab="tab6">6. GlossÃ¡rio</button>
+        <button type='button' class='nav-btn' data-tab='tab7'><span>7. Guia de Leitura</span><span class='nav-tag'>DOC</span></button>
       <button type="button" class="mobile-nav-btn" data-tab="tab7">7. Guia</button>
     </nav>
 
@@ -1346,7 +1259,7 @@
         <button type="button" class="nav-btn" data-tab="tab5"><span>5. Indicadores &amp; PDCAL</span><span class="nav-tag">KPI</span></button>
         <div class="nav-section-label">Apoio &amp; ReferÃªncia</div>
         <button type="button" class="nav-btn" data-tab="tab6"><span>6. GlossÃ¡rio &amp; Export</span><span class="nav-tag">DOC</span></button>
-        <button type="button" class="nav-btn" data-tab="tab7"><span>7. Guia de Leitura</span><span class="nav-tag">DOC</span></button>
+        <button type='button' class='nav-btn' data-tab='tab7'><span>7. Guia de Leitura</span><span class='nav-tag'>DOC</span></button>
       </div>
       <div class="sidebar-policy">
         <div style="display:flex;justify-content:space-between;font-weight:600;">
@@ -1930,9 +1843,9 @@
           <div id="glossaryHost"></div>
         </div>
       </div>
-
-      <!-- ============================================================
-           BLOCO 7: GUIA DE LEITURA DO PAINEL
+    
+          </div>
+    BLOCO 7: GUIA DE LEITURA DO PAINEL
            ============================================================ -->
       <div id="tab7" class="tab-content">
         <section id="guia" aria-labelledby="guia-title" style="padding: 24px; max-width: 1520px; width: 100%; margin: 0 auto;">
@@ -2325,6 +2238,7 @@
           <p class="card-sub" style="margin: 4px 0 8px;">Guia de Leitura & GovernanÃ§a IBP â€¢ PadrÃ£o Visual Petro Via Brasil â€¢ DocumentaÃ§Ã£o de Apoio Ã  Torre de Controle S&OP / IBP</p>
         </section>
       </div>
+    
     </main>
 
     <footer class="footer">
@@ -4412,7 +4326,10 @@
       });
     })();
   </script>
-  </script>
 </body>
 </html>
+
+
+
+
 
