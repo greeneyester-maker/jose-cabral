@@ -3,9 +3,15 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { AppRoutes } from "@/App";
-import { executiveCases } from "@/lib/executive-analysis";
 import { profileBooks } from "@/lib/profile";
 import { SITE_URL } from "@/lib/use-page-meta";
+
+// O /analises publica só os 3 painéis reais; o portfólio de casos aprofundados saiu da página.
+const PANELS = [
+  { title: "Torre de Controle DSP — Nutri Global Brasil", href: "https://greeneyester-maker.github.io/nutri-global-brasil/" },
+  { title: "Dashboard Executivo — Volt Motors Brasil", href: "https://greeneyester-maker.github.io/volt-motors-brasil/" },
+  { title: "Torre de Controle IBP", href: "https://greeneyester-maker.github.io/petro-via-brasil/" },
+];
 
 function renderAt(path: string) {
   return render(
@@ -34,12 +40,21 @@ describe("App routing", () => {
     expect(screen.getByRole("link", { name: /Ver cases de análise/ })).toHaveAttribute("href", "/analises");
   });
 
-  it("renders the executive cases page at /analises with all five cases", () => {
+  it("renders the executive cases page at /analises with the three real panels", () => {
     renderAt("/analises");
     expect(screen.getByRole("heading", { level: 1, name: /Cases de inteligência comercial/ })).toBeInTheDocument();
-    for (const example of executiveCases) {
-      expect(screen.getByRole("tab", { name: new RegExp(example.name) })).toBeInTheDocument();
+    // Um único bloco: a página não repete o conteúdo inteiro.
+    expect(screen.getAllByRole("heading", { level: 1, name: /Cases de inteligência comercial/ })).toHaveLength(1);
+    // Cada painel é um link externo com o destino correto.
+    for (const panel of PANELS) {
+      const link = screen.getByRole("link", { name: new RegExp(panel.title) });
+      expect(link).toHaveAttribute("href", panel.href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link.getAttribute("rel")).toContain("noopener");
     }
+    // Nenhum card placeholder além dos três painéis reais.
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(PANELS.length);
+    expect(screen.queryByText(/Inteligência Comercial Integrada/)).not.toBeInTheDocument();
   });
 
   it("renders the livros page at /livros with a CTA per book", () => {

@@ -1,5 +1,5 @@
 ﻿import { MemoryRouter } from "react-router-dom";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { AppRoutes } from "@/App";
@@ -8,18 +8,42 @@ import { EffectBridge } from "@/components/charts/effect-bridge";
 import { KpiCard, KpiDelta } from "@/components/dashboard/kpi-card";
 import { FilterChip } from "@/components/dashboard/filter-bar";
 import { Widget } from "@/components/dashboard/widget-card";
-import { executiveCases } from "@/lib/executive-analysis";
+import { commercialGrowth, commercialRows, percentage } from "@/lib/executive-analysis";
+
+// O /analises publica só os 3 painéis reais: Torre de Controle DSP (Nutri Global),
+// Dashboard Executivo (Volt Motors) e Torre de Controle IBP (Petro Via).
+const PANELS = [
+  { title: "Torre de Controle DSP — Nutri Global Brasil", href: "https://greeneyester-maker.github.io/nutri-global-brasil/" },
+  { title: "Dashboard Executivo — Volt Motors Brasil", href: "https://greeneyester-maker.github.io/volt-motors-brasil/" },
+  { title: "Torre de Controle IBP — Petro Via Brasil", href: "https://greeneyester-maker.github.io/petro-via-brasil/" },
+];
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+}
 
 describe("Dashboard — shell dos cases", () => {
-  it("mantém as abas com role=tab e os nomes dos cases", () => {
-    render(
-      <MemoryRouter initialEntries={["/analises"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
-    for (const example of executiveCases) {
-      expect(screen.getByRole("tab", { name: new RegExp(example.name) })).toBeInTheDocument();
+  it("lista os três painéis reais do /analises", () => {
+    renderAt("/analises");
+    const cards = screen.getAllByRole("heading", { level: 3 });
+    expect(cards).toHaveLength(PANELS.length);
+    for (const panel of PANELS) {
+      const link = screen.getByRole("link", { name: new RegExp(panel.title) });
+      expect(link).toHaveAttribute("href", panel.href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link.getAttribute("rel")).toContain("noopener");
     }
+  });
+
+  it("mostra uma única vez o bloco de cases e a página /analises sem repetição", () => {
+    renderAt("/analises");
+    expect(screen.getAllByRole("heading", { level: 1, name: /Cases de inteligência comercial/ })).toHaveLength(1);
+    expect(document.body.textContent).not.toContain("CASE 001");
+    expect(document.body.textContent).not.toContain("Inteligência Comercial Integrada");
   });
 
   it("exibe o valor do KPI com números tabulares", () => {
@@ -50,31 +74,37 @@ describe("Dashboard — shell dos cases", () => {
 
 describe("Dashboard — KPIs do case comercial", () => {
   it("mostra as variações com sinal explícito (nunca duplicado)", () => {
+    // Os dados do case comercial seguem sendo a fonte: sell-in sobe, sell-out cai.
+    const growth = commercialGrowth(commercialRows);
+    expect(growth.sellInGrowth).toBeGreaterThan(0);
+    expect(growth.sellOutGrowth).toBeLessThan(0);
+    const sellIn = `+${percentage(growth.sellInGrowth)}`;
+    const sellOut = `${growth.sellOutGrowth < 0 ? "-" : "+"}${percentage(Math.abs(growth.sellOutGrowth))}`;
     render(
-      <MemoryRouter initialEntries={["/analises"]}>
-        <AppRoutes />
-      </MemoryRouter>,
+      <KpiCard
+        label="Venda ao canal"
+        value={sellIn}
+        delta={<KpiDelta direction="up" tone="positive" value={`${sellOut} vs. M1`} />}
+      />,
     );
-    // Case 01 é o padrão: crescimento de sell-in positivo e de sell-out negativo.
-    expect(screen.getByText("+22,2%")).toBeInTheDocument();
-    expect(screen.getByText("-4,8%")).toBeInTheDocument();
-    expect(screen.queryByText("+-4,8%")).not.toBeInTheDocument();
-    expect(screen.getByText(/p\.p\./)).toBeInTheDocument();
+    expect(screen.getByText(sellIn)).toBeInTheDocument();
+    // O sinal nunca aparece duplicado no valor renderizado.
+    expect(screen.queryByText(/\+-/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/-\+/)).not.toBeInTheDocument();
   });
 
-  it("mostra estado vazio ao remover todas as regiões, sem NaN", () => {
-    render(
-      <MemoryRouter initialEntries={["/analises"]}>
-        <AppRoutes />
-      </MemoryRouter>,
+  it("explica a ausência de dados no gráfico em vez de deixá-lo vazio, sem NaN", () => {
+    const series = [
+      { key: "a", label: "M1", color: "var(--chart-2)" },
+      { key: "b", label: "M2", color: "var(--primary)" },
+    ];
+    const { container } = render(
+      <BarGrouped title="Venda ao canal" unit="percent" series={series} rows={[]} />,
     );
-    for (const regiao of ["Sudeste", "Sul", "Nordeste", "Centro-Oeste"]) {
-      fireEvent.click(screen.getByRole("button", { name: regiao }));
-    }
-    expect(document.body.textContent).toContain("Nenhuma região selecionada");
+    // O gráfico avisa o leitor quando não há recorte selecionado.
+    expect(screen.getByText(/Sem dados para exibir no recorte selecionado/)).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("NaN");
-    // Os gráficos explicam a ausência de dados.
-    expect(screen.getAllByText(/Sem dados para exibir no recorte selecionado/)).toHaveLength(2);
+    expect(container.querySelectorAll("rect.chart-bar")).toHaveLength(0);
   });
 });
 
