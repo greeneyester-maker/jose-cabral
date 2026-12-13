@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, LayoutDashboard, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AnalysisPortfolio } from "@/components/analysis-portfolio";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 const GH_PAGES = "https://greeneyester-maker.github.io";
@@ -22,7 +21,7 @@ export default function Analyses() {
       <p className="eyebrow text-primary">Portfólio analítico · José Cabral</p>
       <h1 className="section-title mt-5 max-w-3xl">Cases de inteligência comercial.<br /><span className="text-muted-foreground">Além do indicador.</span></h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Metas batidas com demanda em queda. Crescimento que destrói margem. Receita de mídia sem retorno econômico. Cinco decisões em que o número isolado não conta toda a história.</p>
-      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Demonstrações com dados simulados</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os números, produtos e cenários são fictícios. Os painéis de Nestlé Brasil, Volt Motors Brasil e Petro Via Brasil foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados. Os exemplos demonstram métodos ligados à minha experiência, sem expor informações confidenciais.</p></div>
+      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Demonstrações com dados simulados</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os números, produtos e cenários são fictícios. Os painéis de Nutri Global Brasil, Volt Motors Brasil e Petro Via Brasil foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados. Os exemplos demonstram métodos ligados à minha experiência, sem expor informações confidenciais.</p></div>
 
       <section className="mt-12">
         <p className="eyebrow text-primary">Case completo · painel executivo</p>
@@ -35,7 +34,7 @@ export default function Analyses() {
           mercado e demanda, restrições de supply, execução diária e governança.
         </p>
         <div className="mt-7 space-y-5">
-          {/* Case 1 — Torre de Controle DSP (Nestlé) */}
+          {/* Case 1 — Nutri Global Brasil (ex-Nestlé) */}
           <a
             href={caseUrls.nestle}
             target="_blank" rel="noopener noreferrer"
@@ -44,7 +43,7 @@ export default function Analyses() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Painel executivo · case para processo seletivo</p>
-                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle DSP — Nestlé Brasil</h3>
+                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle DSP — Nutri Global Brasil</h3>
               </div>
               <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
             </div>
@@ -60,7 +59,7 @@ export default function Analyses() {
               </p>
             </div>
           </a>
-          {/* Case 2 — Dashboard Executivo (Volt Motors Brasil) */}
+          {/* Case 2 — Volt Motors Brasil */}
           <a
             href={caseUrls.byd}
             target="_blank" rel="noopener noreferrer"
@@ -83,7 +82,7 @@ export default function Analyses() {
               </p>
             </div>
           </a>
-          {/* Case 3 — Torre de Controle IBP (Petro Via Brasil) */}
+          {/* Case 3 — Petro Via Brasil */}
           <a
             href={caseUrls.ipiranga}
             target="_blank" rel="noopener noreferrer"
@@ -92,7 +91,7 @@ export default function Analyses() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Painel interativo</p>
-                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle IBP</h3>
+                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle IBP — Petro Via Brasil</h3>
               </div>
               <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
             </div>
@@ -106,7 +105,6 @@ export default function Analyses() {
           </a>
         </div>
       </section>
-      <AnalysisPortfolio />
     </section>
     <footer className="border-t border-border"><div className="page-width py-7 flex flex-wrap justify-between gap-4 text-xs text-muted-foreground"><span>José Cabral · Inteligência Comercial & BI</span><Button variant="link" size="sm" className="p-0 h-auto" asChild><Link to="/">Conhecer minha trajetória <ArrowLeft /></Link></Button></div></footer>
   </main>;
