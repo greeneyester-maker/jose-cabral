@@ -23,7 +23,7 @@ export default function Livros() {
         <h1 className="section-title mt-5 max-w-3xl">Meus livros.<br /><span className="text-muted-foreground">Leitura para quem decide.</span></h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           Escrevi três livros para tornar a análise de dados acessível a quem decide: do fundamento
-          à revolução que a inteligência artifificial está provocando na profissão. Os dois estão
+          à revolução que a inteligência artifificial está provocando na profissão. Os três estão
           disponíveis para leitura.
         </p>
 
