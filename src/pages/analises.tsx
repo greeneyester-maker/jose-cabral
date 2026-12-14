@@ -29,70 +29,80 @@ export default function Analyses() {
           <a
             href={caseUrls.nestle}
             target="_blank" rel="noopener noreferrer"
-            className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="case-card group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Painel executivo · case para processo seletivo</p>
-                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle DSP — Nutri Global Brasil</h3>
+            <div className="flex flex-wrap items-start gap-4 sm:gap-5">
+              <span className="case-icon-tile" aria-hidden="true"><LayoutDashboard className="size-6" strokeWidth={1.5} /></span>
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="case-badge case-badge-live">No ar</span>
+                  <span className="case-badge">S&OP · Supply Chain</span>
+                </div>
+                <h3 className="mt-3 text-xl font-semibold leading-tight">Torre de Controle DSP — Nutri Global Brasil</h3>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                  Painel executivo de S&OP para processo seletivo: evolução da demanda (faturado vs.
+                  estatístico vs. consensuado), matriz de exceção por bias e cobertura, radar de exceções
+                  prioritárias, Pareto de clientes e leitura de produtos — dados hipotéticos.
+                </p>
+                <div className="case-meta">
+                  <span className="case-tag">Demanda · Estoque · WMAPE · FVA · DRP · OTIF</span>
+                  <span className="case-tag">6 telas · export CSV + Power BI (M/DAX)</span>
+                  <span className="case-cta sm:ml-auto">Abrir o painel <ExternalLink className="size-4" aria-hidden="true" /></span>
+                </div>
               </div>
-              <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
-            </div>
-            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted-foreground">
-              Case completo de S&OP para uma grande indústria de alimentos: evolução da demanda
-              (faturado vs. estatístico vs. consensuado), matriz de exceção por bias e cobertura,
-              radar de exceções prioritárias, Pareto de clientes e leitura de produtos — com dados
-              hipotéticos.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                Abrir o painel <ExternalLink className="size-4" aria-hidden="true" />
-              </p>
             </div>
           </a>
           {/* Case 2 — Volt Motors Brasil */}
           <a
             href={caseUrls.byd}
             target="_blank" rel="noopener noreferrer"
-            className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="case-card group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Dashboard executivo · case para processo seletivo</p>
-                <h3 className="mt-2 text-xl font-semibold leading-tight">Dashboard Executivo — Volt Motors Brasil</h3>
+            <div className="flex flex-wrap items-start gap-4 sm:gap-5">
+              <span className="case-icon-tile" aria-hidden="true"><LayoutDashboard className="size-6" strokeWidth={1.5} /></span>
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="case-badge case-badge-live">No ar</span>
+                  <span className="case-badge">Executivo · Vendas & Produção</span>
+                </div>
+                <h3 className="mt-3 text-xl font-semibold leading-tight">Dashboard Executivo — Volt Motors Brasil</h3>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                  Painel de gestão com KPIs de vendas, produção, logística e market share. Modelo em estrela,
+                  ponte de receita, cenários de trade-off e simulações de decisão — dados hipotéticos.
+                </p>
+                <div className="case-meta">
+                  <span className="case-tag">Market share · Ponte de receita · Cenários</span>
+                  <span className="case-tag">KPIs consolidados · modelo estrela</span>
+                  <span className="case-cta sm:ml-auto">Abrir o painel <ExternalLink className="size-4" aria-hidden="true" /></span>
+                </div>
               </div>
-              <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
-            </div>
-            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted-foreground">
-              Painel de gestão com KPIs de vendas, produção, logística e market share. Modelo em estrela,
-              ponte de receita, cenários de trade-off e simulações de decisão — com dados hipotéticos.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                Abrir o painel <ExternalLink className="size-4" aria-hidden="true" />
-              </p>
             </div>
           </a>
           {/* Case 3 — Petro Via Brasil */}
           <a
             href={caseUrls.ipiranga}
             target="_blank" rel="noopener noreferrer"
-            className="widget group block transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="case-card group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Painel interativo</p>
-                <h3 className="mt-2 text-xl font-semibold leading-tight">Torre de Controle IBP — Petro Via Brasil</h3>
+            <div className="flex flex-wrap items-start gap-4 sm:gap-5">
+              <span className="case-icon-tile" aria-hidden="true"><LayoutDashboard className="size-6" strokeWidth={1.5} /></span>
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="case-badge case-badge-live">No ar</span>
+                  <span className="case-badge">IBP · Planejamento Integrado</span>
+                </div>
+                <h3 className="mt-3 text-xl font-semibold leading-tight">Torre de Controle IBP — Petro Via Brasil</h3>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                  Seis telas executivas: decisões do ciclo, consenso de demanda, trade-off de capacidade,
+                  torre de exceções, scorecard PDCAL e storytelling.
+                </p>
+                <div className="case-meta">
+                  <span className="case-tag">Ciclo · Consenso · PDCAL · Glossário</span>
+                  <span className="case-tag">Base atualizável via Excel/CSV</span>
+                  <span className="case-cta sm:ml-auto">Abrir o painel <ExternalLink className="size-4" aria-hidden="true" /></span>
+                </div>
               </div>
-              <LayoutDashboard className="size-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Seis telas executivas: decisões do ciclo, consenso de demanda, trade-off de capacidade,
-              torre de exceções, scorecard PDCAL e storytelling.
-            </p>
-            <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-              Abrir o painel <ExternalLink className="size-4" aria-hidden="true" />
-            </p>
           </a>
         </div>
       </section>
