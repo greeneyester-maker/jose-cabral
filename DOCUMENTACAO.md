@@ -36,9 +36,11 @@ O posicionamento é de **mais de 10 anos em BI e Analytics**, iniciados na Newel
 períodos anteriores integram a trajetória corporativa em operações comerciais; não devem ser
 descritos como 19 anos de experiência em BI.
 
-Os resultados profissionais da página inicial são informações do perfil. Os cinco cases em
-`/analises` são **demonstrações sintéticas**, não dados confidenciais nem resultados realizados
-em antigos empregadores.
+Os resultados profissionais da página inicial são informações do perfil. Os três painéis
+linkados em `/analises` são **demonstrações sintéticas** construídas com auxílio de AI (Open Code),
+não são dados confidenciais nem resultados realizados em antigos empregadores. Os cinco cases
+detalhados que já existiram na página foram removidos da navegação a pedido do autor — seu código,
+dados, SQL e M permanecem no repositório, cobertos por testes (ver seção 5).
 
 ## 2. Páginas, conteúdo e navegação
 
@@ -67,51 +69,66 @@ afirmar que todo o conteúdo do site está integralmente separado do JSX.
 
 ### 2.2 Página de análises `/analises`
 
-Arquivo: `src/pages/analises.tsx`. Interface principal: `src/components/analysis-portfolio.tsx`.
+Arquivo: `src/pages/analises.tsx`.
 
-Apresenta cinco abas: Comercial, Pricing, Serviço, Trade e cesta, Aquisição digital. Cada case
-contém pergunta executiva, conexão com o perfil, KPIs, métricas, diagnóstico, comparação
-gráfica, evidências, simulação, plano de ação, fórmulas, bases, SQL, M e limitações.
+Apresenta **três cards full-width, empilhados, mobile-first** — cada um linka para um painel
+executivo completo publicado em repositório próprio (abrem em nova aba):
 
-**Mini-dashboards:** os gráficos são do kit próprio em `src/components/charts/` — barras
-horizontais agrupadas (uma faixa própria por categoria, valor impresso em cada barra, gridlines
-e tooltip no hover), mais a alternância "ver como tabela" (`ChartFrame`) e a ponte de efeitos
-(`EffectBridge`) no case de pricing, com âncoras partindo do zero e zero na base quando não há
-valores negativos. Todos os SVG são desenhados na largura real do container (`use-measure.ts`),
-para os rótulos não encolherem com o `viewBox`, e cada gráfico vive em uma superfície de card
-(`ChartFrame` renderiza `figure.widget`). O **Case 01 ( Saúde comercial)** tem **filtros de
-região e mês**: cartões de KPI e gráficos são recalculados ao vivo a partir das linhas brutas
-(`commercialMonthMeasures`/`commercialGrowth`), e uma nota indica quando o diagnóstico escrito
-refere-se ao consolidado.
+| Card | Painel publicado | URL |
+|---|---|---|
+| Torre de Controle DSP — **Nutri Global Brasil** | `nutri-global-brasil` | https://greeneyester-maker.github.io/nutri-global-brasil/ |
+| Dashboard Executivo — **Volt Motors Brasil** | `volt-motors-brasil` | https://greeneyester-maker.github.io/volt-motors-brasil/ |
+| Torre de Controle IBP — **Petro Via Brasil** | `petro-via-brasil` | https://greeneyester-maker.github.io/petro-via-brasil/ |
 
-**Shell dos dashboards (estilo Apple):** as peças reutilizáveis ficam em
-`src/components/dashboard/` — `segmented.tsx` (controle de abas que preserva `role="tab"` e a
-navegação por teclado, compondo os primitivos Radix), `widget-card.tsx` (superfície `Widget`,
-`DashboardToolbar`), `kpi-card.tsx` (`KpiCard`/`KpiDelta`/`KpiGrid`, com números `tabular-nums`
-e variação indicada por seta e sinal, nunca só por cor) e `filter-bar.tsx` (chips com
-`aria-pressed` e ação de restaurar). Os utilitários visuais `.widget` e `.dashboard-toolbar`
-estão em `src/styles.css`, reaproveitando os tokens existentes.
+Os cards seguem o estilo dashboard limpo (classe `.case-card` em `src/styles.css`): icon tile,
+badges ("No ar" + domínio), meta row com tags dos indicadores e CTA "Abrir o painel".
+
+**Um aviso "Ambiente de demonstração"** explica que os cenários usam dados fictícios, que os
+painéis foram construídos com auxílio de AI (Open Code) e que nada expõe informações
+confidenciais. **Nenhuma menção a processos seletivos** em lugar nenhum do site.
+
+**Legado dos cases detalhados:** os cinco cases executivos (Comercial, Pricing, Serviço, Trade e
+cesta, Aquisição digital) foram removidos da navegação a pedido do autor. O componente
+`src/components/analysis-portfolio.tsx`, os dados em `src/lib/executive-analysis.ts`, os snippets
+M em `src/lib/power-query-examples.ts` e os arquivos em `exemplos/` permanecem no repositório,
+cobertos por testes (`dashboard.test.tsx`, `executive-analysis.test.ts`, `formula-audit.test.ts`).
+Para reativá-los na página, basta reimportar `<AnalysisPortfolio />` em `analises.tsx`.
+
+**Shell dos dashboards (estilo Apple, usado pelos cases legados e pelo perfil):** as peças
+reutilizáveis ficam em `src/components/dashboard/` — `segmented.tsx` (controle de abas que
+preserva `role="tab"` e a navegação por teclado, compondo os primitivos Radix),
+`widget-card.tsx` (superfície `Widget`, `DashboardToolbar`), `kpi-card.tsx`
+(`KpiCard`/`KpiDelta`/`KpiGrid`, com números `tabular-nums` e variação indicada por seta e sinal,
+nunca só por cor) e `filter-bar.tsx` (chips com `aria-pressed` e ação de restaurar). Os
+utilitários visuais `.widget` e `.dashboard-toolbar` estão em `src/styles.css`.
 
 ### 2.3 Página de livros `/livros`
 
-Arquivo: `src/pages/livros.tsx`. Apresenta os dois livros de `profileBooks`, cada um com **capa**,
-título, descrição, selo "Leitura digital" e um **CTA próprio** ("Ler o livro", com nome acessível
-`Ler o livro: <título>`) que abre o livro em nova guia. É o destino do botão **"Ler meus livros"**
-do topo e da aba **Livros** do cabeçalho.
+Arquivo: `src/pages/livros.tsx`. Apresenta os **três livros** de `profileBooks`, cada um com
+**capa**, título, descrição, selo "Leitura digital" e um **CTA próprio** ("Ler o livro", com nome
+acessível `Ler o livro: <título>`) que abre o livro em nova guia. É o destino do botão
+**"Ler meus livros"** do topo e da aba **Livros** do cabeçalho.
 
 ### 2.4 Destinos externos e mídia
 
 - **Livro 01 —** *Desvendando o Mundo da Análise de Dados:* https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/
 - **Livro 02 —** *A Revolução dos Dados na Era da IA:* https://greeneyester-maker.github.io/revolucao-dos-dados/#/
+- **Livro 03 —** *O Mundo Real das Análises de Dados:* https://greeneyester-maker.github.io/o-mundo-real-das-analises-de-dados/
+- **Painel Nutri Global Brasil:** https://greeneyester-maker.github.io/nutri-global-brasil/
+- **Painel Volt Motors Brasil:** https://greeneyester-maker.github.io/volt-motors-brasil/
+- **Painel Petro Via Brasil:** https://greeneyester-maker.github.io/petro-via-brasil/
 - **E-mail:** jose.a.cabral@hotmail.com
 - **LinkedIn:** https://www.linkedin.com/in/jos%C3%A9-cabral-81721a8a
-- **Áudio:** `public/media/perfil-jose-cabral.m4a` (arquivo local, ~17 MB, reprodução nativa).
-- **Fotografia:** `public/media/jose-cabral.webp` (arquivo local).
+- **Áudio:** `public/media/perfil-jose-cabral.m4a` (arquivo local, reprodução nativa).
+- **Fotografia:** `public/media/jose-cabral-640.webp` (arquivo local).
+- **Imagem "Autor e 3 livros":** `public/media/livros-autor.jpg` — é a única imagem da seção
+  Perfil (o retrato sozinho foi removido a pedido do autor).
 
-Livros e LinkedIn abrem em nova guia com `target="_blank"` e `rel="noopener noreferrer"`. E-mail
-utiliza `mailto:`. Nenhuma mídia depende de CDN externo: os caminhos usam `import.meta.env.BASE_URL`,
-que acompanha o `base` do Vite. Os dois livros estão em `profileBooks` (`src/lib/profile.ts`) e
-aparecem no botão do cabeçalho, nos botões do topo e na seção de formação.
+Livros, painéis e LinkedIn abrem em nova guia com `target="_blank"` e `rel="noopener noreferrer"`.
+E-mail utiliza `mailto:`. Nenhuma mídia depende de CDN externo: os caminhos usam
+`import.meta.env.BASE_URL`, que acompanha o `base` do Vite. Os três livros estão em `profileBooks`
+(`src/lib/profile.ts`) e aparecem no botão do cabeçalho, nos botões do topo e na seção de
+formação.
 
 ### 2.5 Rotas diretas e página 404
 
@@ -131,18 +148,28 @@ funcionaria entrando pela home.
 ```text
 index.html                  # documento base (meta, OG, fonte, favicon, #root)
 src/main.tsx                # entrada: BrowserRouter com basename do base do Vite
-src/App.tsx                 # rotas: /, /analises, * (404)
+src/App.tsx                 # rotas: /, /analises, /livros, * (404)
 src/pages/home.tsx          # página de perfil
-src/pages/analises.tsx      # página dos cases
+src/pages/analises.tsx      # página dos cases (3 cards + links dos painéis)
+src/pages/livros.tsx        # página dos 3 livros
 src/lib/profile.ts          # conteúdo do perfil (browser-safe, sem banco nem credenciais)
-src/lib/executive-analysis.ts # dados, métricas e cenários dos cinco cases
+src/lib/executive-analysis.ts # dados, métricas e cenários dos cinco cases (legado, coberto por testes)
 src/lib/power-query-examples.ts # snippets M demonstrativos
 src/components/             # componentes de conteúdo + controles UI utilizados
-    charts/                 # kit de gráficos SVG dos cases (barras, ponte, tooltip, tabela)
-public/                     # favicon, robots.txt, sitemap.xml, media/
-exemplos/                   # CSV + SQL + M de cada case
-scripts/preparar-paginas.mjs # 404.html + analises/index.html no build
+    charts/                 # kit de gráficos SVG dos cases legados (barras, ponte, tooltip, tabela)
+public/
+    media/                  # foto, áudio e capas dos livros
+    casos/                  # fontes dos 3 painéis publicados:
+                            #   nutri-global-brasil/, volt-motors-brasil/, ipiranga-torre/ (Petro Via)
+                            #   + apple-skin.css compartilhado
+exemplos/                   # CSV + SQL + M de cada case demonstrativo
+scripts/
+    preparar-paginas.mjs    # 404.html + analises/index.html + livros/index.html no build
+    aplicar-apple-skin.mjs  # pele Apple nos painéis (idempotente)
+    aplicar-tabler-skin.mjs # skin Tabler nos painéis (idempotente; aceita --file/--skin)
+    otimizar-imagens.mjs    # otimização de public/media/
 .github/workflows/deploy.yml # build + deploy no GitHub Pages
+SESSAO-2026-12-14.md        # registro da sessão de trabalho
 ```
 
 - **Roteamento:** React Router 7 (`BrowserRouter`), com `basename` derivado de `import.meta.env.BASE_URL`.
@@ -187,10 +214,18 @@ react-day-picker, zod e os mais de 40 componentes `ui/` sem uso. O módulo legad
   Rode antes de publicar ao trocar imagens.
 - `scripts/preparar-paginas.mjs`: materializa `404.html` (com `noindex`), `analises/index.html` e
   `livros/index.html` com o canonical de cada rota.
-- `scripts/aplicar-apple-skin.mjs`: aplica a pele Apple (skill apple-dashboard) nos quatro painéis de
-  `public/casos/` (`ipiranga-torre`, `ipiranga-guia`, `nestle-brasil`, `valenza-alimentos`), via
+- `scripts/aplicar-apple-skin.mjs`: aplica a pele Apple (skill apple-dashboard) nos painéis de
+  `public/casos/` (`ipiranga-torre`, `ipiranga-guia`, `nutri-global-brasil`), via
   `public/casos/apple-skin.css`. Idempotente: rodar de novo não altera nada. Cores de status
-  (sucesso/atenção/erro) são preservadas; só a pele de marca troca.
+  (sucesso/atenção/erro) são preservadas; só a pele de marca troca. **Regra de ouro:** só valores
+  literais — `var(--apple-*)` quebraria atributos SVG e o JSON do tema Power Bi (travado por
+  `src/test/paineis-skin.test.ts`).
+- `scripts/aplicar-tabler-skin.mjs`: aplica a **skin Tabler** (layout limpo de dashboard) nos
+  painéis publicados. 100% CSS — injeta `<style id="tabler-skin">` antes de `</head>` e nenhum
+  HTML/JS é alterado (risco funcional zero). Acento esmeralda do site, raios 8px (cards) / 6px
+  (controles), tabelas compactas, hairlines. Aceita `--file <caminho.html> --skin <nome>` para
+  skinar arquivos fora de `public/casos/` (ex.: repo de referência do Petro Via). Idempotente por
+  marcador.
 
 ## 5. Casos, fórmulas e auditoria
 
@@ -290,9 +325,10 @@ inspecionar computador e celular sem cortes, conferir títulos e descrições.
 | Alteração desejada | Onde atualizar |
 | --- | --- |
 | E-mail e LinkedIn | `contact` em `src/lib/profile.ts` |
-| Endereço, título e descrição do livro | `profileBook` em `src/lib/profile.ts` |
+| Endereço, título e descrição do livro | `profileBooks` em `src/lib/profile.ts` |
 | Destino, título e origem do áudio | `profileAudio` em `src/lib/profile.ts` |
 | Caminhos de mídia | `profilePhoto`/`profileAudio` e `public/media/` |
+| Imagem "Autor e 3 livros" da home | `public/media/livros-autor.jpg` + import em `src/pages/home.tsx` |
 | Números de impacto | `impact` em `src/lib/profile.ts` |
 | Empresas, cargos, períodos e badges | `careerTimeline` em `src/lib/profile.ts` |
 | Definições de siglas | `glossary` em `src/lib/profile.ts` |
@@ -301,11 +337,13 @@ inspecionar computador e celular sem cortes, conferir títulos e descrições.
 | Ferramentas e KPIs | `technologies` e `kpiGroups` |
 | Formação, frases iniciais e parte da biografia | `src/pages/home.tsx` |
 | Livros (títulos, links, capas, CTAs) | `profileBooks` em `src/lib/profile.ts` |
-| Capas dos livros | `public/media/livro-01.jpg` e `public/media/livro-02.jpg` |
-| Cinco cases atuais | `src/lib/executive-analysis.ts` |
+| Capas dos livros | `public/media/livro-01.jpg`, `livro-02.jpg`, `livro-03.jpg` |
+| Cards e aviso da `/analises` | `src/pages/analises.tsx` |
+| Cinco cases legados (dados) | `src/lib/executive-analysis.ts` |
 | Exemplos em M | `src/lib/power-query-examples.ts` |
 | Cores, estilos, espaçamentos e temas | `src/styles.css` |
 | Título e descrição das páginas | `usePageMeta` em cada página |
+| Conteúdo/estilo dos painéis publicados | HTML do painel no repo dele (fonte em `public/casos/` ou no repo de referência `ipiranga-torre-controle-sop`) + `scripts/aplicar-tabler-skin.mjs` |
 
 Ao atualizar um valor ou regra, atualize também seu teste. **Textos devem usar valores derivados
 das linhas-fonte**, nunca números literais: os testes de auditoria comparam SQL, M e CSV com o
@@ -321,12 +359,20 @@ o teste de sincronia falha se código e arquivos divergirem.
 | `src/test/executive-analysis.test.ts` | Estoque, custos de cenários, ponte preço/mix/volume, padronização de serviço, ROI/cesta, CAC/ROAS e CSVs |
 | `src/test/formula-audit.test.ts` | Sincronia `exemplos/` ↔ código; SQL de cada case executado no sql.js contra os CSVs; M validado pelo parser do Power Query |
 | `src/test/career.test.ts` | Períodos e fatos selecionados da trajetória |
-| `src/test/profile-contact.test.ts` | Destinos oficiais de contato, livro e mídia local |
-| `src/test/app.test.tsx` | Renderização das rotas `/`, `/analises` e 404 |
+| `src/test/profile-contact.test.ts` | Destinos oficiais de contato, livros e mídia local |
+| `src/test/app.test.tsx` | Renderização das rotas `/`, `/analises`, `/livros` e 404 |
+| `src/test/dashboard.test.tsx` | Shell dos dashboards: abas com `role="tab"`, KPIs com sinal explícito, estado vazio sem NaN, gráficos |
+| `src/test/head.test.ts` | Metadados do documento base |
+| `src/test/paineis-skin.test.ts` | Trava de regressão das skins: sem `var(--apple-*)`, skin carregada uma vez por painel, tema Power BI intacto |
+
+Total: **8 arquivos, 81 testes** — todos verdes (dezembro/2026).
 
 ## 11. Design e acessibilidade
 
 - Direção visual limpa, inspirada na Apple, com Manrope, espaço em branco e acento esmeralda.
+- **Painéis publicados**: skin Tabler (layout limpo de dashboard) — cards flat com hairline,
+  raios 8px/6px, tabelas compactas, aplicada 100% via CSS (`scripts/aplicar-tabler-skin.mjs`),
+  com o mesmo acento esmeralda para coesão com o site.
 - Cores e papéis semânticos centralizados em `src/styles.css` (modo claro e escuro definidos;
   não há alternador de tema acionável).
 - Controles usam os componentes compartilhados (`Button`, `Tabs`, `Slider`, `Popover`).
@@ -373,30 +419,29 @@ prioridade.
 ```text
 jose-cabral/
   .github/workflows/deploy.yml
-  .gitignore
-  .prettierignore
-  .prettierrc
-  eslint.config.js
-  index.html
-  package.json
-  package-lock.json
-  README.md
-  LEIA-ME-PRIMEIRO.md
-  DOCUMENTACAO.md
-  roadmap.md
-  AUDITORIA-CASES.md
-  tsconfig.json
-  vite.config.ts
-  vitest.config.ts
-  scripts/preparar-paginas.mjs
+  .gitignore, .prettierignore, .prettierrc, eslint.config.js
+  index.html, package.json, package-lock.json
+  README.md, LEIA-ME-PRIMEIRO.md, DOCUMENTACAO.md, roadmap.md, AUDITORIA-CASES.md
+  SESSAO-2026-12-14.md        # registro da sessão de trabalho
+  REVISAO-SITE-E-ANALISES.md  # revisão de recrutabilidade e coerência com os livros
+  tsconfig.json, vite.config.ts, vitest.config.ts
+  scripts/preparar-paginas.mjs, aplicar-apple-skin.mjs, aplicar-tabler-skin.mjs, otimizar-imagens.mjs
   exemplos/{comercial,pricing,servico,categoria,digital}/{consulta.sql,power-query.m,LEIA-ME.md,*.csv}
-  public/{favicon.ico,robots.txt,sitemap.xml,media/{jose-cabral.webp,perfil-jose-cabral.m4a,livro-01.jpg,livro-02.jpg}}
+  public/
+    favicon.ico, robots.txt, sitemap.xml
+    media/{jose-cabral-640.webp,perfil-jose-cabral.m4a,livro-01.jpg,livro-02.jpg,livro-03.jpg,livros-autor.jpg}
+    casos/apple-skin.css
+    casos/nutri-global-brasil/{index.html,publicar-nutri-global-brasil.bat,...}
+    casos/volt-motors-brasil/index.html
+    casos/ipiranga-torre/index.html
   src/
     App.tsx, main.tsx, styles.css
     lib/{profile.ts,executive-analysis.ts,power-query-examples.ts,utils.ts,use-page-meta.ts}
     components/{term-note.tsx,career-timeline.tsx,discipline-overview.tsx,analysis-portfolio.tsx}
-    components/charts/{index.ts,chart-utils.ts,chart-frame.tsx,bar-grouped.tsx,effect-bridge.tsx}
+    components/charts/{index.ts,chart-utils.ts,chart-frame.tsx,bar-grouped.tsx,effect-bridge.tsx,use-measure.ts}
+    components/dashboard/{kpi-card.tsx,segmented.tsx,filter-bar.tsx,widget-card.tsx}
     components/ui/{button.tsx,badge.tsx,tabs.tsx,slider.tsx,popover.tsx}
     pages/{home.tsx,analises.tsx,livros.tsx,not-found.tsx}
-    test/{setup.ts,app.test.tsx,career.test.ts,executive-analysis.test.ts,formula-audit.test.ts,profile-contact.test.ts}
+    test/{setup.ts,app.test.tsx,career.test.ts,executive-analysis.test.ts,formula-audit.test.ts,
+         profile-contact.test.ts,dashboard.test.tsx,head.test.ts,paineis-skin.test.ts}
 ```

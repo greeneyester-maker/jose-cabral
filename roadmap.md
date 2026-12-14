@@ -41,3 +41,33 @@
 - [ ] Cases novos: diagnóstico de queda de vendas e market share/distribuição.
 - [ ] Seção "Como eu encaro um teste prático" (5 passos) na página de análises.
 - [ ] Verificar o site publicado: `/`, `/analises/`, áudio, foto, livro, LinkedIn,CSV e links.
+
+## Sessões de 12–14/12/2026 (painéis renomeados, casos simplificados, skin Tabler)
+
+- [x] Remover o card "Guia de leitura" da `/analises`.
+- [x] Renomear painel Nestlé → **Nutri Global Brasil** (pasta, testes, script e painel publicado).
+- [x] Renomear painel BYD → **Volt Motors Brasil**; publicar o painel no repo `volt-motors-brasil`
+      (GitHub Pages + workflow Static HTML) e trazer a fonte para `public/casos/`.
+- [x] Renomear painel Ipiranga → **Petro Via Brasil** (card e painel publicado).
+- [x] Aposentar os painéis Ipiranga de `public/casos/` (cópias locais viram aviso+redirecionamento);
+      fonte de verdade do Petro Via passa a ser o repo de referência `ipiranga-torre-controle-sop`.
+- [x] Corrigir encoding UTF-16→UTF-8 do painel Nutri (restaurado do git) e o mojibake do Petro Via.
+- [x] Remover da `/analises` os 5 cases detalhados (`AnalysisPortfolio`), o card placeholder e a
+      seção "Inteligência Comercial Integrada"; página fica com 3 cards full-width, mobile-first.
+- [x] Aviso "Ambiente de demonstração" reescrito: painéis "construídos utilizando AI - Open Code".
+- [x] Remover toda menção a "processo seletivo" do site.
+- [x] **Skin Tabler nos 3 painéis publicados** (Nutri, Volt, Petro Via): cards flat com hairline,
+      raios 8px/6px, tabelas compactas, abas/limpas, acento esmeralda do site — via
+      `scripts/aplicar-tabler-skin.mjs` (100% CSS, idempotente, zero quebra funcional verificada).
+- [x] Cards da `/analises` redesenhados em estilo dashboard limpo (icon tile, badges, meta row).
+- [x] Capa do Livro 1 trocada pela capa oficial limpa (a publicada era a foto do autor — erro de
+      sessão anterior); home/Perfil passa a exibir apenas a imagem "Autor e 3 livros".
+- [x] Livro 3 ("O Mundo Real das Análises de Dados") incluído no `/livros` com capa em alta.
+- [x] Sessão registrada em `SESSAO-2026-12-14.md`.
+- [x] Revisão de recrutabilidade/coerência com os livros em `REVISAO-SITE-E-ANALISES.md`.
+- [ ] **Novo painel unificado** (Saúde Comercial + Pricing + Serviço + Trade em uma visão só) —
+      pendente de decisão de escopo com o autor.
+- [ ] Casos novos: diagnóstico de queda de vendas e market share/distribuição.
+- [ ] Seção "Como eu encaro um teste prático" (5 passos) na página de análises.
+- [ ] Verificar o site publicado: `/`, `/analises/`, áudio, foto, livro, LinkedIn, CSV e links.
+- [ ] Commit pendente no repo do livro 3: `publicar-l3.bat` modificado.
