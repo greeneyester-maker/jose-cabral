@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-cd /d "C:\Users\Note HP\OneDrive\Documents\jose-cabral\"
+cd /d "C:\Users\Note HP\OneDrive\Documents\Meus Projetos\01-Portfolio\"
 echo Publicando PORTFOLIO (jose-cabral)...
 git config user.name "Jose Cabral"
 git config user.email "jose.a.cabral@hotmail.com"
