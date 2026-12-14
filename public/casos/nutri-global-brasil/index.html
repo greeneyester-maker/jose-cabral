@@ -446,9 +446,75 @@ body, .font-sans {
  .info-btn { color: #64748b; }
  .info-btn:hover { color: #0f766e; }
 </style>
+
+  <style id="nutri-sidebar-skin">
+  /* Layout Volt-like (cirurgia 14/12/2026): sidebar de abas + topo compacto. JS intacto. */
+  .nutri-shell { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; }
+  .nutri-sidebar { display: none; }
+  @media (min-width: 1024px) {
+    .nutri-shell { grid-template-columns: 248px minmax(0, 1fr); }
+    .nutri-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #ffffff; border-right: 1px solid #d8d8dc; padding: 16px 12px; }
+  }
+  .nutri-sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 12px; border-bottom: 1px solid #f1f5f9; margin-bottom: 10px; }
+  .nutri-sidebar-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; font-size: 10.5px; color: #6e6e73; line-height: 1.7; }
+  /* itens de navegação (sobrepõem o estilo underline do tabler-skin) */
+  .nutri-sidebar .tab-btn { display: block; width: 100%; text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 500; color: #6e6e73; border-bottom: 2.5px solid transparent; border-radius: 6px; white-space: normal; line-height: 1.35; }
+  .nutri-sidebar .tab-btn:hover { color: #0f172a; background-color: #f1f5f9; }
+  .nutri-sidebar .tab-btn.active { color: #0f766e; background-color: #e7f4f1; font-weight: 600; border-bottom-color: transparent; }
+  /* mobile: sidebar vira barra horizontal de abas */
+  @media (max-width: 1023px) {
+    .nutri-sidebar { display: block; background: #ffffff; border-bottom: 1px solid #d8d8dc; padding: 8px 10px; }
+    .nutri-sidebar-brand, .nutri-sidebar-foot { display: none; }
+    .nutri-sidebar-nav { flex-direction: row !important; overflow-x: auto; gap: 6px; }
+    .nutri-sidebar .tab-btn { width: auto; white-space: nowrap; border-radius: 99px; padding: 7px 12px; font-size: 11.5px; border-bottom: 2.5px solid transparent; }
+    .nutri-sidebar .tab-btn.active { border-bottom-color: #0f766e; }
+  }
+  </style>
 </head>
 
 <body class="min-h-screen flex flex-col">
+    <div class="nutri-shell">
+    <aside class="nutri-sidebar" aria-label="Navegação do painel">
+      <div class="nutri-sidebar-brand">
+        <div class="w-9 h-9 rounded-lg bg-[#115e59] flex items-center justify-center flex-shrink-0"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 18C6.5 21.5 10.5 23 14 23C17.5 23 21.5 21.5 24 18" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M7 15.5C9 17.8 11.5 18.8 14 18.8C16.5 18.8 19 17.8 21 15.5" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10.5" cy="11" r="2.2" fill="#FFFFFF"/>
+              <circle cx="17.5" cy="11" r="2.2" fill="#FFFFFF"/>
+              <path d="M14 6.5L15.4 9.2H12.6L14 6.5Z" fill="#93C5FD"/>
+            </svg></div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#0f766e] leading-tight">NUTRI BRASIL • SUPPLY CHAIN</div>
+          <div class="text-[13px] font-bold text-[#115e59] leading-tight truncate">Torre de Controle DSP</div>
+        </div>
+      </div>
+      <nav class="nutri-sidebar-nav" class="flex overflow-x-auto -mb-px gap-1 border-t border-slate-100" aria-label="Abas do Painel Executivo">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          1. Torre de Controle S&amp;OP (WOR/MOR)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tabCdi">
+          2. Commercial Demand Intelligence
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          3. Demand Planning &amp; FVA
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          4. Supply &amp; Production
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab4">
+          5. Distribuição, DRP &amp; Customer Service
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab5">
+          6. Governança, Arquitetura &amp; Modelagem
+        </button>
+      
+      <div class="nutri-sidebar-foot">
+        <div>Base: Star Schema v3 (8 SKUs)</div>
+        <div>Período: Mai/26 – Dez/26</div>
+        <div>Ritos: WOR · MOR · S&OP</div>
+      </div>
+    </aside>
+    <div class="nutri-main min-w-0 flex flex-col">
 
   <!-- ============================================================================
        1. CABEÇALHO EXECUTIVO CORPORATIVO (OTIMIZADO PARA MOBILE & GOOGLE SITES)
@@ -458,7 +524,7 @@ body, .font-sans {
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Bloco Superior: Identidade Nutri + Botão Download + Botão Retrátil Filtros -->
-      <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
         <!-- Identidade Institucional Nutri Global Brasil -->
         <div class="flex items-start sm:items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-[#115e59] flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">
@@ -531,9 +597,9 @@ body, .font-sans {
       </div>
 
       <!-- Sessão Retrátil: FILTROS GLOBAIS (#filter-panel) -->
-      <div id="filter-panel" class="hidden pb-3 pt-2.5 border-t border-slate-100 filter-panel-animate">
-        <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 sm:p-3.5">
-          <div class="flex items-center justify-between mb-2.5">
+      <div id="filter-panel" class="pb-2 pt-2 border-t border-slate-100 filter-panel-animate">
+        <div class="bg-slate-50 border border-slate-200/90 rounded-lg p-2 sm:p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#115e59]">
               <svg class="w-3.5 h-3.5 text-[#0f766e]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
@@ -548,7 +614,7 @@ body, .font-sans {
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
             <!-- Filtro 1: Categoria -->
-            <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5 shadow-2xs">
               <label for="filterCategoria" class="text-xs font-medium text-slate-500 whitespace-nowrap">Categoria:</label>
               <select id="filterCategoria" class="text-xs font-bold text-[#115e59] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
                 <option value="ALL">Todas as Categorias (4)</option>
@@ -560,7 +626,7 @@ body, .font-sans {
             </div>
 
             <!-- Filtro 2: Região / CD -->
-            <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5 shadow-2xs">
               <label for="filterRegiao" class="text-xs font-medium text-slate-500 whitespace-nowrap">Região / CD:</label>
               <select id="filterRegiao" class="text-xs font-bold text-[#115e59] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
                 <option value="ALL">Brasil Completo (3 CDs / 3 Plantas)</option>
@@ -571,7 +637,7 @@ body, .font-sans {
             </div>
 
             <!-- Filtro 3: Horizonte Histórico -->
-            <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5 shadow-2xs">
               <label for="filterPeriodo" class="text-xs font-medium text-slate-500 whitespace-nowrap">Horizonte Histórico:</label>
               <select id="filterPeriodo" class="text-xs font-bold text-[#115e59] bg-transparent focus:outline-none cursor-pointer w-full text-right sm:text-left">
                 <option value="6M">6 Meses (Mai/26 – Out/26)</option>
@@ -584,7 +650,7 @@ body, .font-sans {
       </div>
 
       <!-- Linha de Status de Reconciliação -->
-      <div class="py-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="py-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <div id="filterStatusBadge" class="tabular-nums">
           Analisando <strong class="text-[#115e59]">8 SKUs</strong> • <strong class="text-[#115e59]">144</strong> registros históricos de demanda
         </div>
@@ -598,27 +664,7 @@ body, .font-sans {
         </div>
       </div>
 
-      <!-- Navegação das 5 Abas -->
-      <nav class="flex overflow-x-auto -mb-px gap-1 border-t border-slate-100" aria-label="Abas do Painel Executivo">
-        <button type="button" class="tab-btn active" data-tab="tab1">
-          1. Torre de Controle S&amp;OP (WOR/MOR)
-        </button>
-        <button type="button" class="tab-btn" data-tab="tabCdi">
-          2. Commercial Demand Intelligence
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab2">
-          3. Demand Planning &amp; FVA
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab3">
-          4. Supply &amp; Production
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab4">
-          5. Distribuição, DRP &amp; Customer Service
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab5">
-          6. Governança, Arquitetura &amp; Modelagem
-        </button>
-      </nav>
+      
     </div>
   </header>
 
@@ -1370,6 +1416,8 @@ body, .font-sans {
     </section>
 
   </main>
+    </div>
+    </div>
 
   <!-- ============================================================================
        3. RODAPÉ INSTITUCIONAL
