@@ -68,10 +68,35 @@ const NUTRI = BASE + `
  .info-btn:hover { color: ${ACCENT}; }
 `;
 
+// Painel Volt Motors (tema claro, CSS próprio): cards flat, raios curtos,
+// nav item ativo em esmeralda, tabelas compactas.
+const VOLT = `
+ /* ${MARCADOR} — layout limpo estilo Tabler; cores semânticas preservadas. */
+ /* Superfícies flat: hairline carrega a separção */
+ .kpi-card, .panel, .scen-card, .stats-strip {
+   border-radius: 8px !important;
+   box-shadow: 0 1px 2px rgba(15, 23, 42, .04) !important;
+ }
+ .kpi-card::before { width: 3px !important; }
+ .kpi-val { font-weight: 700 !important; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+ /* Controles com raio curto (Tabler) */
+ .nav-btn, .btn-export, .btn-reset, .toggle-btn, select, .brand-badge, .scen-card { border-radius: 6px !important; }
+ .brand-badge { border-radius: 8px !important; }
+ select { border-radius: 6px !important; }
+ /* Tabelas compactas: header micro, rows hairline, hover sutil */
+ th { font-size: 9.5px !important; letter-spacing: .07em !important; padding: 7px 10px !important; }
+ td { padding: 7px 10px !important; }
+ tbody tr:hover td { background: ${CANVAS} !important; }
+ /* Densidade entre blocos */
+ .tab-pane { gap: 16px !important; }
+ /* Nav item ativo: esmeralda (já suave) — reforça o peso da borda */
+ .nav-btn.active { border-color: ${ACCENT} !important; }
+`;
+
 const PAINEIS = {
   "nutri-global-brasil": NUTRI,
-  // "volt-motors-brasil": ... (tema escuro, depois)
-  // "petro-via-brasil": ... (depois)
+  "volt-motors-brasil": VOLT,
+  // "ipiranga-torre": ... (depois — publicado do repo de referência)
 };
 
 const args = process.argv.slice(2);
