@@ -16,3 +16,5 @@ dist-ssr
 .idea
 .DS_Store
 *.local
+# Pastas de referência (mantidas fora do versionamento após reorganização de 14/12/2026)
+jose-cabral-projetos-referencia/

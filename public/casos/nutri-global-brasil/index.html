@@ -470,6 +470,11 @@ body, .font-sans {
     .nutri-sidebar .tab-btn.active { border-bottom-color: #0f766e; }
   }
   </style>
+
+  <style id="nutri-topo-v2">
+  /* nutri-topo-v2 (14/12/2026): botão Baixar Dados na sidebar */
+  .nutri-download { margin-bottom: 10px; }
+  </style>
 </head>
 
 <body class="min-h-screen flex flex-col">
@@ -488,6 +493,13 @@ body, .font-sans {
           <div class="text-[13px] font-bold text-[#115e59] leading-tight truncate">Torre de Controle DSP</div>
         </div>
       </div>
+      <button id="btnOpenExportModal" type="button"
+            class="nutri-download inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-[#115e59] hover:bg-[#115e59] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4 text-[#60A5FA] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            <span>Baixar Dados</span>
+          </button>
       <nav class="nutri-sidebar-nav" class="flex overflow-x-auto -mb-px gap-1 border-t border-slate-100" aria-label="Abas do Painel Executivo">
         <button type="button" class="tab-btn active" data-tab="tab1">
           1. Torre de Controle S&amp;OP (WOR/MOR)
@@ -557,46 +569,10 @@ body, .font-sans {
           </div>
         </div>
 
-        <!-- Coluna de Ações: Botão Baixar Pacote + Botão Esconder/Mostrar Filtros Globais LOGO ABAIXO -->
-        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2">
-          <!-- 1. Botão Principal de Exportação -->
-          <button id="btnOpenExportModal" type="button"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#115e59] hover:bg-[#115e59] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
-            <svg class="w-4 h-4 text-[#60A5FA] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-            </svg>
-            <span>Baixar Pacote Projeto (CSVs + Power BI + Docs)</span>
-          </button>
-
-          <!-- 2. Botão Destacado para Expandir / Recolher os Filtros Globais -->
-          <button id="btnToggleFilters" type="button" aria-expanded="false" aria-controls="filter-panel"
-            class="inline-flex items-center justify-between sm:justify-center gap-2.5 px-4 py-2.5 rounded-xl border-2 border-[#0f766e]/30 bg-[#e7f4f1]/80 hover:bg-[#e7f4f1] hover:border-[#0f766e] text-[#115e59] text-xs sm:text-sm font-bold transition cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0f766e] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
-              </svg>
-              <span id="toggleFilterText">Mostrar Filtros Globais</span>
-            </span>
-
-            <span class="inline-flex items-center gap-1.5">
-              <span id="activeFilterBadge"
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-[#115e59] border border-[#0f766e]/30 shadow-2xs">
-                Todos os dados
-              </span>
-              <!-- Seta para baixo (quando recolhido) -->
-              <svg id="chevronDownIcon" class="w-4 h-4 text-[#0f766e] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-              <!-- Seta para cima (quando expandido) -->
-              <svg id="chevronUpIcon" class="w-4 h-4 text-[#0f766e] flex-shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
-              </svg>
-            </span>
-          </button>
-        </div>
+        
       </div>
 
-      <!-- Sessão Retrátil: FILTROS GLOBAIS (#filter-panel) -->
+      <!-- Filtros (sempre visíveis) -->
       <div id="filter-panel" class="pb-2 pt-2 border-t border-slate-100 filter-panel-animate">
         <div class="bg-slate-50 border border-slate-200/90 rounded-lg p-2 sm:p-2.5">
           <div class="flex items-center justify-between mb-1.5">
@@ -604,7 +580,7 @@ body, .font-sans {
               <svg class="w-3.5 h-3.5 text-[#0f766e]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
               </svg>
-              FILTROS GLOBAIS:
+              Filtros
             </span>
             <button id="btnResetFilters" type="button"
               class="text-xs font-bold text-[#0f766e] hover:text-[#115e59] hover:underline cursor-pointer">
@@ -2079,7 +2055,7 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
       regiao: "ALL",
       periodo: "6M",
       // Mobile (< 768px) inicia recolhido automaticamente; Desktop (>= 768px) inicia expandido
-      filtersCollapsed: window.innerWidth < 768,
+      filtersCollapsed: false,
       activeTab: "tab1",
       simSku: "SKU-NES-001",
       simCd: "CD-JAB",
@@ -2087,29 +2063,14 @@ CD-GRA,CD Gravataí-RS,CD,Gravataí,RS,Sul`,
     };
 
     function applyFilterPanelState() {
+      // Toggle removido (14/12/2026): filtros sempre visíveis.
       const panel = document.getElementById("filter-panel");
-      const btn = document.getElementById("btnToggleFilters");
-      const textEl = document.getElementById("toggleFilterText");
-      const downIcon = document.getElementById("chevronDownIcon");
-      const upIcon = document.getElementById("chevronUpIcon");
-
-      if (state.filtersCollapsed) {
-        panel.classList.add("hidden");
-        btn.setAttribute("aria-expanded", "false");
-        textEl.textContent = "Mostrar Filtros Globais";
-        downIcon.classList.remove("hidden");
-        upIcon.classList.add("hidden");
-      } else {
-        panel.classList.remove("hidden");
-        btn.setAttribute("aria-expanded", "true");
-        textEl.textContent = "Esconder Filtros Globais";
-        downIcon.classList.add("hidden");
-        upIcon.classList.remove("hidden");
-      }
+      if (panel) panel.classList.remove("hidden");
     }
 
     function updateActiveFilterBadge() {
       const badge = document.getElementById("activeFilterBadge");
+      if (!badge) return;
       const parts = [];
 
       if (state.categoria !== "ALL") {
@@ -3784,11 +3745,7 @@ ${DAX_MEASURES_TEXT}
     function initApp() {
       // 1. Inicializa estado retrátil dos Filtros Globais (recolhido em mobile < 768px, expandido em desktop)
       applyFilterPanelState();
-      document.getElementById("btnToggleFilters").addEventListener("click", () => {
-        state.filtersCollapsed = !state.filtersCollapsed;
-        applyFilterPanelState();
-      });
-
+      
       // 2. Popula seletor de SKU no simulador DRP
       const simSkuSel = document.getElementById("simSkuSelect");
       simSkuSel.innerHTML = DB.produtos.map(p => `<option value="${p.SKU_ID}">${p.SKU_ID} — ${p.Nome_Produto}</option>`).join("");
