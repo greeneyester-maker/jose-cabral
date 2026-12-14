@@ -65,6 +65,9 @@
 - [x] Livro 3 ("O Mundo Real das Análises de Dados") incluído no `/livros` com capa em alta.
 - [x] Sessão registrada em `SESSAO-2026-12-14.md`.
 - [x] Revisão de recrutabilidade/coerência com os livros em `REVISAO-SITE-E-ANALISES.md`.
+- [x] **Topo do painel Nutri Global no padrão Volt** (sidebar com as 6 abas + topo compacto) —
+      cirurgia estrutural, JS intacto, publicado e verificado no ar.
+- [x] Quick wins SEO: JSON-LD com os 3 livros + `sameAs` do L3; sitemap com `<lastmod>`.
 - [ ] **Novo painel unificado** (Saúde Comercial + Pricing + Serviço + Trade em uma visão só) —
       pendente de decisão de escopo com o autor.
 - [ ] Casos novos: diagnóstico de queda de vendas e market share/distribuição.
