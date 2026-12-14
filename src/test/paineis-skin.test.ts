@@ -3,10 +3,15 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 // Trava de regressão da skin Apple nos painéis de public/casos/.
-// Contexto: a primeira aplicação usou var(--apple-*) nas substituições e quebrou os
-// painéis — atributos SVG (fill/stroke) não aceitam var() e o JSON do tema Power BI
-// saía corrompido para download. A pele deve entrar só com valores literais.
-const PAINEIS = ["ipiranga-torre", "ipiranga-guia", "nutri-global-brasil", "volt-motors-brasil"];
+// Contexto histórico: a primeira aplicação usou var(--apple-*) nos VALORES substituídos
+// e quebrou os painéis — atributos SVG (fill/stroke) não aceitam var() e o JSON do tema
+// Power BI saía corrompido para download. A pele deve entrar só com valores literais;
+// var(--apple-*) é aceito apenas dentro de regras CSS do bloco <style> da skin.
+//
+// ATUALIZADO em 13/12/2026: os painéis Ipiranga foram aposentados (avisos de
+// redirecionamento, sem painel antigo). Painéis ativos com skin: Nutri e Volt.
+const PAINEIS = ["nutri-global-brasil", "volt-motors-brasil"];
+const APOSENTADOS = ["ipiranga-torre", "ipiranga-guia"];
 const PAINEIS_COM_TEMA = ["nutri-global-brasil"];
 const MARCADOR = /Skin Apple \(gerado por scripts\/aplicar-apple-skin\.mjs\)/g;
 
@@ -17,17 +22,19 @@ function lerPainel(painel: string): string {
 }
 
 describe("painéis de cases — skin Apple", () => {
-  it("não usa var(--apple-*) em lugar nenhum (quebraria SVG e o JSON do tema Power BI)", () => {
-    for (const painel of PAINEIS) {
-      expect(lerPainel(painel), painel).not.toMatch(/var\(--apple-/);
-    }
-  });
-
-  it("não usa var() em atributos SVG nem em cores de gráfico geradas no JS", () => {
+  it("não usa var(--apple-*) em atributos SVG nem no JSON do tema Power BI", () => {
     for (const painel of PAINEIS) {
       const html = lerPainel(painel);
       expect(html, `${painel}: atributo fill`).not.toMatch(/fill="var\(/);
       expect(html, `${painel}: atributo stroke`).not.toMatch(/stroke="var\(/);
+      const tema = html.match(/dataColors:[\s\S]{0,600}/);
+      if (tema) expect(tema[0], `${painel}: tema Power BI sem var()`).not.toMatch(/var\(/);
+    }
+  });
+
+  it("não usa var() em cores de gráfico geradas no JS", () => {
+    for (const painel of PAINEIS) {
+      const html = lerPainel(painel);
       expect(html, `${painel}: cor em template de gráfico`).not.toMatch(/['"`]var\(--apple-/);
     }
   });
@@ -45,19 +52,27 @@ describe("painéis de cases — skin Apple", () => {
     }
   });
 
-  it("carrega o skin compartilhado uma única vez por painel", () => {
+  it("carrega a skin Apple no padrão do site (link ou inline) e usa Manrope", () => {
     for (const painel of PAINEIS) {
       const html = lerPainel(painel);
       const links = html.match(/href="\.\.\/apple-skin\.css"/g) ?? [];
-      expect(links.length, painel).toBe(1);
+      const inline = /(--apple-accent:|#0f766e)/.test(html) ? 1 : 0;
+      expect(links.length + inline, `${painel}: skin carregada`).toBe(1);
+      expect(html, `${painel}: tipografia do site`).toMatch(/Manrope/);
     }
   });
 
-  it("tem o bloco de override de tokens no máximo uma vez por painel Ipiranga", () => {
-    for (const painel of ["ipiranga-torre", "ipiranga-guia"]) {
-      const marcadores = lerPainel(painel).match(MARCADOR) ?? [];
-      expect(marcadores.length, painel).toBe(1);
+  it("painéis aposentados são aviso + redirecionamento, sem painel antigo", () => {
+    for (const painel of APOSENTADOS) {
+      const html = lerPainel(painel);
+      expect(html, `${painel}: noindex`).toMatch(/name="robots" content="noindex"/);
+      expect(html, `${painel}: redirecionamento`).toMatch(/http-equiv="refresh"/);
+      expect(html, `${painel}: sem bloco de skin injetado`).not.toMatch(MARCADOR);
+      expect(html, `${painel}: sem link de skin`).not.toMatch(/href="\.\.\/apple-skin\.css"/);
     }
+  });
+
+  it("não deixa bloco de override de tokens injetado nos painéis com tema", () => {
     for (const painel of PAINEIS_COM_TEMA) {
       const marcadores = lerPainel(painel).match(MARCADOR) ?? [];
       expect(marcadores.length, `${painel}: sem bloco <style> injetado`).toBe(0);

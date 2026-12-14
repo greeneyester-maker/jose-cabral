@@ -2,25 +2,28 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Volt Motors Brasil — Torre de Controle IBP & Inteligência Comercial</title>
-<style>
-  :root {
-    --bg-main: #090E17;
-    --bg-surface: #111827;
-    --bg-card: #162032;
-    --bg-card-hover: #1D293F;
-    --border-subtle: #24324A;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --volt-red: #E11D48;
-    --volt-cyan: #06B6D4;
-    --volt-emerald: #10B981;
-    --volt-amber: #F59E0B;
-    --volt-indigo: #6366F1;
+<style>:root {
+    --bg-main: #f5f5f7;
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f5f5f7;
+    --border-subtle: #d8d8dc;
+    --text-primary: #1c1c1e;
+    --text-secondary: #6e6e73;
+    --text-muted: #6e6e73;
+    --volt-red: #be123c;
+    --volt-cyan: #0f766e;
+    --volt-emerald: #047857;
+    --volt-amber: #b45309;
+    --volt-indigo: #6366f1;
+    --apple-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .12);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Manrope, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; }
   body { background: var(--bg-main); color: var(--text-primary); display: flex; min-height: 100vh; overflow-x: hidden; }
 
   .sidebar {
@@ -34,8 +37,8 @@
     display: flex; align-items: center; gap: 12px;
   }
   .brand-badge {
-    background: linear-gradient(135deg, var(--volt-red), #9F1239); color: #fff; font-weight: 800;
-    font-size: 14px; letter-spacing: 1px; padding: 8px 10px; border-radius: 8px;
+    background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; font-weight: 800;
+    font-size: 14px; letter-spacing: 1px; padding: 8px 10px; border-radius: 10px;
   }
   .brand-title h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
   .brand-title span { font-size: 11px; color: var(--volt-cyan); font-weight: 600; text-transform: uppercase; }
@@ -43,20 +46,20 @@
   .nav-list { padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .nav-btn {
     background: transparent; border: 1px solid transparent; color: var(--text-secondary);
-    padding: 11px 14px; border-radius: 8px; text-align: left; font-size: 13px; font-weight: 500;
+    padding: 11px 14px; border-radius: 10px; text-align: left; font-size: 13px; font-weight: 500;
     cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.15s;
   }
-  .nav-btn:hover { background: var(--bg-card); color: var(--text-primary); }
+  .nav-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
   .nav-btn.active {
-    background: rgba(6, 182, 212, 0.12); border-color: rgba(6, 182, 212, 0.4);
+    background: rgba(15, 118, 110, 0.10); border-color: rgba(15, 118, 110, 0.35);
     color: var(--text-primary); font-weight: 600;
   }
-  .nav-tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: var(--bg-card); color: var(--volt-cyan); }
+  .nav-tag { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--bg-card-hover); color: var(--volt-cyan); }
 
   .sidebar-footer { padding: 14px 16px; border-top: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-muted); }
   .btn-export {
     width: 100%; margin-top: 8px; padding: 8px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle);
-    color: var(--text-primary); border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    color: var(--text-primary); border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
   .btn-export:hover { border-color: var(--volt-cyan); color: var(--volt-cyan); }
 
@@ -64,14 +67,14 @@
   .main.expanded { margin-left: 0; }
 
   .topbar {
-    background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-subtle);
     padding: 14px 24px; position: sticky; top: 0; z-index: 40;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   }
   .topbar-left { display: flex; align-items: center; gap: 12px; }
   .toggle-btn {
     background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary);
-    padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 14px;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 14px;
   }
   .page-header h2 { font-size: 16px; font-weight: 700; }
   .page-header p { font-size: 11px; color: var(--text-secondary); }
@@ -81,18 +84,18 @@
   .slicer-group label { font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px; }
   select {
     background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-subtle);
-    padding: 6px 10px; border-radius: 6px; font-size: 12px; outline: none; cursor: pointer;
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; outline: none; cursor: pointer;
   }
   select:focus { border-color: var(--volt-cyan); }
   .btn-reset {
-    background: rgba(225, 29, 72, 0.14); border: 1px solid rgba(225, 29, 72, 0.4); color: #FDA4AF;
-    padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; align-self: flex-end;
+    background: rgba(190, 18, 60, 0.06); border: 1px solid rgba(190, 18, 60, 0.25); color: #be123c;
+    padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; align-self: flex-end;
   }
-  .btn-reset:hover { background: rgba(225, 29, 72, 0.25); }
+  .btn-reset:hover { background: rgba(190, 18, 60, 0.12); }
 
   .stats-strip {
-    margin: 18px 24px 0; padding: 12px 16px; background: linear-gradient(90deg, rgba(6,182,212,0.10), rgba(16,185,129,0.08));
-    border: 1px solid rgba(6,182,212,0.3); border-radius: 10px;
+    margin: 18px 24px 0; padding: 12px 16px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 12px; box-shadow: var(--apple-shadow);
     display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; font-size: 12px;
   }
   .stat-pill { display: flex; align-items: center; gap: 6px; }
@@ -105,7 +108,8 @@
 
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
   .kpi-card {
-    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px;
+    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px;
+    box-shadow: var(--apple-shadow);
     display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
   }
   .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--volt-cyan); }
@@ -120,7 +124,8 @@
 
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; }
   .panel {
-    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px;
+    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px;
+    box-shadow: var(--apple-shadow);
     display: flex; flex-direction: column; gap: 12px;
   }
   .panel-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
@@ -130,29 +135,30 @@
   .table-wrap { overflow-x: auto; max-height: 360px; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th {
-    background: #0F172A; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 10px;
+    background: #f5f5f7; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 10px;
     padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0;
   }
-  td { padding: 8px 10px; border-bottom: 1px solid rgba(36, 50, 74, 0.6); color: var(--text-primary); }
-  tr:hover td { background: rgba(6, 182, 212, 0.06); }
-  tr.highlight-volt td { background: rgba(225, 29, 72, 0.14); font-weight: 700; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); }
+  tr:hover td { background: rgba(15, 118, 110, 0.05); }
+  tr.highlight-volt td { background: rgba(190, 18, 60, 0.08); font-weight: 700; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   .center { text-align: center; }
 
   .svg-box { width: 100%; overflow-x: auto; }
   svg { width: 100%; height: auto; display: block; }
   #tooltip {
-    position: fixed; pointer-events: none; background: #090E17; border: 1px solid var(--volt-cyan);
-    color: #fff; padding: 8px 11px; border-radius: 6px; font-size: 11px; z-index: 999;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.6); display: none; line-height: 1.45;
+    position: fixed; pointer-events: none; background: #1c1c1e; border: 1px solid rgba(255,255,255,.12);
+    color: #f5f5f7; padding: 8px 11px; border-radius: 8px; font-size: 11px; z-index: 999;
+    box-shadow: 0 10px 25px rgba(0,0,0,.18); display: none; line-height: 1.45;
   }
 
   .scen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
   .scen-card {
-    background: #0F172A; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px;
+    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px;
+    box-shadow: var(--apple-shadow);
     cursor: pointer; transition: all 0.15s;
   }
-  .scen-card:hover, .scen-card.selected { border-color: var(--volt-cyan); background: rgba(6, 182, 212, 0.08); }
+  .scen-card:hover, .scen-card.selected { border-color: var(--volt-cyan); background: rgba(15, 118, 110, 0.06); }
   .scen-card h4 { font-size: 13px; color: var(--volt-cyan); margin-bottom: 6px; }
   .scen-card p { font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
 
@@ -161,8 +167,7 @@
     .sidebar.open { transform: translateX(0); }
     .main { margin-left: 0; }
     .grid-2 { grid-template-columns: 1fr; }
-  }
-</style>
+  }</style>
 </head>
 <body>
 
@@ -447,7 +452,7 @@ function bindTooltips() {
 
 function renderBarLineSVG(containerId, items, valKey, lineKey, colorBar, colorLine, fmtVal, fmtLine) {
   const el = document.getElementById(containerId);
-  if (!items.length) { el.innerHTML = '<p style="color:#64748B;font-size:12px;">Sem dados para o filtro atual.</p>'; return; }
+  if (!items.length) { el.innerHTML = '<p style="color:#6e6e73;font-size:12px;">Sem dados para o filtro atual.</p>'; return; }
   const W = 620, H = 230, padL = 48, padR = 44, padT = 20, padB = 36;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const maxV = Math.max(...items.map(d => d[valKey]), 1) * 1.15;
@@ -461,11 +466,11 @@ function renderBarLineSVG(containerId, items, valKey, lineKey, colorBar, colorLi
     const h = (d[valKey] / maxV) * plotH;
     const y = padT + plotH - h;
     const isFcst = d.isForecast;
-    const fill = isFcst ? '#F59E0B' : colorBar;
+    const fill = isFcst ? '#b45309' : colorBar;
     const tip = `<strong>${d.label}</strong><br>Volume: ${fmtVal(d[valKey])}${lineKey ? '<br>Indicador: ' + fmtLine(d[lineKey]) : ''}`;
     bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" rx="3" fill="${fill}" opacity="0.9" data-tip="${tip}" />`;
     if (items.length <= 14 || i % 2 === 0) {
-      labels += `<text x="${(x + barW/2).toFixed(1)}" y="${H - 12}" fill="#94A3B8" font-size="9.5" text-anchor="middle">${d.label}</text>`;
+      labels += `<text x="${(x + barW/2).toFixed(1)}" y="${H - 12}" fill="#6e6e73" font-size="9.5" text-anchor="middle">${d.label}</text>`;
     }
     if (lineKey) {
       const lx = padL + i * step + step / 2;
@@ -484,9 +489,9 @@ function renderBarLineSVG(containerId, items, valKey, lineKey, colorBar, colorLi
   }
 
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
-    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#24324A" />
-    <text x="${padL - 6}" y="${padT + 8}" fill="#64748B" font-size="9" text-anchor="end">${fmtVal(maxV)}</text>
-    <text x="${padL - 6}" y="${padT + plotH}" fill="#64748B" font-size="9" text-anchor="end">0</text>
+    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#d8d8dc" />
+    <text x="${padL - 6}" y="${padT + 8}" fill="#6e6e73" font-size="9" text-anchor="end">${fmtVal(maxV)}</text>
+    <text x="${padL - 6}" y="${padT + plotH}" fill="#6e6e73" font-size="9" text-anchor="end">0</text>
     ${bars}
     ${lineSvg}
     ${labels}
@@ -606,7 +611,7 @@ function renderAll() {
   `;
 
   mArr.forEach(m => { m.wmape = m.vol > 0 ? m.absErr / m.vol : 0; });
-  renderBarLineSVG('chartMonthlyVol', mArr, 'vol', null, '#06B6D4', '#10B981', v => fmtInt(v) + ' unid.', null);
+  renderBarLineSVG('chartMonthlyVol', mArr, 'vol', null, '#0f766e', '#047857', v => fmtInt(v) + ' unid.', null);
 
   const ms26 = DB.Fato_MarketShare_Concorrencia.filter(r => r.ID_Data === 202610).sort((a, b) => a.Posicao_Ranking - b.Posicao_Ranking);
   const ms25Map = Object.fromEntries(DB.Fato_MarketShare_Concorrencia.filter(r => r.ID_Data === 202510).map(r => [r.ID_Montadora, r]));
@@ -646,7 +651,7 @@ function renderAll() {
   const gItems = DB.Fato_Global_VOLT.filter(r => r.Tipo_Registro === 'Mensal_Oficial').map(r => ({
     label: dimCal[r.ID_Data].Mes_Ano, vol: r.Volume_Global_Unidades, isForecast: false
   }));
-  renderBarLineSVG('chartGlobalNEV', gItems, 'vol', null, '#E11D48', '#06B6D4', v => fmtInt(v) + ' NEVs', null);
+  renderBarLineSVG('chartGlobalNEV', gItems, 'vol', null, '#be123c', '#0f766e', v => fmtInt(v) + ' NEVs', null);
 
   const biasCardClass = Math.abs(bias) <= 0.03 ? 'green' : 'amber';
   document.getElementById('kpiSOP').innerHTML = `
@@ -666,7 +671,7 @@ function renderAll() {
       <div class="kpi-sub">Plano S&OP: ${fmtInt(volFcst)} unid.</div>
     </div>
   `;
-  renderBarLineSVG('chartSOPAccuracy', mArr.filter(m => !m.isForecast), 'vol', 'wmape', '#6366F1', '#F59E0B', v => fmtInt(v) + ' unid.', l => 'WMAPE: ' + fmtPct(l, 2));
+  renderBarLineSVG('chartSOPAccuracy', mArr.filter(m => !m.isForecast), 'vol', 'wmape', '#6366F1', '#b45309', v => fmtInt(v) + ' unid.', l => 'WMAPE: ' + fmtPct(l, 2));
 
   document.getElementById('tblSOPModel').innerHTML = `
     <thead><tr><th>Modelo</th><th class="num">Forecast</th><th class="num">Realizado</th><th class="num">WMAPE %</th><th class="num">Bias %</th></tr></thead>
@@ -818,7 +823,7 @@ function renderAll() {
     <div class="scen-card ${c.ID_Cenario === selectedScenario ? 'selected' : ''}" onclick="selectScenario('${c.ID_Cenario}')">
       <h4>${c.ID_Cenario} — ${c.Nome_Cenario}</h4>
       <p>${c.Premissa_Nacionalizacao_Camacari}</p>
-      <p style="margin-top:6px;color:#10B981;font-weight:600;">${c.Recomendacao_Executiva}</p>
+      <p style="margin-top:6px;color:#047857;font-weight:600;">${c.Recomendacao_Executiva}</p>
     </div>
   `).join('');
 
@@ -850,7 +855,7 @@ function renderAll() {
     vol: (recReal + c.Impacto_Receita_BRL) / 1e9,
     isForecast: c.ID_Cenario === selectedScenario
   }));
-  renderBarLineSVG('chartCenarios', cenChartItems, 'vol', null, '#06B6D4', '#10B981', v => 'R$ ' + fmtDec(v, 2) + ' Bi', null);
+  renderBarLineSVG('chartCenarios', cenChartItems, 'vol', null, '#0f766e', '#047857', v => 'R$ ' + fmtDec(v, 2) + ' Bi', null);
 
   document.getElementById('tblRelacionamentos').innerHTML = `
     <thead><tr><th>Dimensão (1)</th><th>PK</th><th>Fato (*)</th><th>FK</th><th>Cardinalidade</th><th>Regra DAX / Modelagem</th></tr></thead>
