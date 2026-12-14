@@ -40,7 +40,7 @@ export default function Analyses() {
                 </div>
                 <h3 className="mt-3 text-xl font-semibold leading-tight">Torre de Controle DSP — Nutri Global Brasil</h3>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                  Painel executivo de S&OP para processo seletivo: evolução da demanda (faturado vs.
+                  Painel executivo de S&OP: evolução da demanda (faturado vs.
                   estatístico vs. consensuado), matriz de exceção por bias e cobertura, radar de exceções
                   prioritárias, Pareto de clientes e leitura de produtos — dados hipotéticos.
                 </p>
