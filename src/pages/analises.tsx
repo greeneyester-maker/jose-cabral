@@ -11,7 +11,7 @@ const caseUrls = {
 };
 
 const title = "Cases Executivos de Dados & KPIs — José Cabral";
-const description = "Cinco cases aprofundados de inteligência comercial, pricing, serviço, trade e aquisição digital, com diagnósticos executivos, simulações e fontes auditáveis de José Cabral.";
+const description = "Cases de inteligência de negócios: painéis interativos de S&OP/IBP, vendas, demanda e execução operacional — arquitetura analítica em ação, em ambiente de demonstração com dados fictícios.";
 
 export default function Analyses() {
   usePageMeta(title, description, "/analises");
@@ -19,9 +19,9 @@ export default function Analyses() {
     <header className="site-header"><div className="page-width h-16 flex items-center justify-between gap-3"><Link to="/" className="text-lg font-semibold">José Cabral<span className="text-primary">.</span></Link><Button variant="ghost" size="sm" asChild><Link to="/"><ArrowLeft />Voltar ao perfil</Link></Button></div></header>
     <section className="page-width pt-12 md:pt-20 pb-16 md:pb-24">
       <p className="eyebrow text-primary">Portfólio analítico · José Cabral</p>
-      <h1 className="section-title mt-5 max-w-3xl">Cases de inteligência comercial.<br /><span className="text-muted-foreground">Além do indicador.</span></h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Metas batidas com demanda em queda. Crescimento que destrói margem. Receita de mídia sem retorno econômico. Cinco decisões em que o número isolado não conta toda a história.</p>
-      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Demonstrações com dados simulados</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os números, produtos e cenários são fictícios. Os painéis de Nutri Global Brasil, Volt Motors Brasil e Petro Via Brasil foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados. Os exemplos demonstram métodos ligados à minha experiência, sem expor informações confidenciais.</p></div>
+      <h1 className="section-title mt-5 max-w-3xl">Cases de inteligência de negócios.<br /><span className="text-muted-foreground">Além do indicador.</span></h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Explore painéis interativos desenhados para responder perguntas reais de negócio — de planejamento integrado (S&OP/IBP) a diagnósticos de vendas, demanda e execução operacional.</p>
+      <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Ambiente de demonstração</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os cenários utilizam dados fictícios para ilustrar minha arquitetura analítica e visual na prática. Os painéis de Nutri Global Brasil, Volt Motors Brasil e Petro Via Brasil foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados, e não expõem informações confidenciais.</p></div>
 
       <section className="mt-12">
         <p className="eyebrow text-primary">Case completo · painel executivo</p>

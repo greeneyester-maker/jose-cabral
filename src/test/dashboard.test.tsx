@@ -41,7 +41,7 @@ describe("Dashboard — shell dos cases", () => {
 
   it("mostra uma única vez o bloco de cases e a página /analises sem repetição", () => {
     renderAt("/analises");
-    expect(screen.getAllByRole("heading", { level: 1, name: /Cases de inteligência comercial/ })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 1, name: /Cases de inteligência de negócios/ })).toHaveLength(1);
     expect(document.body.textContent).not.toContain("CASE 001");
     expect(document.body.textContent).not.toContain("Inteligência Comercial Integrada");
   });

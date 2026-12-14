@@ -42,9 +42,9 @@ describe("App routing", () => {
 
   it("renders the executive cases page at /analises with the three real panels", () => {
     renderAt("/analises");
-    expect(screen.getByRole("heading", { level: 1, name: /Cases de inteligência comercial/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /Cases de inteligência de negócios/ })).toBeInTheDocument();
     // Um único bloco: a página não repete o conteúdo inteiro.
-    expect(screen.getAllByRole("heading", { level: 1, name: /Cases de inteligência comercial/ })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 1, name: /Cases de inteligência de negócios/ })).toHaveLength(1);
     // Cada painel é um link externo com o destino correto.
     for (const panel of PANELS) {
       const link = screen.getByRole("link", { name: new RegExp(panel.title) });
