@@ -68,6 +68,10 @@
 - [x] **Topo do painel Nutri Global no padrão Volt** (sidebar com as 6 abas + topo compacto) —
       cirurgia estrutural, JS intacto, publicado e verificado no ar.
 - [x] Quick wins SEO: JSON-LD com os 3 livros + `sameAs` do L3; sitemap com `<lastmod>`.
+- [x] **Nutri: "Baixar Dados" na sidebar** antes do tópico 1; toggle dos filtros removido
+      (JS com guardas); filtros sempre visíveis; label "Filtros". Publicado e verificado.
+- [x] Reorganização de pastas registrada: workspace movido para `Documents/Meus Projetos/`
+      (site em `site-jose-cabral`; `jose-cabral-projetos-referencia` protegido no `.gitignore`).
 - [ ] **Novo painel unificado** (Saúde Comercial + Pricing + Serviço + Trade em uma visão só) —
       pendente de decisão de escopo com o autor.
 - [ ] Casos novos: diagnóstico de queda de vendas e market share/distribuição.
