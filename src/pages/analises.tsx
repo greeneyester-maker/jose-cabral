@@ -23,17 +23,8 @@ export default function Analyses() {
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Explore painéis interativos desenhados para responder perguntas reais de negócio — de planejamento integrado (S&OP/IBP) a diagnósticos de vendas, demanda e execução operacional.</p>
       <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Ambiente de demonstração</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os cenários utilizam dados fictícios para ilustrar minha arquitetura analítica e visual na prática. Os painéis de Nutri Global Brasil, Volt Motors Brasil e Petro Via Brasil foram construídos para processos seletivos dessas empresas, com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados, e não expõem informações confidenciais.</p></div>
 
-      <section className="mt-12">
-        <p className="eyebrow text-primary">Case completo · painel executivo</p>
-        <h2 className="mt-5 text-2xl md:text-3xl font-semibold leading-tight max-w-3xl">
-          Além dos indicadores: uma torre de controle inteira, pronta para rodar.
-        </h2>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Case demonstrativo construído para processo seletivo — dados sintéticos, sem nenhuma informação
-          confidencial. O painel cobre o ciclo completo de planejamento integrado: síntese executiva,
-          mercado e demanda, restrições de supply, execução diária e governança.
-        </p>
-        <div className="mt-7 space-y-5">
+      <section className="mt-10">
+<div className="mt-7 space-y-5">
           {/* Case 1 — Nutri Global Brasil (ex-Nestlé) */}
           <a
             href={caseUrls.nestle}
