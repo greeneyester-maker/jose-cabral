@@ -68,8 +68,27 @@ const NUTRI = BASE + `
  .info-btn:hover { color: ${ACCENT}; }
 `;
 
-// Painel Volt Motors (tema claro, CSS próprio): cards flat, raios curtos,
-// nav item ativo em esmeralda, tabelas compactas.
+// Painel Petro Via (tema claro, tokens CSS): hairline nos cards, raios 8/10px,
+// tabelas compactas, nav ativo esmeralda.
+const PETRO = `
+ /* ${MARCADOR} — layout limpo estilo Tabler; cores semânticas preservadas. */
+ /* Raios Tabler propagam pelos tokens do painel */
+ :root { --radius-md: 8px; --radius-lg: 10px; }
+ /* Cards: hairline + flat (Tabler carrega a separação na borda) */
+ .card, .kpi-card {
+   border: 1px solid ${HAIRLINE};
+   border-radius: 10px !important;
+   box-shadow: 0 1px 2px rgba(15, 23, 42, .04) !important;
+ }
+ /* Controles com raio curto */
+ .nav-btn { border-radius: 6px !important; }
+ .btn-export, .btn-secondary, .btn-data-menu, .btn-reset, select, .import-sheet-btn { border-radius: 6px !important; }
+ /* Tabelas compactas */
+ td { padding: 10px 12px !important; }
+ tbody tr:hover td { background: ${CANVAS} !important; }
+ /* Foco com o accent */
+ :focus-visible { outline-color: ${ACCENT} !important; }
+`;
 const VOLT = `
  /* ${MARCADOR} — layout limpo estilo Tabler; cores semânticas preservadas. */
  /* Superfícies flat: hairline carrega a separção */
@@ -96,20 +115,32 @@ const VOLT = `
 const PAINEIS = {
   "nutri-global-brasil": NUTRI,
   "volt-motors-brasil": VOLT,
-  // "ipiranga-torre": ... (depois — publicado do repo de referência)
+  "petro-via-brasil": PETRO,
 };
 
+// Uso:
+//   node scripts/aplicar-tabler-skin.mjs [painel...]                    → resolve sob public/casos/
+//   node scripts/aplicar-tabler-skin.mjs --file <caminho.html> [--skin nome] → arquivo absoluto
 const args = process.argv.slice(2);
-const alvos = args.length > 0 ? args : Object.keys(PAINEIS);
-
-for (const painel of alvos) {
-  const css = PAINEIS[painel];
-  if (!css) {
-    console.error(`${painel}: sem skin definida neste script (use: ${Object.keys(PAINEIS).join(", ")})`);
-    process.exitCode = 1;
-    continue;
+const fileFlag = args.indexOf("--file");
+const alvos = [];
+if (fileFlag >= 0) {
+  const caminho = args[fileFlag + 1];
+  if (!caminho) { console.error("--file precisa de um caminho"); process.exit(1); }
+  const skinFlag = args.indexOf("--skin");
+  const nome = skinFlag >= 0 ? args[skinFlag + 1] : caminho.replace(/[\\/]index\.html$/, "").split(/[\\/]/).pop();
+  const css = PAINEIS[nome];
+  if (!css) { console.error(`${nome}: sem skin definida neste script (use: ${Object.keys(PAINEIS).join(", ")})`); process.exit(1); }
+  alvos.push({ painel: nome, caminho, css });
+} else {
+  for (const painel of args.length > 0 ? args : Object.keys(PAINEIS)) {
+    const css = PAINEIS[painel];
+    if (!css) { console.error(`${painel}: sem skin definida neste script (use: ${Object.keys(PAINEIS).join(", ")})`); process.exitCode = 1; continue; }
+    alvos.push({ painel, caminho: resolve(casosDir, painel, "index.html"), css });
   }
-  const caminho = resolve(casosDir, painel, "index.html");
+}
+
+for (const { painel, caminho, css } of alvos) {
   let html = readFileSync(caminho, "utf8");
   if (html.includes(MARCADOR)) {
     console.log(`${painel}: skin Tabler já aplicada (sem alterações)`);
