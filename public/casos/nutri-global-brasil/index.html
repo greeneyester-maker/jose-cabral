@@ -584,8 +584,6 @@ body, .font-sans {
        ============================================================================ -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Fio condutor narrativo (6 etapas) -->
-    <div id="storyStrip" class="swiss-card p-3 sm:p-4"></div>
 
     <!-- ==========================================================================
          ABA 1: TORRE DE CONTROLE S&OP (VISÃO EXECUTIVA WOR/MOR)
@@ -3669,27 +3667,6 @@ ${DAX_MEASURES_TEXT}
       }).join("");
     }
 
-    /* ---------- Fio condutor em 6 etapas ---------- */
-    const STORY_STEPS = [
-      ["1", "Market & Customer", "tabCdi"], ["2", "Demand Intelligence", "tabCdi"], ["3", "Demand Planning", "tab2"],
-      ["4", "Supply & Production", "tab3"], ["5", "Inventory & Distribution", "tab4"], ["6", "Customer Service", "tab4"],
-    ];
-    const STORY_TEXT = {
-      tab1: "Visão executiva: síntese dos alertas ao longo das 6 etapas abaixo.",
-      tabCdi: "Etapas 1 e 2 — entender clientes, canais, produtos e regiões; interpretar crescimento, queda, concentração e sazonalidade.",
-      tab2: "Etapa 3 — conectar os sinais comerciais ao forecast e ao FVA, separando pedido, Sell-In, Sell-Out e demanda irrestrita.",
-      tab3: "Etapa 4 — avaliar capacidade fabril e aderência ao MPS.",
-      tab4: "Etapas 5 e 6 — avaliar estoque, cobertura (DOS), risco FEFO e balanceamento DRP até o impacto final no cliente (OTIF).",
-      tab5: "Governança: arquitetura conceitual proposta para o Power BI vs. o que o protótipo HTML implementa.",
-    };
-    function renderStory(tabId) {
-      const el = document.getElementById("storyStrip");
-      el.innerHTML = `<div class="flex flex-wrap items-center gap-1.5">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#8e8e93] mr-1">Fio condutor</span>
-        ${STORY_STEPS.map(s => `<button type="button" data-go="${s[2]}" class="px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer transition ${s[2] === tabId ? "bg-[#115e59] text-white border-[#115e59]" : "bg-white text-[#115e59] border-slate-200 hover:border-[#0f766e]"}">${s[0]}. ${s[1]}</button>`).join("")}
-        </div><p class="text-xs text-slate-600 mt-2">${STORY_TEXT[tabId] || ""}</p>`;
-      el.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => document.querySelector(`.tab-btn[data-tab="${b.dataset.go}"]`).click()));
-    }
 
     function updateDashboard() {
       updateActiveFilterBadge();
@@ -3711,7 +3688,6 @@ ${DAX_MEASURES_TEXT}
       renderInsights();
       renderConcepts(filtered);
       renderOtifCd();
-      renderStory(state.activeTab);
     }
 
     function initApp() {
@@ -3757,7 +3733,6 @@ ${DAX_MEASURES_TEXT}
           btn.classList.add("active");
           const target = btn.getAttribute("data-tab");
           state.activeTab = target;
-          renderStory(target);
           document.querySelectorAll(".tab-panel").forEach(panel => {
             panel.classList.toggle("hidden", panel.id !== target);
           });
