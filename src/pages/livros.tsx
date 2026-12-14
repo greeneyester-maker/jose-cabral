@@ -5,7 +5,7 @@ import { profileBooks } from "@/lib/profile";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 const title = "Livros — José Cabral";
-const description = "Dois livros de José Cabral para tornar a análise de dados acessível a quem decide: Desvendando o Mundo da Análise de Dados e A Revolução dos Dados na Era da IA.";
+const description = "Três livros de José Cabral para tornar a análise de dados acessível a quem decide: Desvendando o Mundo da Análise de Dados e A Revolução dos Dados na Era da IA.";
 
 export default function Livros() {
   usePageMeta(title, description, "/livros");
@@ -22,7 +22,7 @@ export default function Livros() {
         <p className="eyebrow text-primary">Biblioteca · José Cabral</p>
         <h1 className="section-title mt-5 max-w-3xl">Meus livros.<br /><span className="text-muted-foreground">Leitura para quem decide.</span></h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Escrevi dois livros para tornar a análise de dados acessível a quem decide: do fundamento
+          Escrevi três livros para tornar a análise de dados acessível a quem decide: do fundamento
           à revolução que a inteligência artifificial está provocando na profissão. Os dois estão
           disponíveis para leitura.
         </p>

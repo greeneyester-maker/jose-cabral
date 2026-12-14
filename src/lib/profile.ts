@@ -108,6 +108,13 @@ export const profileBooks: ProfileBook[] = [
     cover: media("media/livro-02.jpg"),
     cta: "Ler o livro",
   },
+  {
+    title: "O Mundo Real das Análises de Dados",
+    url: "https://greeneyester-maker.github.io/o-mundo-real-das-analises-de-dados/#/",
+    description: "O choque de realidade de quem entra na profissão: o mapa real do trabalho em dados, do fundamento técnico ao significado de cada número no negócio.",
+    cover: media("media/livro-03.jpg"),
+    cta: "Ler o livro",
+  },
 ];
 
 export const analyticalPositioning = {
