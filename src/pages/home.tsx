@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, ChartNoAxesCombined, Database, Layers3, Sparkles, Plus, Minus, Menu, X, Mail, Linkedin, Headphones, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/analytical-glass.jpg";
+import heroImage from "@/assets/hero-jose-livros.jpeg";
 import { cases, contact, glossary, impact, kpiGroups, technologies, profileAudio, profilePhoto, authorWithBooks } from "@/lib/profile";
 import { TermNote } from "@/components/term-note";
 import { CareerTimeline } from "@/components/career-timeline";
@@ -38,7 +38,7 @@ export default function Home() {
       </header>
 
       <section id="inicio" className="hero relative overflow-hidden">
-        <img src={heroImage} width={1536} height={1024} alt="Composição minimalista em vidro esverdeado, representando análise de dados" className="hero-image" />
+        <img src={heroImage} width={1344} height={756} alt="José Cabral sentado à mesa com os três livros à direita" className="hero-image" />
         <div className="hero-shade" />
         <div className="page-width relative z-10 hero-content">
           <p className="eyebrow text-primary">Inteligência comercial. Visão executiva.</p>

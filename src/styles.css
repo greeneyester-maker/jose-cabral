@@ -116,7 +116,11 @@
 .page-width { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--header-surface); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
 .hero { background: var(--hero-surface); color: oklch(.22 .006 260); min-height: 590px; }
-.hero-image { position: absolute; right: 0; top: 0; width: 70%; height: 100%; object-fit: cover; object-position: center; }
+.hero-image { position: absolute; right: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% center; }
+/* Tablet: foco um pouco mais à direita para manter rosto e livros na área estreita */
+@media (max-width: 1279px) { .hero-image { object-position: 72% center; } }
+/* Telas muito largas: suaviza o corte da borda direita */
+@media (min-width: 1600px) { .hero-image { object-position: 80% center; } }
 .hero-shade { position: absolute; inset: 0; background: var(--hero-overlay); }
 .hero-content { padding-block: 76px 82px; }
 .hero-caption { position: absolute; bottom: 28px; right: 48px; font-size: 9px; color: var(--muted-foreground); }
@@ -166,8 +170,8 @@
   .page-width { width: calc(100% - 40px); }
   .hero { min-height: 670px; }
   .hero-content { padding-block: 45px 280px; }
-  .hero-image { width: 100%; height: 330px; top: auto; bottom: 0; object-position: center 60%; }
-  .hero-shade { background: linear-gradient(180deg, var(--hero-surface) 0%, var(--hero-surface) 54%, transparent 78%); }
+  .hero-image { width: 100%; height: 330px; top: auto; bottom: 0; object-position: 72% center; }
+  .hero-shade { background: linear-gradient(180deg, var(--hero-surface) 0%, var(--hero-surface) 62%, transparent 82%); }
   .hero h1 { font-size: 42px; }
   .hero-caption { bottom: 17px; right: 20px; font-size: 8px; }
   .section-space { padding-block: 64px; }
