@@ -16,8 +16,8 @@ describe("Cabeçalho estático (index.html)", () => {
     expect(indexHtml).toContain("6b42c5830af048f5bac7d25602e6d179");
   });
 
-  it("usa as imagens otimizadas no og:image", () => {
-    expect(indexHtml).toContain(`${siteUrl}/media/jose-cabral-640.webp`);
+  it("usa a capa do site no og:image", () => {
+    expect(indexHtml).toContain(`${siteUrl}/media/capa-site-jose-cabral.jpeg`);
   });
 
   it("traz dados estruturados com Person, ProfilePage e os três livros", () => {
