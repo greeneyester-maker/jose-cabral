@@ -3,7 +3,8 @@ import { ArrowDown, ArrowUpRight, ChartNoAxesCombined, Database, Layers3, Sparkl
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-jose-livros.jpeg";
-import { cases, contact, glossary, impact, kpiGroups, technologies, profileAudio, profilePhoto, authorWithBooks } from "@/lib/profile";
+import heroMobile from "@/assets/hero-mobile.jpg";
+import { cases, contact, glossary, impact, kpiGroups, technologies, profileAudio, profilePhoto } from "@/lib/profile";
 import { TermNote } from "@/components/term-note";
 import { CareerTimeline } from "@/components/career-timeline";
 import { DisciplineOverview } from "@/components/discipline-overview";
@@ -72,7 +73,17 @@ export default function Home() {
         <h2 className="section-title mt-5 max-w-3xl">Dados e liderança.<br /><span className="text-muted-foreground">A serviço do negócio.</span></h2>
         <div className="mt-10 grid md:grid-cols-[1.15fr_1fr] gap-8 md:gap-20">
           <p className="text-xl md:text-2xl leading-relaxed">Organizo dados, lidero análises e apoio a diretoria em decisões sobre vendas, clientes e rentabilidade.</p>
-          <div className="space-y-5 text-muted-foreground leading-relaxed text-[15px]"><img src={authorWithBooks} alt="José Cabral com os três livros" className="w-full max-w-[300px] h-auto rounded-2xl object-cover object-top" loading="lazy" /><p>Minha experiência foi construída em operações comerciais de grande escala, conectando equipes de vendas, atendimento e gestão.</p><p>Combino liderança técnica com execução direta: da preparação das bases à análise que ajuda a identificar oportunidades e corrigir desvios.</p><p>Minha base é a venda entre empresas (B2B) <TermNote term="B2B" />. A especialização em andamento amplia essa experiência para o marketing digital e o comércio eletrônico.</p></div>
+          <div className="space-y-6 text-muted-foreground leading-relaxed text-[15px]">
+            {/* Foto vertical só no mobile — no desktop ela já aparece no Hero (sem repetir). */}
+            <img src={heroMobile} alt="José Cabral com os três livros" className="lg:hidden w-full rounded-2xl object-cover" loading="lazy" />
+            {/* Bloco editorial: a história */}
+            <div>
+              <h3 className="text-base font-semibold text-foreground">Por que este site — e por que três livros.</h3>
+              <p className="mt-4">Ao longo de mais de 10 anos trabalhando com análise de negócios em grandes operações comerciais e áreas de inteligência em multinacionais como Kimberly-Clark, Newell Brands e Stanley Black & Decker, aprendi que um currículo de duas páginas nunca consegue mostrar como um profissional realmente pensa, resolve problemas e toma decisões sob pressão.</p>
+              <p className="mt-4">Decidi criar este portfólio e escrever meus três livros — <span className="font-medium text-foreground">Desvendando o Mundo da Análise de Dados</span>, <span className="font-medium text-foreground">A Revolução dos Dados na Era da IA</span> e <span className="font-medium text-foreground">O Mundo Real das Análises de Dados</span> — por dois motivos muito claros: registrar de forma estruturada as fases, os desafios e as decisões difíceis que vivi nos bastidores corporativos, e demonstrar na prática como conecto dados, negócio e Inteligência Artificial.</p>
+              <p className="mt-4">Mais do que listar ferramentas ou cargos, este espaço reúne a minha forma de trabalhar: entrar na raiz do dado, entender onde a operação trava e transformar complexidade em clareza para decidir.</p>
+            </div>
+          </div>
         </div>
       </section>
 

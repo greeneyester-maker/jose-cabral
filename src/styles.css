@@ -121,6 +121,13 @@
 @media (max-width: 1279px) { .hero-image { object-position: 72% center; } }
 /* Telas muito largas: suaviza o corte da borda direita */
 @media (min-width: 1600px) { .hero-image { object-position: 80% center; } }
+/* Mobile e tablet (<1024px): Hero limpo, fundo claro sólido, sem foto.
+   A foto vertical aparece só na seção Perfil — nada se repete na mesma tela. */
+@media (max-width: 1023px) {
+  .hero-image, .hero-shade, .hero-caption { display: none; }
+  .hero { min-height: auto; }
+  .hero-content { padding-block: 104px 48px; }
+}
 .hero-shade { position: absolute; inset: 0; background: var(--hero-overlay); }
 .hero-content { padding-block: 76px 82px; }
 .hero-caption { position: absolute; bottom: 28px; right: 48px; font-size: 9px; color: var(--muted-foreground); }
@@ -168,12 +175,7 @@
 @media (min-width: 1600px) { .hero-image { width: 65%; } }
 @media (max-width: 767px) {
   .page-width { width: calc(100% - 40px); }
-  .hero { min-height: 670px; }
-  .hero-content { padding-block: 45px 280px; }
-  .hero-image { width: 100%; height: 330px; top: auto; bottom: 0; object-position: 72% center; }
-  .hero-shade { background: linear-gradient(180deg, var(--hero-surface) 0%, var(--hero-surface) 62%, transparent 82%); }
   .hero h1 { font-size: 42px; }
-  .hero-caption { bottom: 17px; right: 20px; font-size: 8px; }
   .section-space { padding-block: 64px; }
   .section-title { font-size: 32px; }
   .stat-item { padding-inline: 15px; }

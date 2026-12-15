@@ -85,8 +85,6 @@ export const profilePhoto = {
   alt: "Retrato de José Cabral",
 };
 
-export const authorWithBooks = media("media/livros-autor.jpg");
-
 export const profileAudio = {
   url: media("media/perfil-jose-cabral.m4a"),
   title: "Meu perfil em áudio",
