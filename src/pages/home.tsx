@@ -4,8 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-jose-livros.jpeg";
 import heroMobile from "@/assets/hero-mobile.jpg";
-import { cases, contact, glossary, impact, kpiGroups, technologies, profileAudio, profilePhoto } from "@/lib/profile";
-import { TermLabel, TermsInText } from "@/components/term-label";
+import { cases, contact, impact, kpiGroups, technologies, profileAudio, profilePhoto } from "@/lib/profile";
 import { CareerTimeline } from "@/components/career-timeline";
 import { DisciplineOverview } from "@/components/discipline-overview";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -15,8 +14,6 @@ const DESC = "Conheça José Cabral: mais de 10 anos em BI e Analytics, conectan
 
 const navigation = [["Perfil", "perfil"], ["Trajetória", "trajetoria"], ["Atuação", "atuacao"], ["Resultados", "resultados"], ["Ferramentas", "expertise"], ["Indicadores", "kpis"], ["Formação", "formacao"], ["Contato", "contato"]];
 const icons = [Database, ChartNoAxesCombined, Layers3, Sparkles];
-// BI e KPI já são destacados no texto corrido; nos nomes de indicadores evitamos repetir.
-const termosDosIndicadores = (Object.keys(glossary) as Array<keyof typeof glossary>).filter(term => term !== "BI" && term !== "KPI");
 
 export default function Home() {
   usePageMeta(TITLE, DESC);
@@ -32,12 +29,13 @@ export default function Home() {
           <Link to="/" className="font-semibold text-lg" aria-label="José Cabral, início">José Cabral<span className="text-primary">.</span></Link>
           <nav aria-label="Navegação principal" className="hidden xl:flex items-center">
             {navigation.map(([label, id]) => <Button key={id} variant="ghost" size="sm" className="px-2" asChild><a href={`#${id}`}>{label}</a></Button>)}
-            <Button variant="ghost" size="sm" className="px-2" asChild><Link to="/analises">Análises <ArrowUpRight /></Link></Button>
+            <Button variant="ghost" size="sm" className="px-2" asChild><Link to="/analises">Análises</Link></Button>
             <Button variant="ghost" size="sm" className="px-2" asChild><Link to="/livros">Livros</Link></Button>
+            <Button variant="ghost" size="sm" className="px-2" asChild><Link to="/glossario">Glossário</Link></Button>
           </nav>
           <Button className="xl:hidden" variant="ghost" size="icon" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
         </div>
-        {menuOpen && <nav aria-label="Navegação móvel" className="border-t border-border bg-background px-6 py-3 flex flex-col xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto">{navigation.map(([label, id]) => <Button key={id} variant="ghost" className="justify-start" asChild><a href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a></Button>)}<Button variant="ghost" className="justify-start" asChild><Link to="/analises" onClick={() => setMenuOpen(false)}>Análises de dados <ArrowUpRight /></Link></Button><Button variant="ghost" className="justify-start" asChild><Link to="/livros" onClick={() => setMenuOpen(false)}>Livros</Link></Button></nav>}
+        {menuOpen && <nav aria-label="Navegação móvel" className="border-t border-border bg-background px-6 py-3 flex flex-col xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto">{navigation.map(([label, id]) => <Button key={id} variant="ghost" className="justify-start" asChild><a href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a></Button>)}<Button variant="ghost" className="justify-start" asChild><Link to="/analises" onClick={() => setMenuOpen(false)}>Análises</Link></Button><Button variant="ghost" className="justify-start" asChild><Link to="/livros" onClick={() => setMenuOpen(false)}>Livros</Link></Button><Button variant="ghost" className="justify-start" asChild><Link to="/glossario" onClick={() => setMenuOpen(false)}>Glossário</Link></Button></nav>}
       </header>
 
       <section id="inicio" className="hero relative overflow-hidden">
@@ -47,7 +45,7 @@ export default function Home() {
           <p className="eyebrow text-primary">Inteligência comercial. Visão executiva.</p>
           <h1 className="mt-6 text-[48px] sm:text-[64px] lg:text-[76px] font-semibold leading-[1.06]">José Cabral<span className="text-primary">.</span></h1>
           <p className="mt-6 max-w-[440px] text-xl sm:text-2xl leading-snug text-muted-foreground">Profundidade nos dados.<br />Clareza para decidir.</p>
-          <p className="mt-5 max-w-[400px] text-sm leading-relaxed text-muted-foreground">Coordenador de Inteligência Comercial<br />Análise de dados (<TermLabel term="BI">BI</TermLabel>) · Operações de Vendas</p>
+          <p className="mt-5 max-w-[400px] text-sm leading-relaxed text-muted-foreground">Coordenador de Inteligência Comercial<br />Análise de dados (BI) · Operações de Vendas</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button asChild size="lg" className="h-11"><a href="#perfil">Conheça meu perfil <ArrowDown /></a></Button>
             <Button asChild variant="link" className="px-0"><Link to="/analises">Ver cases de análise <ArrowUpRight /></Link></Button>
@@ -105,7 +103,7 @@ export default function Home() {
 
       <section id="expertise" className="bg-muted section-space">
         <div className="page-width"><p className="eyebrow text-muted-foreground">04 / Ferramentas e métodos</p><h2 className="section-title mt-5">Como transformo dados<br /><span className="text-muted-foreground">em informação útil.</span></h2>
-          <div className="mt-12 grid md:grid-cols-2 gap-5">{technologies.map((tech, i) => { const Icon = icons[i] ?? Database; return <article key={tech.title} className="bg-card rounded-lg p-7 md:p-9"><Icon className="size-7 text-primary" strokeWidth={1.5} /><h3 className="mt-8 text-2xl font-semibold leading-tight">{tech.title}</h3><p className="mt-4 text-xs font-medium text-primary leading-relaxed">{i === 0 ? <TermsInText text={tech.tools} terms={["SQL"]} /> : tech.tools}</p><p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{tech.text}</p></article>; })}</div>
+          <div className="mt-12 grid md:grid-cols-2 gap-5">{technologies.map((tech, i) => { const Icon = icons[i] ?? Database; return <article key={tech.title} className="bg-card rounded-lg p-7 md:p-9"><Icon className="size-7 text-primary" strokeWidth={1.5} /><h3 className="mt-8 text-2xl font-semibold leading-tight">{tech.title}</h3><p className="mt-4 text-xs font-medium text-primary leading-relaxed">{tech.tools}</p><p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{tech.text}</p></article>; })}</div>
           <p className="mt-7 text-sm text-muted-foreground">Experiência complementar: estruturação de bases para análise · Python · SAP S/4HANA (sistema de gestão empresarial)</p>
         </div>
       </section>
@@ -114,11 +112,12 @@ export default function Home() {
         <div className="page-width">
           <p className="eyebrow text-primary">05 / Indicadores de desempenho</p>
           <h2 className="section-title mt-5">O que acompanho.<br /><span className="text-muted-foreground">Da venda à rentabilidade.</span></h2>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">Indicadores-chave (<TermLabel term="KPI">KPIs</TermLabel>) mostram se uma operação está alcançando seus objetivos. Estes são os indicadores que integram minha atuação comercial e meus estudos em marketing digital.</p>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">Indicadores-chave (KPIs) mostram se uma operação está alcançando seus objetivos. Estes são os indicadores que integram minha atuação comercial e meus estudos em marketing digital.</p>
+            <p className="mt-4 text-sm text-muted-foreground">O significado de cada termo está no <Button variant="link" className="h-auto p-0 align-baseline" asChild><Link to="/glossario">glossário</Link></Button>.</p>
           <div className="mt-12">
             {kpiGroups.map((group, i) => <article key={group.title} className="border-t border-border py-9 grid lg:grid-cols-[1fr_1.7fr] gap-7 lg:gap-14">
               <div><span className="text-xs text-primary">0{i + 1}</span><h3 className="mt-3 text-2xl font-semibold leading-tight">{group.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{group.context}</p></div>
-              <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-7">{group.items.map(([name, description]) => <div key={name} className="min-w-0"><dt className="text-base font-semibold leading-snug"><TermsInText text={name ?? ""} terms={termosDosIndicadores} /></dt><dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</dd></div>)}</dl>
+              <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-7">{group.items.map(([name, description]) => <div key={name} className="min-w-0"><dt className="text-base font-semibold leading-snug">{name}</dt><dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</dd></div>)}</dl>
             </article>)}
           </div>
         </div>

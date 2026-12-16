@@ -11,7 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
 const index = resolve(dist, "index.html");
 const siteUrl = "https://greeneyester-maker.github.io/jose-cabral";
-const routes = ["analises", "livros"];
+const routes = ["analises", "livros", "glossario"];
 
 copyFileSync(index, resolve(dist, "404.html"));
 {
