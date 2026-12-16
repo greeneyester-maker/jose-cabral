@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-jose-livros.jpeg";
 import heroMobile from "@/assets/hero-mobile.jpg";
 import { cases, contact, glossary, impact, kpiGroups, technologies, profileAudio, profilePhoto } from "@/lib/profile";
-import { TermNote } from "@/components/term-note";
+import { TermLabel, TermsInText } from "@/components/term-label";
 import { CareerTimeline } from "@/components/career-timeline";
 import { DisciplineOverview } from "@/components/discipline-overview";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -15,6 +15,8 @@ const DESC = "Conheça José Cabral: mais de 10 anos em BI e Analytics, conectan
 
 const navigation = [["Perfil", "perfil"], ["Trajetória", "trajetoria"], ["Atuação", "atuacao"], ["Resultados", "resultados"], ["Ferramentas", "expertise"], ["Indicadores", "kpis"], ["Formação", "formacao"], ["Contato", "contato"]];
 const icons = [Database, ChartNoAxesCombined, Layers3, Sparkles];
+// BI e KPI já são destacados no texto corrido; nos nomes de indicadores evitamos repetir.
+const termosDosIndicadores = (Object.keys(glossary) as Array<keyof typeof glossary>).filter(term => term !== "BI" && term !== "KPI");
 
 export default function Home() {
   usePageMeta(TITLE, DESC);
@@ -45,7 +47,7 @@ export default function Home() {
           <p className="eyebrow text-primary">Inteligência comercial. Visão executiva.</p>
           <h1 className="mt-6 text-[48px] sm:text-[64px] lg:text-[76px] font-semibold leading-[1.06]">José Cabral<span className="text-primary">.</span></h1>
           <p className="mt-6 max-w-[440px] text-xl sm:text-2xl leading-snug text-muted-foreground">Profundidade nos dados.<br />Clareza para decidir.</p>
-          <p className="mt-5 max-w-[400px] text-sm leading-relaxed text-muted-foreground">Coordenador de Inteligência Comercial<br />Análise de dados (BI) <TermNote term="BI" /> · Operações de Vendas</p>
+          <p className="mt-5 max-w-[400px] text-sm leading-relaxed text-muted-foreground">Coordenador de Inteligência Comercial<br />Análise de dados (<TermLabel term="BI">BI</TermLabel>) · Operações de Vendas</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button asChild size="lg" className="h-11"><a href="#perfil">Conheça meu perfil <ArrowDown /></a></Button>
             <Button asChild variant="link" className="px-0"><Link to="/analises">Ver cases de análise <ArrowUpRight /></Link></Button>
@@ -103,7 +105,7 @@ export default function Home() {
 
       <section id="expertise" className="bg-muted section-space">
         <div className="page-width"><p className="eyebrow text-muted-foreground">04 / Ferramentas e métodos</p><h2 className="section-title mt-5">Como transformo dados<br /><span className="text-muted-foreground">em informação útil.</span></h2>
-          <div className="mt-12 grid md:grid-cols-2 gap-5">{technologies.map((tech, i) => { const Icon = icons[i] ?? Database; return <article key={tech.title} className="bg-card rounded-lg p-7 md:p-9"><Icon className="size-7 text-primary" strokeWidth={1.5} /><h3 className="mt-8 text-2xl font-semibold leading-tight">{tech.title}</h3><p className="mt-4 text-xs font-medium text-primary leading-relaxed">{tech.tools}{i === 0 && <TermNote term="SQL" />}</p><p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{tech.text}</p></article>; })}</div>
+          <div className="mt-12 grid md:grid-cols-2 gap-5">{technologies.map((tech, i) => { const Icon = icons[i] ?? Database; return <article key={tech.title} className="bg-card rounded-lg p-7 md:p-9"><Icon className="size-7 text-primary" strokeWidth={1.5} /><h3 className="mt-8 text-2xl font-semibold leading-tight">{tech.title}</h3><p className="mt-4 text-xs font-medium text-primary leading-relaxed">{i === 0 ? <TermsInText text={tech.tools} terms={["SQL"]} /> : tech.tools}</p><p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{tech.text}</p></article>; })}</div>
           <p className="mt-7 text-sm text-muted-foreground">Experiência complementar: estruturação de bases para análise · Python · SAP S/4HANA (sistema de gestão empresarial)</p>
         </div>
       </section>
@@ -112,17 +114,17 @@ export default function Home() {
         <div className="page-width">
           <p className="eyebrow text-primary">05 / Indicadores de desempenho</p>
           <h2 className="section-title mt-5">O que acompanho.<br /><span className="text-muted-foreground">Da venda à rentabilidade.</span></h2>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">Indicadores-chave (KPIs) <TermNote term="KPI" /> mostram se uma operação está alcançando seus objetivos. Estes são os indicadores que integram minha atuação comercial e meus estudos em marketing digital.</p>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">Indicadores-chave (<TermLabel term="KPI">KPIs</TermLabel>) mostram se uma operação está alcançando seus objetivos. Estes são os indicadores que integram minha atuação comercial e meus estudos em marketing digital.</p>
           <div className="mt-12">
             {kpiGroups.map((group, i) => <article key={group.title} className="border-t border-border py-9 grid lg:grid-cols-[1fr_1.7fr] gap-7 lg:gap-14">
               <div><span className="text-xs text-primary">0{i + 1}</span><h3 className="mt-3 text-2xl font-semibold leading-tight">{group.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{group.context}</p></div>
-              <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-7">{group.items.map(([name, description]) => <div key={name} className="min-w-0"><dt className="text-base font-semibold leading-snug">{name}{(Object.keys(glossary) as Array<keyof typeof glossary>).filter(term => term !== "BI" && term !== "KPI" && name?.includes(term)).map(term => <TermNote key={term} term={term} />)}</dt><dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</dd></div>)}</dl>
+              <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-7">{group.items.map(([name, description]) => <div key={name} className="min-w-0"><dt className="text-base font-semibold leading-snug"><TermsInText text={name ?? ""} terms={termosDosIndicadores} /></dt><dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</dd></div>)}</dl>
             </article>)}
           </div>
         </div>
       </section>
 
-      <section id="formacao" className="bg-muted section-space"><div className="page-width"><p className="eyebrow text-muted-foreground">06 / Formação & conhecimento</p><h2 className="section-title mt-5">Aprender continuamente.<br /><span className="text-muted-foreground">Compartilhar com clareza.</span></h2><div className="mt-12 grid md:grid-cols-2 gap-12 md:gap-20"><div className="space-y-7">{[["Stanley Black & Decker", "Treinamentos corporativos em dados", "Python · Power BI · Big Data", "Promovi aulas de Python e Power BI para as equipes e trouxe um professor da FIA para um curso de gestão da informação na era do Big Data."], ["Em andamento", "Marketing Digital e E-commerce", "Pós-graduação · Master D · Coimbra, Portugal", "Estudos em aquisição de clientes, retorno de mídia e conversão em vendas."], ["2019 · 80 horas", "Big Data & Information Technology", "Extensão executiva · Fundação Instituto de Administração (FIA)", "Análise de grandes volumes de dados com Hadoop, Python, R, Power BI e aprendizado de máquina."], ["2010", "Gestão de Marketing", "Graduação · Universidade Paulista (UNIP)", ""]].map(([year, title, school, detail]) => <article key={title} className="border-t border-border pt-6"><p className="text-xs text-primary font-medium">{year}</p><h3 className="mt-2 text-xl font-semibold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{school}</p>{detail && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>}</article>)}</div><div className="md:border-l md:border-border md:pl-12"><Sparkles className="text-primary size-8" strokeWidth={1.5} /><p className="eyebrow text-primary mt-6">Autor & educador</p><h3 className="text-2xl md:text-3xl leading-tight font-semibold mt-5">Livros para decidir melhor com dados</h3><p className="mt-5 leading-relaxed text-muted-foreground">Do fundamento da análise de dados à revolução que a inteligência artifificial está provocando na profissão — escrita para quem usa números para decidir.</p><Button asChild variant="outline" size="lg" className="mt-7"><Link to="/livros"><BookOpen />Conhecer meus livros <ArrowUpRight /></Link></Button></div></div></div></section>
+      <section id="formacao" className="bg-muted section-space"><div className="page-width"><p className="eyebrow text-muted-foreground">06 / Formação & conhecimento</p><h2 className="section-title mt-5">Aprender continuamente.<br /><span className="text-muted-foreground">Compartilhar com clareza.</span></h2><div className="mt-12 grid md:grid-cols-2 gap-12 md:gap-20"><div className="space-y-7">{[["Stanley Black & Decker", "Treinamentos corporativos em dados", "Python · Power BI · Big Data", "Promovi aulas de Python e Power BI para as equipes e trouxe um professor da FIA para um curso de gestão da informação na era do Big Data."], ["Em andamento", "Marketing Digital e E-commerce", "Pós-graduação · Master D · Coimbra, Portugal", "Estudos em aquisição de clientes, retorno de mídia e conversão em vendas."], ["2019 · 80 horas", "Big Data & Information Technology", "Extensão executiva · Fundação Instituto de Administração (FIA)", "Análise de grandes volumes de dados com Hadoop, Python, R, Power BI e aprendizado de máquina."], ["2010", "Gestão de Marketing", "Graduação · Universidade Paulista (UNIP)", ""]].map(([year, title, school, detail]) => <article key={title} className="border-t border-border pt-6"><p className="text-xs text-primary font-medium">{year}</p><h3 className="mt-2 text-xl font-semibold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{school}</p>{detail && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>}</article>)}</div><div className="md:border-l md:border-border md:pl-12"><Sparkles className="text-primary size-8" strokeWidth={1.5} /><p className="eyebrow text-primary mt-6">Autor & educador</p><h3 className="text-2xl md:text-3xl leading-tight font-semibold mt-5">Livros para decidir melhor com dados</h3><p className="mt-5 leading-relaxed text-muted-foreground">Do fundamento da análise de dados à revolução que a inteligência artificial está provocando na profissão — escrita para quem usa números para decidir.</p><Button asChild variant="outline" size="lg" className="mt-7"><Link to="/livros"><BookOpen />Conhecer meus livros <ArrowUpRight /></Link></Button></div></div></div></section>
       <section id="contato" className="border-t border-border section-space">
         <div className="page-width"><p className="eyebrow text-primary">Contato / Vamos conversar</p><h2 className="section-title mt-5">Entre em contato.</h2><p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">Para conversar sobre oportunidades em BI, Analytics e Inteligência Comercial.</p>
           <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">

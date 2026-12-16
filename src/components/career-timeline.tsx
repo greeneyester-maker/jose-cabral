@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { TermNote } from "@/components/term-note";
+import { TermLabel, TermsInText } from "@/components/term-label";
 import { careerTimeline, glossary } from "@/lib/profile";
 
 function isGlossaryTerm(term: string): term is keyof typeof glossary {
@@ -28,12 +28,12 @@ export function CareerTimeline() {
                   <div className="mt-6 space-y-6">
                     {milestone.roles.map(role => <div key={role.title} className={milestone.roles.length > 1 ? "border-l border-border pl-4 md:pl-5" : ""}>
                       {role.period && <p className="mb-2 text-xs font-medium text-primary">{role.period}</p>}
-                      <h4 className="text-base font-semibold leading-relaxed">{role.title}</h4>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{role.description}{role.terms?.map(term => <TermNote key={term} term={term} />)}</p>
+                      <h4 className="text-base font-semibold leading-relaxed"><TermsInText text={role.title} terms={role.terms} /></h4>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground"><TermsInText text={role.description} terms={role.terms} /></p>
                     </div>)}
                   </div>
                   <ul aria-label="Tecnologias e áreas de atuação" className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-5">
-                    {milestone.badges.map(badge => <li key={badge} className="inline-flex max-w-full items-center"><Badge variant="outline" className="bg-muted font-medium leading-relaxed">{badge}</Badge>{isGlossaryTerm(badge) && <TermNote term={badge} />}</li>)}
+                    {milestone.badges.map(badge => <li key={badge} className="inline-flex max-w-full items-center"><Badge variant="outline" className="bg-muted font-medium leading-relaxed">{isGlossaryTerm(badge) ? <TermLabel term={badge} /> : badge}</Badge></li>)}
                   </ul>
                 </article>
               </li>

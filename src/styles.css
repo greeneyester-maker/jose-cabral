@@ -185,3 +185,23 @@
 }
 @media (max-width: 360px) { .hero h1 { font-size: 36px; } .section-title { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Palavra com label: destaque no texto que abre a explicação do glossário (no lugar do ícone (i)). */
+.term-label {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+  transition: background-color .15s ease, text-decoration-color .15s ease;
+}
+.term-label:hover { background-color: color-mix(in oklch, var(--color-primary) 14%, transparent); text-decoration-style: solid; }
+.term-label:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
