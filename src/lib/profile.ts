@@ -47,7 +47,8 @@ export const glossary = {
   ERP: "Enterprise Resource Planning: sistema que integra processos da empresa, como vendas, estoque e finanças.",
   Excel: "Planilha eletrônica da Microsoft, base de grande parte da análise de negócio.",
   FVA: "Forecast Value Added: ganho de precisão que cada etapa agrega à previsão.",
-  "Fill Rate": "Percentual de pedidos atendidos por completo, a mesma ideia do OTIF.",
+  "Agentes de IA": "Programas de inteligência artificial que não apenas respondem, mas planejam passos, usam ferramentas conectadas e agem com autonomia delimitada e supervisão humana.",
+  "Fill Rate": "Percentual de pedidos atendidos na quantidade completa solicitada (foco em volume; diferente do OTIF, que combina prazo e quantidade completa).",
   Gemini: "Assistente de IA do Google, usado em pesquisa, síntese e redação.",
   "Google Sheets": "Planilha eletrônica do Google, colaborativa e na nuvem.",
   Hadoop: "Tecnologia para processar grandes volumes de dados em clusters de máquinas.",
@@ -85,7 +86,7 @@ type CareerMilestone = { company: string; period: string; kind: "education" | "c
 
 export const careerTimeline: CareerMilestone[] = [
   {
-    company: "Especialização internacional em Portugal", period: "jun 2026 — set 2026", kind: "education",
+    company: "Especialização internacional em Portugal", period: "jun 2026 — em andamento", kind: "education",
     roles: [{ title: "Marketing Digital e E-commerce", description: "Master D · Coimbra, Portugal." }],
     badges: ["Marketing Digital", "E-commerce"],
   },
@@ -160,6 +161,13 @@ export const profileBooks: ProfileBook[] = [
     url: "https://greeneyester-maker.github.io/o-mundo-real-das-analises-de-dados/#/",
     description: "O choque de realidade de quem entra na profissão: o mapa real do trabalho em dados, do fundamento técnico ao significado de cada número no negócio.",
     cover: media("media/livro-03.jpg"),
+    cta: "Ler o livro",
+  },
+  {
+    title: "Desvendando os Agentes de IA",
+    url: "https://greeneyester-maker.github.io/desvendando-agentes-de-ia/",
+    description: "Como a IA deixou de esperar comandos e passou a agir por iniciativa própria. Da corrida dos grandes laboratórios ao teste real com falhas e riscos, um guia prático para separar promessa de retorno com dados, limites e supervisão humana.",
+    cover: media("media/livro-04.jpg"),
     cta: "Ler o livro",
   },
 ];
@@ -238,7 +246,30 @@ export const technologies = [
   { title: "Integração e qualidade dos dados", tools: "SQL · Snowflake · Azure", text: "Cálculos robustos diretamente na fonte e integração centralizada em nuvem. Uma base corporativa consistente para que todas as áreas consumam os mesmos indicadores." },
   { title: "Visualização e análise de desempenho", tools: "Power BI · Indicadores estratégicos", text: "Painéis executivos com detalhamento por canal, região e produto. Análises discutidas com os gestores para orientar decisões comerciais." },
   { title: "Análises e automação de rotinas", tools: "Excel · Power Pivot · Power Query · Google Sheets · Access", text: "Tabelas dinâmicas, integração de planilhas e análises sob demanda. Continuidade da operação durante a transição de sistemas antigos." },
-  { title: "Inteligência artificial aplicada", tools: "NotebookLM · Gemini · Claude · ChatGPT · Manus", text: "Pesquisa de mercado, síntese de relatórios, apresentações executivas e automação de rotinas analíticas. Elaboração de instruções para essas ferramentas para acelerar entregas e aprofundar diagnósticos." },
+  { title: "Inteligência artificial aplicada", tools: "Agentes de IA · OpenCode · NotebookLM · Gemini · Claude · ChatGPT · Manus", text: "Pesquisa de mercado, síntese de relatórios, apresentações executivas, construção de painéis e automação de rotinas analíticas com agentes de IA sob supervisão e critério de negócio." },
+];
+
+export const services = [
+  {
+    title: "Diagnóstico de dados & KPIs",
+    audience: "Para empresas com números espalhados em planilhas",
+    text: "Mapeamento das fontes, definição de uma régua única de indicadores comerciais e desenho do plano prático para sair do retrabalho manual.",
+  },
+  {
+    title: "Estruturação de BI & Power BI",
+    audience: "Para times comerciais, financeiros e de vendas",
+    text: "Modelagem dimensional, integração de bases (SQL, Power Query, Excel/ERP) e painéis claros focados em vendas, margem, carteira e pós-venda.",
+  },
+  {
+    title: "Consultoria em Inteligência Comercial",
+    audience: "Para diretores e donos de negócio",
+    text: "Análises de portfólio, mix, precificação, cobertura de carteira, sell-in/sell-out e rituais de acompanhamento para apoiar decisões de crescimento.",
+  },
+  {
+    title: "Agentes de IA com método & treinamento",
+    audience: "Para equipes que querem aplicar IA sem cair no hype",
+    text: "Seleção de casos de uso reais, desenho de permissões e supervisão humana, além de treinamentos práticos em Power BI, cultura de dados e IA aplicada.",
+  },
 ];
 
 export const kpiGroups = [

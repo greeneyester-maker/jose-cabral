@@ -14,12 +14,13 @@ describe("Official contact destinations", () => {
 });
 
 describe("Profile books", () => {
-  it("lists the three published books in order", () => {
-    expect(profileBooks).toHaveLength(3);
+  it("lists the four published books in order", () => {
+    expect(profileBooks).toHaveLength(4);
     expect(profileBooks.map(book => book.url)).toEqual([
       "https://greeneyester-maker.github.io/desvendando-analise-de-dados/#/",
       "https://greeneyester-maker.github.io/revolucao-dos-dados/#/",
       "https://greeneyester-maker.github.io/o-mundo-real-das-analises-de-dados/#/",
+      "https://greeneyester-maker.github.io/desvendando-agentes-de-ia/",
     ]);
   });
   it("keeps book titles and descriptions", () => {
@@ -40,6 +41,7 @@ describe("Profile books", () => {
     expect(profileBooks[0]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-01.jpg`);
     expect(profileBooks[1]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-02.jpg`);
     expect(profileBooks[2]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-03.jpg`);
+    expect(profileBooks[3]?.cover).toBe(`${import.meta.env.BASE_URL}media/livro-04.jpg`);
     for (const book of profileBooks) {
       expect(book.cta.length).toBeGreaterThan(3);
       expect(book.cover).not.toMatch(/https?:\/\//);

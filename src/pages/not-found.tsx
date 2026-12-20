@@ -1,7 +1,13 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/lib/use-page-meta";
 
 export default function NotFound() {
+  usePageMeta(
+    "Página não encontrada — José Cabral",
+    "O endereço acessado não existe ou foi movido. Volte ao perfil ou ao portfólio analítico de José Cabral.",
+    "/404",
+  );
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="page-width max-w-md text-center">

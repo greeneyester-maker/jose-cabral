@@ -1,26 +1,36 @@
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, ChartNoAxesCombined, Database, Layers3, Sparkles, Plus, Minus, Menu, X, Mail, Linkedin, Headphones, BookOpen } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChartNoAxesCombined, Database, Layers3, Sparkles, Plus, Minus, Menu, X, Mail, Linkedin, Headphones, BookOpen, Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-jose-livros.jpeg";
 import heroMobile from "@/assets/hero-mobile.jpg";
-import { cases, contact, impact, kpiGroups, technologies, profileAudio, profilePhoto } from "@/lib/profile";
+import { cases, contact, impact, kpiGroups, services, technologies, profileAudio } from "@/lib/profile";
 import { CareerTimeline } from "@/components/career-timeline";
 import { DisciplineOverview } from "@/components/discipline-overview";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 const TITLE = "José Cabral — Inteligência Comercial & BI";
-const DESC = "Conheça José Cabral: mais de 10 anos em BI e Analytics, conectando TI e negócio à inteligência comercial. Trajetória, cases, áreas de atuação e contato.";
+const DESC = "Conheça José Cabral: mais de 10 anos em BI e Analytics, conectando TI e negócio à inteligência comercial. Trajetória, cases, livros, serviços e contato.";
 
-const navigation = [["Perfil", "perfil"], ["Trajetória", "trajetoria"], ["Atuação", "atuacao"], ["Resultados", "resultados"], ["Ferramentas", "expertise"], ["Indicadores", "kpis"], ["Formação", "formacao"], ["Contato", "contato"]];
+const navigation = [["Perfil", "perfil"], ["Trajetória", "trajetoria"], ["Atuação", "atuacao"], ["Resultados", "resultados"], ["Ferramentas", "expertise"], ["Indicadores", "kpis"], ["Serviços", "servicos"], ["Formação", "formacao"], ["Contato", "contato"]];
 const icons = [Database, ChartNoAxesCombined, Layers3, Sparkles];
 
 export default function Home() {
   usePageMeta(TITLE, DESC);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [openCases, setOpenCases] = useState<number[]>([0]);
   function toggleCase(index: number) {
     setOpenCases(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index]);
+  }
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      setCopiedEmail(false);
+    }
   }
   return (
     <main>
@@ -39,10 +49,10 @@ export default function Home() {
       </header>
 
       <section id="inicio" className="hero relative overflow-hidden">
-        <img src={heroImage} width={1344} height={756} alt="José Cabral sentado à mesa com os três livros à direita" className="hero-image" />
+        <img src={heroImage} width={1344} height={756} alt="José Cabral sentado à mesa com seus livros à direita" className="hero-image" />
         <div className="hero-shade" />
         <div className="page-width relative z-10 hero-content">
-          <p className="eyebrow text-primary">Inteligência comercial. Visão executiva.</p>
+          <p className="eyebrow text-primary">Inteligência comercial. Dados & IA aplicada.</p>
           <h1 className="mt-6 text-[48px] sm:text-[64px] lg:text-[76px] font-semibold leading-[1.06]">José Cabral<span className="text-primary">.</span></h1>
           <p className="mt-6 max-w-[440px] text-xl sm:text-2xl leading-snug text-muted-foreground">Profundidade nos dados.<br />Clareza para decidir.</p>
           <p className="mt-5 max-w-[400px] text-sm leading-relaxed text-muted-foreground">Coordenador de Inteligência Comercial<br />Análise de dados (BI) · Operações de Vendas</p>
@@ -69,18 +79,18 @@ export default function Home() {
       </section>
 
       <section id="perfil" className="page-width section-space">
-        <p className="eyebrow text-muted-foreground">01 / Perfil executivo</p>
-        <h2 className="section-title mt-5 max-w-3xl">Dados e liderança.<br /><span className="text-muted-foreground">A serviço do negócio.</span></h2>
+        <p className="eyebrow text-muted-foreground">01 / Perfil profissional</p>
+        <h2 className="section-title mt-5 max-w-3xl">Dados e coordenação.<br /><span className="text-muted-foreground">A serviço do negócio.</span></h2>
         <div className="mt-10 grid md:grid-cols-[1.15fr_1fr] gap-8 md:gap-20">
-          <p className="text-xl md:text-2xl leading-relaxed">Organizo dados, lidero análises e apoio a diretoria em decisões sobre vendas, clientes e rentabilidade.</p>
+          <p className="text-xl md:text-2xl leading-relaxed">Organizo dados, conduzo análises hands-on e apoio a diretoria em decisões sobre vendas, clientes e rentabilidade.</p>
           <div className="space-y-6 text-muted-foreground leading-relaxed text-[15px]">
             {/* Foto vertical só no mobile — no desktop ela já aparece no Hero (sem repetir). */}
-            <img src={heroMobile} alt="José Cabral com os três livros" className="lg:hidden w-full rounded-2xl object-cover" loading="lazy" />
+            <img src={heroMobile} alt="José Cabral com seus livros" className="lg:hidden w-full rounded-2xl object-cover" loading="lazy" />
             {/* Bloco editorial: a história */}
             <div>
-              <h3 className="text-base font-semibold text-foreground">Por que este site — e por que três livros.</h3>
+              <h3 className="text-base font-semibold text-foreground">Por que este site — e por que quatro livros.</h3>
               <p className="mt-4">Ao longo de mais de 10 anos trabalhando com análise de negócios em grandes operações comerciais e áreas de inteligência em multinacionais como Kimberly-Clark, Newell Brands e Stanley Black & Decker, aprendi que um currículo de duas páginas nunca consegue mostrar como um profissional realmente pensa, resolve problemas e toma decisões sob pressão.</p>
-              <p className="mt-4">Decidi criar este portfólio e escrever meus três livros — <span className="font-medium text-foreground">Desvendando o Mundo da Análise de Dados</span>, <span className="font-medium text-foreground">A Revolução dos Dados na Era da IA</span> e <span className="font-medium text-foreground">O Mundo Real das Análises de Dados</span> — por dois motivos muito claros: registrar de forma estruturada as fases, os desafios e as decisões difíceis que vivi nos bastidores corporativos, e demonstrar na prática como conecto dados, negócio e Inteligência Artificial.</p>
+              <p className="mt-4">Decidi criar este portfólio e escrever meus quatro livros — <span className="font-medium text-foreground">Desvendando o Mundo da Análise de Dados</span>, <span className="font-medium text-foreground">A Revolução dos Dados na Era da IA</span>, <span className="font-medium text-foreground">O Mundo Real das Análises de Dados</span> e <span className="font-medium text-foreground">Desvendando os Agentes de IA</span> — por dois motivos muito claros: registrar de forma estruturada as fases, os desafios e as decisões difíceis que vivi nos bastidores corporativos, e demonstrar na prática como conecto dados, negócio e Inteligência Artificial.</p>
               <p className="mt-4">Mais do que listar ferramentas ou cargos, este espaço reúne a minha forma de trabalhar: entrar na raiz do dado, entender onde a operação trava e transformar complexidade em clareza para decidir.</p>
             </div>
           </div>
@@ -123,16 +133,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="formacao" className="bg-muted section-space"><div className="page-width"><p className="eyebrow text-muted-foreground">06 / Formação & conhecimento</p><h2 className="section-title mt-5">Aprender continuamente.<br /><span className="text-muted-foreground">Compartilhar com clareza.</span></h2><div className="mt-12 grid md:grid-cols-2 gap-12 md:gap-20"><div className="space-y-7">{[["Stanley Black & Decker", "Treinamentos corporativos em dados", "Python · Power BI · Big Data", "Promovi aulas de Python e Power BI para as equipes e trouxe um professor da FIA para um curso de gestão da informação na era do Big Data."], ["Em andamento", "Marketing Digital e E-commerce", "Pós-graduação · Master D · Coimbra, Portugal", "Estudos em aquisição de clientes, retorno de mídia e conversão em vendas."], ["2019 · 80 horas", "Big Data & Information Technology", "Extensão executiva · Fundação Instituto de Administração (FIA)", "Análise de grandes volumes de dados com Hadoop, Python, R, Power BI e aprendizado de máquina."], ["2010", "Gestão de Marketing", "Graduação · Universidade Paulista (UNIP)", ""]].map(([year, title, school, detail]) => <article key={title} className="border-t border-border pt-6"><p className="text-xs text-primary font-medium">{year}</p><h3 className="mt-2 text-xl font-semibold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{school}</p>{detail && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>}</article>)}</div><div className="md:border-l md:border-border md:pl-12"><Sparkles className="text-primary size-8" strokeWidth={1.5} /><p className="eyebrow text-primary mt-6">Autor & educador</p><h3 className="text-2xl md:text-3xl leading-tight font-semibold mt-5">Livros para decidir melhor com dados</h3><p className="mt-5 leading-relaxed text-muted-foreground">Do fundamento da análise de dados à revolução que a inteligência artificial está provocando na profissão — escrita para quem usa números para decidir.</p><Button asChild variant="outline" size="lg" className="mt-7"><Link to="/livros"><BookOpen />Conhecer meus livros <ArrowUpRight /></Link></Button></div></div></div></section>
+      <section id="servicos" className="border-t border-border section-space">
+        <div className="page-width">
+          <p className="eyebrow text-primary">06 / Como posso ajudar sua empresa</p>
+          <h2 className="section-title mt-5 max-w-3xl">Projetos, consultoria<br /><span className="text-muted-foreground">e atuação dedicada.</span></h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">Além de atuar em posições de coordenação e liderança técnica em BI e Inteligência Comercial, apoio empresas e times em projetos sob medida.</p>
+          <div className="mt-12 grid md:grid-cols-2 gap-5">
+            {services.map((service, i) => (
+              <article key={service.title} className="rounded-lg border border-border bg-card p-7 md:p-8">
+                <p className="text-xs font-medium text-primary">0{i + 1} · {service.audience}</p>
+                <h3 className="mt-3 text-xl font-semibold leading-snug">{service.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="formacao" className="bg-muted section-space"><div className="page-width"><p className="eyebrow text-muted-foreground">07 / Formação & conhecimento</p><h2 className="section-title mt-5">Aprender continuamente.<br /><span className="text-muted-foreground">Compartilhar com clareza.</span></h2><div className="mt-12 grid md:grid-cols-2 gap-12 md:gap-20"><div className="space-y-7">{[["Stanley Black & Decker", "Treinamentos corporativos em dados", "Python · Power BI · Big Data", "Promovi aulas de Python e Power BI para as equipes e trouxe um professor da FIA para um curso de gestão da informação na era do Big Data."], ["Em andamento", "Marketing Digital e E-commerce", "Pós-graduação · Master D · Coimbra, Portugal", "Estudos em aquisição de clientes, retorno de mídia e conversão em vendas."], ["2019 · 80 horas", "Big Data & Information Technology", "Extensão executiva · Fundação Instituto de Administração (FIA)", "Análise de grandes volumes de dados com Hadoop, Python, R, Power BI e aprendizado de máquina."], ["2010", "Gestão de Marketing", "Graduação · Universidade Paulista (UNIP)", ""]].map(([year, title, school, detail]) => <article key={title} className="border-t border-border pt-6"><p className="text-xs text-primary font-medium">{year}</p><h3 className="mt-2 text-xl font-semibold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{school}</p>{detail && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>}</article>)}</div><div className="md:border-l md:border-border md:pl-12"><Sparkles className="text-primary size-8" strokeWidth={1.5} /><p className="eyebrow text-primary mt-6">Autor & educador</p><h3 className="text-2xl md:text-3xl leading-tight font-semibold mt-5">Quatro livros para decidir melhor com dados e IA</h3><p className="mt-5 leading-relaxed text-muted-foreground">Dos fundamentos da análise de dados ao avanço dos agentes de IA autônomos — leitura prática para quem usa números e tecnologia para decidir.</p><Button asChild variant="outline" size="lg" className="mt-7"><Link to="/livros"><BookOpen />Conhecer os 4 livros <ArrowUpRight /></Link></Button></div></div></div></section>
       <section id="contato" className="border-t border-border section-space">
-        <div className="page-width"><p className="eyebrow text-primary">Contato / Vamos conversar</p><h2 className="section-title mt-5">Entre em contato.</h2><p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">Para conversar sobre oportunidades em BI, Analytics e Inteligência Comercial.</p>
-          <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <div className="page-width"><p className="eyebrow text-primary">Contato / Vamos conversar</p><h2 className="section-title mt-5">Entre em contato.</h2><p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">Para conversar sobre oportunidades em BI, Analytics e Inteligência Comercial, ou sobre projetos de consultoria, estruturação de dados, treinamentos e Agentes de IA para a sua empresa.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal py-3"><a href={`mailto:${contact.email}`}><Mail className="shrink-0" /><span className="break-all">{contact.email}</span></a></Button>
+            <Button type="button" variant="outline" size="lg" className="min-h-12" onClick={copyEmail}>{copiedEmail ? <Check /> : <Copy />}{copiedEmail ? "E-mail copiado" : "Copiar e-mail"}</Button>
             <Button asChild variant="outline" size="lg" className="min-h-12"><a href={contact.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin />Perfil no LinkedIn<ArrowUpRight /></a></Button>
           </div>
         </div>
       </section>
-      <footer className="border-t border-border"><div className="page-width py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"><div><p className="font-semibold">José Cabral<span className="text-primary">.</span></p><p className="mt-1 text-xs text-muted-foreground">Inteligência Comercial · BI · Operações de Vendas</p></div><Button asChild variant="link" className="px-0"><Link to="/">Voltar ao início <ArrowUpRight /></Link></Button></div></footer>
+      <footer className="border-t border-border"><div className="page-width py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"><div><p className="font-semibold">José Cabral<span className="text-primary">.</span></p><p className="mt-1 text-xs text-muted-foreground">Inteligência Comercial · BI · Operações de Vendas</p></div><Button asChild variant="link" className="px-0"><a href="#inicio">Voltar ao início <ArrowUpRight /></a></Button></div></footer>
     </main>
   );
 }

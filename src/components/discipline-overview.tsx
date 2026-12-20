@@ -31,7 +31,7 @@ export function DisciplineOverview() {
           })}
         </Tabs>
       </div>
-      <div className="mt-10 border-t border-border pt-6 flex flex-wrap items-center gap-3 text-sm font-medium"><span>Informação confiável</span><ArrowRight className="size-4 text-primary" /><span>Investigação</span><ArrowRight className="size-4 text-primary" /><span>Decisão comercial</span><ArrowRight className="size-4 text-primary" /><span>Execução acompanhada</span><ArrowRight className="size-4 text-primary" /></div>
+      <div className="mt-10 border-t border-border pt-6 flex flex-wrap items-center gap-3 text-sm font-medium"><span>Informação confiável</span><ArrowRight className="size-4 text-primary" aria-hidden="true" /><span>Investigação</span><ArrowRight className="size-4 text-primary" aria-hidden="true" /><span>Decisão comercial</span><ArrowRight className="size-4 text-primary" aria-hidden="true" /><span>Execução acompanhada</span></div>
     </div>
   </section>;
 }

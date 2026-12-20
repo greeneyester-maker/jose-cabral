@@ -3,7 +3,7 @@ import { careerTimeline } from "@/lib/profile";
 
 describe("Career periods supplied by José Cabral", () => {
   it("preserves the Portugal specialization dates", () => {
-    expect(careerTimeline.find(item => item.kind === "education")?.period).toBe("jun 2026 — set 2026");
+    expect(careerTimeline.find(item => item.kind === "education")?.period).toBe("jun 2026 — em andamento");
   });
   it.each([
     ["Stanley Black & Decker, Inc.", "2017 — 2025"],

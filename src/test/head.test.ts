@@ -20,7 +20,7 @@ describe("Cabeçalho estático (index.html)", () => {
     expect(indexHtml).toContain(`${siteUrl}/media/capa-site-jose-cabral.jpeg`);
   });
 
-  it("traz dados estruturados com Person, ProfilePage e os três livros", () => {
+  it("traz dados estruturados com Person, ProfilePage e os quatro livros", () => {
     const match = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(indexHtml);
     expect(match).toBeTruthy();
     const data = JSON.parse(match?.[1] ?? "{}");
@@ -29,15 +29,17 @@ describe("Cabeçalho estático (index.html)", () => {
     expect(types).toContain("Person");
     expect(types).toContain("ProfilePage");
     const books = graph.filter((node: { "@type": string }) => node["@type"] === "Book");
-    expect(books).toHaveLength(3);
+    expect(books).toHaveLength(4);
     expect(books.map((book: { name: string }) => book.name)).toEqual([
       "Desvendando o Mundo da Análise de Dados",
       "A Revolução dos Dados na Era da IA",
       "O Mundo Real das Análises de Dados",
+      "Desvendando os Agentes de IA",
     ]);
     const person = graph.find((node: { "@type": string }) => node["@type"] === "Person");
     expect(person.name).toBe("José Cabral");
     expect(person.sameAs).toContain("https://www.linkedin.com/in/jos%C3%A9-cabral-81721a8a");
     expect(person.sameAs).toContain("https://greeneyester-maker.github.io/o-mundo-real-das-analises-de-dados/#/");
+    expect(person.sameAs).toContain("https://greeneyester-maker.github.io/desvendando-agentes-de-ia/");
   });
 });

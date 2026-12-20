@@ -5,9 +5,9 @@ import { usePageMeta } from "@/lib/use-page-meta";
 
 const GH_PAGES = "https://greeneyester-maker.github.io";
 const caseUrls = {
-  nestle: `${GH_PAGES}/nutri-global-brasil/`,
-  ipiranga: `${GH_PAGES}/petro-via-brasil/`,
-  byd: `${GH_PAGES}/volt-motors-brasil/`,
+  nutriGlobal: `${GH_PAGES}/nutri-global-brasil/`,
+  petroVia: `${GH_PAGES}/petro-via-brasil/`,
+  voltMotors: `${GH_PAGES}/volt-motors-brasil/`,
 };
 
 const title = "Cases Executivos de Dados & KPIs — José Cabral";
@@ -23,11 +23,12 @@ export default function Analyses() {
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Explore painéis interativos desenhados para responder perguntas reais de negócio — de planejamento integrado (S&OP/IBP) a diagnósticos de vendas, demanda e execução operacional.</p>
       <div className="mt-7 border-l-2 border-primary pl-4 max-w-3xl"><p className="text-xs font-semibold text-primary">Ambiente de demonstração</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Os cenários utilizam dados fictícios para ilustrar minha arquitetura analítica e visual na prática. Os painéis de Nutri Global Brasil, Volt Motors Brasil e Petro Via Brasil foram construídos com auxílio de IA (OpenCode), com dados hipotéticos — não são dados de antigos empregadores nem resultados realizados, e não expõem informações confidenciais.</p></div>
 
-      <section className="mt-10">
-<div className="mt-7 space-y-5">
-          {/* Case 1 — Nutri Global Brasil (ex-Nestlé) */}
+      <section className="mt-10" aria-labelledby="cases-list-title">
+        <h2 id="cases-list-title" className="sr-only">Painéis interativos</h2>
+        <div className="mt-7 space-y-5">
+          {/* Case 1 — Nutri Global Brasil */}
           <a
-            href={caseUrls.nestle}
+            href={caseUrls.nutriGlobal}
             target="_blank" rel="noopener noreferrer"
             className="case-card group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -54,7 +55,7 @@ export default function Analyses() {
           </a>
           {/* Case 2 — Volt Motors Brasil */}
           <a
-            href={caseUrls.byd}
+            href={caseUrls.voltMotors}
             target="_blank" rel="noopener noreferrer"
             className="case-card group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -80,7 +81,7 @@ export default function Analyses() {
           </a>
           {/* Case 3 — Petro Via Brasil */}
           <a
-            href={caseUrls.ipiranga}
+            href={caseUrls.petroVia}
             target="_blank" rel="noopener noreferrer"
             className="case-card group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
